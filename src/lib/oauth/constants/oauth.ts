@@ -1,10 +1,21 @@
+import {
+  ANTIGRAVITY_LOAD_CODE_ASSIST_API_CLIENT,
+  ANTIGRAVITY_LOAD_CODE_ASSIST_USER_AGENT,
+  getAntigravityLoadCodeAssistClientMetadata,
+} from "@omniroute/open-sse/services/antigravityHeaders.ts";
+
 /**
  * OAuth Configuration Constants
  *
- * Credentials read from env vars with hardcoded fallbacks.
- * The hardcoded values are the application's built-in credentials
- * used when users log in via the UI for the first time.
- * Override via env vars or provider-credentials.json for custom setups.
+ * All credentials are read exclusively from environment variables.
+ * Default values match the public CLI client IDs from .env.example
+ * (auto-populated by scripts/sync-env.mjs on install).
+ *
+ * These are public OAuth client credentials for desktop/CLI applications
+ * that rely on PKCE for security (RFC 8252), not on secret confidentiality.
+ * The same values appear in providerRegistry.ts for the legacy provider
+ * bridge; they are intentionally co-located with their respective config
+ * objects here for readability and to avoid a cross-layer import.
  */
 
 // Claude OAuth Configuration (Authorization Code Flow with PKCE)
@@ -42,9 +53,11 @@ export const CODEX_CONFIG = {
 // Gemini (Google) OAuth Configuration (Standard OAuth2)
 export const GEMINI_CONFIG = {
   clientId:
+    process.env.GEMINI_CLI_OAUTH_CLIENT_ID ||
     process.env.GEMINI_OAUTH_CLIENT_ID ||
     "681255809395-oo8ft2oprdrnp9e3aqf6av3hmdib135j.apps.googleusercontent.com",
-  clientSecret: process.env.GEMINI_OAUTH_CLIENT_SECRET || "",
+  clientSecret:
+    process.env.GEMINI_CLI_OAUTH_CLIENT_SECRET || process.env.GEMINI_OAUTH_CLIENT_SECRET || "",
   authorizeUrl: "https://accounts.google.com/o/oauth2/v2/auth",
   tokenUrl: "https://oauth2.googleapis.com/token",
   userInfoUrl: "https://www.googleapis.com/oauth2/v1/userinfo",
@@ -135,14 +148,17 @@ export const ANTIGRAVITY_CONFIG = {
   apiVersion: "v1internal",
   loadCodeAssistEndpoint: "https://cloudcode-pa.googleapis.com/v1internal:loadCodeAssist",
   onboardUserEndpoint: "https://cloudcode-pa.googleapis.com/v1internal:onboardUser",
-  loadCodeAssistUserAgent: "google-api-nodejs-client/9.15.1",
-  loadCodeAssistApiClient: "google-cloud-sdk vscode_cloudshelleditor/0.1",
-  loadCodeAssistClientMetadata: `{"ideType":"IDE_UNSPECIFIED","platform":"PLATFORM_UNSPECIFIED","pluginType":"GEMINI"}`,
+  fetchAvailableModelsEndpoint:
+    "https://cloudcode-pa.googleapis.com/v1internal:fetchAvailableModels",
+  loadCodeAssistUserAgent: ANTIGRAVITY_LOAD_CODE_ASSIST_USER_AGENT,
+  loadCodeAssistApiClient: ANTIGRAVITY_LOAD_CODE_ASSIST_API_CLIENT,
+  loadCodeAssistClientMetadata: getAntigravityLoadCodeAssistClientMetadata(),
 };
 
 // OpenAI OAuth Configuration (Authorization Code Flow with PKCE)
+// Re-uses CODEX_CONFIG.clientId to avoid duplication — same provider, different originator.
 export const OPENAI_CONFIG = {
-  clientId: process.env.CODEX_OAUTH_CLIENT_ID || "app_EMoamEEZ73f0CkXaXp7hrann",
+  clientId: CODEX_CONFIG.clientId,
   authorizeUrl: "https://auth.openai.com/oauth/authorize",
   tokenUrl: "https://auth.openai.com/oauth/token",
   scope: "openid profile email offline_access",
@@ -209,7 +225,7 @@ export const CURSOR_CONFIG = {
   agentEndpoint: "https://agent.api5.cursor.sh", // Privacy mode
   agentNonPrivacyEndpoint: "https://agentn.api5.cursor.sh", // Non-privacy mode
   // Client metadata
-  clientVersion: "0.48.6",
+  clientVersion: "3.1.15",
   clientType: "ide",
   // Token storage locations (for user reference)
   tokenStoragePaths: {
@@ -235,6 +251,7 @@ export const PROVIDERS = {
   QWEN: "qwen",
   QODER: "qoder",
   ANTIGRAVITY: "antigravity",
+  KIMI_CODING: "kimi-coding",
   OPENAI: "openai",
   GITHUB: "github",
   KIRO: "kiro",

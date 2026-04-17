@@ -42,7 +42,14 @@ export const UNSUPPORTED_SCHEMA_CONSTRAINTS = [
   "contentMediaType",
   "contentEncoding",
   // Non-standard schema fields (not recognized by Gemini API)
+  "deprecated",
   "optional",
+  // VS Code / JSON Language Service extensions injected by GitHub Copilot tools (#1175)
+  "enumDescriptions",
+  "markdownDescription",
+  "markdownEnumDescriptions",
+  "enumItemLabels",
+  "tags",
   // UI/Styling properties (from Cursor tools - NOT JSON Schema standard)
   "cornerRadius",
   "fillColor",
@@ -75,17 +82,63 @@ export function convertOpenAIContentToParts(content) {
     for (const item of content) {
       if (item.type === "text") {
         parts.push({ text: item.text });
-      } else if (item.type === "image_url" && item.image_url?.url?.startsWith("data:")) {
-        const url = item.image_url.url;
-        const commaIndex = url.indexOf(",");
-        if (commaIndex !== -1) {
-          const mimePart = url.substring(5, commaIndex); // skip "data:"
-          const data = url.substring(commaIndex + 1);
-          const mimeType = mimePart.split(";")[0];
-
+      } else {
+        // 1. Handle Gemini native inline_data injected into OpenAI arrays (e.g. Cherry Studio)
+        const geminiInline = item.inline_data || item.inlineData;
+        if (geminiInline?.data) {
           parts.push({
-            inlineData: { mimeType, data },
+            inlineData: {
+              mimeType: geminiInline.mime_type || geminiInline.mimeType || "application/pdf",
+              data: geminiInline.data.replace(/^data:[a-zA-Z0-9/+-]+;base64,/, ""),
+            },
           });
+          continue;
+        }
+
+        // 2. Handle Claude-style source blocks commonly used by AI clients
+        if (item.source?.type === "base64" && item.source?.data) {
+          parts.push({
+            inlineData: {
+              mimeType: item.source.media_type || "application/pdf",
+              data: item.source.data.replace(/^data:[a-zA-Z0-9/+-]+;base64,/, ""),
+            },
+          });
+          continue;
+        }
+
+        // 3. Handle raw data strings (e.g. {"type": "file", "data": "JVBER...", "mime_type": "..."})
+        const rawDataStr = item.data || item.file?.data || item.document?.data;
+        const mimeTypeFallback =
+          item.mime_type ||
+          item.media_type ||
+          item.file?.mime_type ||
+          item.document?.mime_type ||
+          "application/octet-stream";
+        if (typeof rawDataStr === "string" && !rawDataStr.startsWith("http")) {
+          const rawData = rawDataStr.replace(/^data:[a-zA-Z0-9/+-]+;base64,/, "");
+          parts.push({
+            inlineData: {
+              mimeType: mimeTypeFallback,
+              data: rawData,
+            },
+          });
+          continue;
+        }
+
+        // 4. Standard OpenAI Data URIs
+        const fileData =
+          item.image_url?.url || item.file_url?.url || item.file?.url || item.document?.url;
+        if (typeof fileData === "string" && fileData.startsWith("data:")) {
+          const commaIndex = fileData.indexOf(",");
+          if (commaIndex !== -1) {
+            const mimePart = fileData.substring(5, commaIndex); // skip "data:"
+            const data = fileData.substring(commaIndex + 1);
+            const mimeType = mimePart.split(";")[0];
+
+            parts.push({
+              inlineData: { mimeType, data },
+            });
+          }
         }
       }
     }
@@ -123,7 +176,10 @@ export function generateRequestId() {
 
 // Generate session ID
 export function generateSessionId() {
-  return `-${Math.floor(Math.random() * 9000000000000000000)}`;
+  const arr = new BigUint64Array(1);
+  globalThis.crypto.getRandomValues(arr);
+  const num = arr[0] % 9000000000000000000n;
+  return `-${num.toString()}`;
 }
 
 // Helper: Remove unsupported keywords recursively from object/array
@@ -136,9 +192,9 @@ function removeUnsupportedKeywords(obj, keywords) {
     }
   } else {
     // Delete unsupported keys at current level
-    for (const keyword of keywords) {
-      if (keyword in obj) {
-        delete obj[keyword];
+    for (const key of Object.keys(obj)) {
+      if (keywords.includes(key) || key.startsWith("x-")) {
+        delete obj[key];
       }
     }
     // Recurse into remaining values

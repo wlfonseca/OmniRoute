@@ -43,6 +43,10 @@ import {
   type ModelCompatProtocolKey,
 } from "@/shared/constants/modelCompat";
 import { resolveManagedModelAlias } from "@/shared/utils/providerModelAliases";
+import { maskEmail, pickMaskedDisplayValue, pickDisplayValue } from "@/shared/utils/maskEmail";
+import useEmailPrivacyStore from "@/store/emailPrivacyStore";
+import EmailPrivacyToggle from "@/shared/components/EmailPrivacyToggle";
+import { getCodexRequestDefaults as _getCodexRequestDefaults } from "@/lib/providers/requestDefaults";
 
 type CompatByProtocolMap = Partial<
   Record<
@@ -61,6 +65,7 @@ type ModelCompatSavePatch = {
   preserveOpenAIDeveloperRole?: boolean;
   upstreamHeaders?: Record<string, string>;
   compatByProtocol?: CompatByProtocolMap;
+  isHidden?: boolean;
 };
 
 type CompatModelRow = {
@@ -71,6 +76,7 @@ type CompatModelRow = {
   supportedEndpoints?: string[];
   normalizeToolCallId?: boolean;
   preserveOpenAIDeveloperRole?: boolean;
+  isHidden?: boolean;
   upstreamHeaders?: Record<string, string>;
   compatByProtocol?: CompatByProtocolMap;
 };
@@ -89,6 +95,42 @@ function getProtoSlice(
   protocol: string
 ) {
   return c?.compatByProtocol?.[protocol] ?? o?.compatByProtocol?.[protocol];
+}
+
+function isModelHidden(
+  modelId: string,
+  customMap: CompatModelMap,
+  overrideMap: CompatModelMap
+): boolean {
+  const c = customMap.get(modelId);
+  if (c && Object.prototype.hasOwnProperty.call(c, "isHidden")) {
+    return Boolean(c.isHidden);
+  }
+  const o = overrideMap.get(modelId);
+  if (o && Object.prototype.hasOwnProperty.call(o, "isHidden")) {
+    return Boolean(o.isHidden);
+  }
+  return false;
+}
+
+function providerText(
+  t: ((key: string, values?: Record<string, unknown>) => string) & {
+    has?: (key: string) => boolean;
+  },
+  key: string,
+  fallback: string,
+  values?: Record<string, unknown>
+): string {
+  if (typeof t.has === "function" && t.has(key)) {
+    return t(key, values);
+  }
+  if (values) {
+    return Object.entries(values).reduce(
+      (acc, [name, value]) => acc.replaceAll(`{${name}}`, String(value)),
+      fallback
+    );
+  }
+  return fallback;
 }
 
 function effectiveNormalizeForProtocol(
@@ -276,7 +318,7 @@ function anyUpstreamHeadersBadge(
 }
 
 interface ModelRowProps {
-  model: { id: string };
+  model: { id: string; isHidden?: boolean };
   fullModel: string;
   copied?: string;
   onCopy: (text: string, key: string) => void;
@@ -287,11 +329,14 @@ interface ModelRowProps {
   saveModelCompatFlags: (modelId: string, patch: ModelCompatSavePatch) => void;
   getUpstreamHeadersRecord: (protocol: string) => Record<string, string>;
   compatDisabled?: boolean;
+  onToggleHidden?: (modelId: string, hidden: boolean) => Promise<void>;
+  togglingHidden?: boolean;
 }
 
 interface PassthroughModelRowProps {
   modelId: string;
   fullModel: string;
+  isHidden?: boolean;
   copied?: string;
   onCopy: (text: string, key: string) => void;
   onDeleteAlias: () => void;
@@ -302,6 +347,8 @@ interface PassthroughModelRowProps {
   saveModelCompatFlags: (modelId: string, patch: ModelCompatSavePatch) => void;
   getUpstreamHeadersRecord: (protocol: string) => Record<string, string>;
   compatDisabled?: boolean;
+  onToggleHidden?: (modelId: string, hidden: boolean) => Promise<void>;
+  togglingHidden?: boolean;
 }
 
 interface PassthroughModelsSectionProps {
@@ -324,6 +371,11 @@ interface PassthroughModelsSectionProps {
     }
   ) => Promise<void>;
   compatSavingModelId?: string;
+  isModelHidden: (modelId: string) => boolean;
+  onToggleHidden: (modelId: string, hidden: boolean) => Promise<void>;
+  onBulkToggleHidden: (modelIds: string[], hidden: boolean) => Promise<void>;
+  bulkTogglePending?: boolean;
+  togglingModelId?: string | null;
 }
 
 interface CustomModelsSectionProps {
@@ -363,10 +415,16 @@ interface CompatibleModelsSectionProps {
       normalizeToolCallId?: boolean;
       preserveDeveloperRole?: boolean;
       preserveOpenAIDeveloperRole?: boolean;
+      isHidden?: boolean;
     }
   ) => Promise<void>;
   compatSavingModelId?: string;
   onModelsChanged?: () => void;
+  isModelHidden: (modelId: string) => boolean;
+  onToggleHidden: (modelId: string, hidden: boolean) => Promise<void>;
+  onBulkToggleHidden: (modelIds: string[], hidden: boolean) => Promise<void>;
+  bulkTogglePending?: boolean;
+  togglingModelId?: string | null;
 }
 
 interface CooldownTimerProps {
@@ -390,6 +448,7 @@ interface ConnectionRowConnection {
   globalPriority?: number;
   providerSpecificData?: Record<string, unknown>;
   expiresAt?: string;
+  tokenExpiresAt?: string;
 }
 
 interface ConnectionRowProps {
@@ -404,6 +463,9 @@ interface ConnectionRowProps {
   onToggleRateLimit: (enabled?: boolean) => void;
   onToggleCodex5h?: (enabled?: boolean) => void;
   onToggleCodexWeekly?: (enabled?: boolean) => void;
+  isCcCompatible?: boolean;
+  cliproxyapiEnabled?: boolean;
+  onToggleCliproxyapiMode?: (enabled?: boolean) => void;
   onRetest: () => void;
   isRetesting?: boolean;
   onEdit: () => void;
@@ -477,6 +539,13 @@ interface EditCompatibleNodeModalProps {
 const CC_COMPATIBLE_LABEL = "CC Compatible";
 const CC_COMPATIBLE_DETAILS_TITLE = "CC Compatible Details";
 const CC_COMPATIBLE_DEFAULT_CHAT_PATH = "/v1/messages?beta=true";
+const CODEX_REASONING_STRENGTH_OPTIONS = [
+  { value: "none", label: "None" },
+  { value: "low", label: "Low" },
+  { value: "medium", label: "Medium" },
+  { value: "high", label: "High" },
+  { value: "xhigh", label: "XHigh" },
+];
 
 function normalizeCodexLimitPolicy(policy: unknown): { use5h: boolean; useWeekly: boolean } {
   const record =
@@ -486,6 +555,21 @@ function normalizeCodexLimitPolicy(policy: unknown): { use5h: boolean; useWeekly
   return {
     use5h: typeof record.use5h === "boolean" ? record.use5h : true,
     useWeekly: typeof record.useWeekly === "boolean" ? record.useWeekly : true,
+  };
+}
+
+/**
+ * UI adapter around the canonical getCodexRequestDefaults from requestDefaults.ts.
+ * Adds the "medium" fallback for reasoningEffort required by the connection form.
+ */
+function getCodexRequestDefaults(providerSpecificData: unknown): {
+  reasoningEffort: string;
+  serviceTier?: "priority";
+} {
+  const defaults = _getCodexRequestDefaults(providerSpecificData);
+  return {
+    reasoningEffort: defaults.reasoningEffort ?? "medium",
+    ...(defaults.serviceTier ? { serviceTier: defaults.serviceTier } : {}),
   };
 }
 
@@ -528,7 +612,8 @@ function ModelCompatPopover({
   const ref = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const [portalPanelRect, setPortalPanelRect] = useState<{
-    top: number;
+    top?: number;
+    bottom?: number;
     left: number;
     width: number;
   } | null>(null);
@@ -620,7 +705,16 @@ function ModelCompatPopover({
     const width = Math.min(window.innerWidth - 2 * margin, 24 * 16);
     let left = rect.right - width;
     left = Math.max(margin, Math.min(left, window.innerWidth - width - margin));
-    setPortalPanelRect({ top: rect.bottom + 8, left, width });
+    // Estimated panel height: capped at min(82vh, 42rem=672px)
+    const estimatedPanelHeight = Math.min(window.innerHeight * 0.82, 672);
+    const spaceBelow = window.innerHeight - rect.bottom - margin;
+    const spaceAbove = rect.top - margin;
+    if (spaceBelow < estimatedPanelHeight && spaceAbove > spaceBelow) {
+      // Not enough space below — open upward
+      setPortalPanelRect({ bottom: window.innerHeight - rect.top + 8, left, width });
+    } else {
+      setPortalPanelRect({ top: rect.bottom + 8, left, width });
+    }
   }, [open]);
 
   useLayoutEffect(() => {
@@ -661,7 +755,9 @@ function ModelCompatPopover({
             className={panelChromeClass}
             style={{
               position: "fixed",
-              top: portalPanelRect.top,
+              ...(portalPanelRect.top !== undefined
+                ? { top: portalPanelRect.top }
+                : { bottom: portalPanelRect.bottom }),
               left: portalPanelRect.left,
               width: portalPanelRect.width,
               zIndex: 10040,
@@ -819,6 +915,7 @@ export default function ProviderDetailPage() {
   const [headerImgError, setHeaderImgError] = useState(false);
   const { copied, copy } = useCopyToClipboard();
   const t = useTranslations("providers");
+  const emailsVisible = useEmailPrivacyStore((s) => s.emailsVisible);
   const notify = useNotificationStore();
   const [proxyTarget, setProxyTarget] = useState(null);
   const [proxyConfig, setProxyConfig] = useState(null);
@@ -842,6 +939,11 @@ export default function ProviderDetailPage() {
   }>({ customModels: [], modelCompatOverrides: [] });
   const [syncedAvailableModels, setSyncedAvailableModels] = useState<any[]>([]);
   const [compatSavingModelId, setCompatSavingModelId] = useState<string | null>(null);
+  const [modelFilter, setModelFilter] = useState("");
+  const [togglingModelId, setTogglingModelId] = useState<string | null>(null);
+  const [bulkVisibilityAction, setBulkVisibilityAction] = useState<"select" | "deselect" | null>(
+    null
+  );
   const [applyingCodexAuthId, setApplyingCodexAuthId] = useState<string | null>(null);
   const [exportingCodexAuthId, setExportingCodexAuthId] = useState<string | null>(null);
   const isOpenAICompatible = isOpenAICompatibleProvider(providerId);
@@ -884,7 +986,16 @@ export default function ProviderDetailPage() {
   const isOAuth = providerSupportsOAuth && !providerSupportsPat;
   const registryModels = getModelsByProviderId(providerId);
   // For Gemini: always use synced API models (empty if no keys added yet)
-  const models = providerId === "gemini" ? syncedAvailableModels : registryModels;
+  // For other providers: merge registry models with custom/imported models (deduped)
+  const models = useMemo(() => {
+    if (providerId === "gemini") return syncedAvailableModels;
+    if (!modelMeta.customModels || modelMeta.customModels.length === 0) return registryModels;
+    const registryIds = new Set(registryModels.map((m) => m.id));
+    const customExtras = modelMeta.customModels
+      .filter((cm: any) => cm.id && !registryIds.has(cm.id))
+      .map((cm: any) => ({ id: cm.id, name: cm.name || cm.id }));
+    return [...registryModels, ...customExtras];
+  }, [providerId, registryModels, syncedAvailableModels, modelMeta.customModels]);
   const providerAlias = getProviderAlias(providerId);
   const isManagedAvailableModelsProvider = isCompatible || providerId === "openrouter";
   const isSearchProvider = providerId.endsWith("-search");
@@ -892,6 +1003,50 @@ export default function ProviderDetailPage() {
 
   const providerStorageAlias = isCompatible ? providerId : providerAlias;
   const providerDisplayAlias = isCompatible ? providerNode?.prefix || providerId : providerAlias;
+
+  const getApiLabel = () => {
+    if (isAnthropicProtocolCompatible) return t("messagesApi");
+    const type = providerNode?.apiType;
+    switch (type) {
+      case "responses":
+        return t("responsesApi");
+      case "embeddings":
+        return t("embeddings");
+      case "audio-transcriptions":
+        return t("audioTranscriptions");
+      case "audio-speech":
+        return t("audioSpeech");
+      case "images-generations":
+        return t("imagesGenerations");
+      default:
+        return t("chatCompletions");
+    }
+  };
+
+  const getApiDefaultPath = () => {
+    if (isCcCompatible) return CC_COMPATIBLE_DEFAULT_CHAT_PATH;
+    if (isAnthropicCompatible) return "/messages";
+    const type = providerNode?.apiType;
+    switch (type) {
+      case "responses":
+        return "/responses";
+      case "embeddings":
+        return "/embeddings";
+      case "audio-transcriptions":
+        return "/audio/transcriptions";
+      case "audio-speech":
+        return "/audio/speech";
+      case "images-generations":
+        return "/images/generations";
+      default:
+        return "/chat/completions";
+    }
+  };
+
+  const getApiPath = () => {
+    const defaultPath = getApiDefaultPath();
+    return (providerNode?.chatPath || defaultPath).replace(/^\//, "");
+  };
 
   // Define callbacks BEFORE the useEffect that uses them
   const fetchAliases = useCallback(async () => {
@@ -1234,6 +1389,62 @@ export default function ProviderDetailPage() {
       }
     } catch (error) {
       console.error("Error toggling rate limit:", error);
+    }
+  };
+
+  const [cpaProviderEnabled, setCpaProviderEnabled] = useState(false);
+
+  // Load upstream proxy config for this provider on mount
+  useEffect(() => {
+    if (!isCcCompatible) return;
+    fetch(`/api/settings`)
+      .then((r) => r.json())
+      .then((data) => {
+        // Check if this provider has CLIProxyAPI routing enabled
+        // The upstream_proxy_config is synced via the settings API
+      })
+      .catch(() => {});
+
+    // Also check via direct upstream proxy config lookup
+    fetch(`/api/upstream-proxy/${providerId}`)
+      .then((r) => {
+        if (!r.ok) return null;
+        return r.json();
+      })
+      .then((data) => {
+        if (data?.enabled && (data.mode === "cliproxyapi" || data.mode === "fallback")) {
+          setCpaProviderEnabled(true);
+        }
+      })
+      .catch(() => {});
+  }, [isCcCompatible, providerId]);
+
+  const handleToggleCliproxyapiMode = async (_connectionId, enabled) => {
+    try {
+      // Write to upstream_proxy_config table which resolveExecutorWithProxy reads
+      const res = await fetch(`/api/upstream-proxy/${providerId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: enabled ? "cliproxyapi" : "native",
+          enabled: enabled,
+        }),
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        notify.error(data.error || "Failed to update CLIProxyAPI routing");
+        return;
+      }
+
+      setCpaProviderEnabled(enabled);
+      notify.success(
+        enabled
+          ? "Requests now route through CLIProxyAPI (deeper emulation)"
+          : "Requests now use native OmniRoute (direct)"
+      );
+    } catch {
+      notify.error("Failed to update CLIProxyAPI routing");
     }
   };
 
@@ -1851,6 +2062,11 @@ export default function ProviderDetailPage() {
     protocol = MODEL_COMPAT_PROTOCOL_KEYS[0]
   ) => effectivePreserveForProtocol(modelId, protocol, customMap, overrideMap);
 
+  const effectiveModelHidden = useCallback(
+    (modelId: string) => isModelHidden(modelId, customMap, overrideMap),
+    [customMap, overrideMap]
+  );
+
   const getUpstreamHeadersRecordForModel = useCallback(
     (modelId: string, protocol: string) =>
       effectiveUpstreamHeadersForProtocol(modelId, protocol, customMap, overrideMap),
@@ -1924,6 +2140,61 @@ export default function ProviderDetailPage() {
       await fetchProviderModelMeta();
     } catch {
       /* refresh failure is non-critical — data was already saved */
+    }
+  };
+
+  const handleToggleModelHidden = async (
+    providerKey: string,
+    modelId: string,
+    hidden: boolean
+  ): Promise<void> => {
+    setTogglingModelId(modelId);
+    try {
+      const res = await fetch(
+        `/api/provider-models?provider=${encodeURIComponent(providerKey)}&modelId=${encodeURIComponent(modelId)}`,
+        {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ isHidden: hidden }),
+        }
+      );
+      if (!res.ok) {
+        const detail = await res.text().catch(() => "");
+        notify.error(detail || t("failedSaveCustomModel"));
+        return;
+      }
+      // Optimistic update: refresh model meta
+      await fetchProviderModelMeta().catch(() => {});
+    } catch {
+      notify.error(t("failedSaveCustomModel"));
+    } finally {
+      setTogglingModelId(null);
+    }
+  };
+
+  const handleBulkToggleModelHidden = async (
+    providerKey: string,
+    modelIds: string[],
+    hidden: boolean
+  ): Promise<void> => {
+    if (modelIds.length === 0) return;
+    setBulkVisibilityAction(hidden ? "deselect" : "select");
+    try {
+      const res = await fetch(`/api/provider-models?provider=${encodeURIComponent(providerKey)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isHidden: hidden, modelIds }),
+      });
+      if (!res.ok) {
+        const detail = await res.text().catch(() => "");
+        notify.error(detail || t("failedSaveCustomModel"));
+        return;
+      }
+      await fetchProviderModelMeta().catch(() => {});
+    } catch {
+      notify.error(t("failedSaveCustomModel"));
+    } finally {
+      setBulkVisibilityAction(null);
     }
   };
 
@@ -2006,6 +2277,15 @@ export default function ProviderDetailPage() {
             compatSavingModelId={compatSavingModelId}
             onModelsChanged={fetchProviderModelMeta}
             allowImport={compatibleSupportsModelImport}
+            isModelHidden={effectiveModelHidden}
+            onToggleHidden={(modelId, hidden) =>
+              handleToggleModelHidden(providerStorageAlias, modelId, hidden)
+            }
+            onBulkToggleHidden={(modelIds, hidden) =>
+              handleBulkToggleModelHidden(providerStorageAlias, modelIds, hidden)
+            }
+            bulkTogglePending={bulkVisibilityAction !== null}
+            togglingModelId={togglingModelId}
           />
         </div>
       );
@@ -2043,6 +2323,15 @@ export default function ProviderDetailPage() {
             getUpstreamHeadersRecord={getUpstreamHeadersRecordForModel}
             saveModelCompatFlags={saveModelCompatFlags}
             compatSavingModelId={compatSavingModelId}
+            isModelHidden={effectiveModelHidden}
+            onToggleHidden={(modelId, hidden) =>
+              handleToggleModelHidden(providerStorageAlias, modelId, hidden)
+            }
+            onBulkToggleHidden={(modelIds, hidden) =>
+              handleBulkToggleModelHidden(providerStorageAlias, modelIds, hidden)
+            }
+            bulkTogglePending={bulkVisibilityAction !== null}
+            togglingModelId={togglingModelId}
           />
         </div>
       );
@@ -2075,11 +2364,46 @@ export default function ProviderDetailPage() {
         </div>
       );
     }
+    const modelsWithVisibility = models.map((model) => ({
+      ...model,
+      isHidden: effectiveModelHidden(model.id),
+    }));
+    const filteredModels = modelFilter
+      ? modelsWithVisibility.filter((m) => m.id.toLowerCase().includes(modelFilter.toLowerCase()))
+      : modelsWithVisibility;
+    const activeCount = modelsWithVisibility.filter((m) => !m.isHidden).length;
+    const hiddenFilteredCount = filteredModels.filter((m) => m.isHidden).length;
+    const visibleFilteredCount = filteredModels.length - hiddenFilteredCount;
     return (
       <div>
         {importButton}
+        {modelsWithVisibility.length > 0 && (
+          <ModelVisibilityToolbar
+            t={t}
+            filterValue={modelFilter}
+            onFilterChange={setModelFilter}
+            activeCount={activeCount}
+            totalCount={modelsWithVisibility.length}
+            onSelectAll={() =>
+              handleBulkToggleModelHidden(
+                providerId,
+                filteredModels.map((model) => model.id),
+                false
+              )
+            }
+            onDeselectAll={() =>
+              handleBulkToggleModelHidden(
+                providerId,
+                filteredModels.map((model) => model.id),
+                true
+              )
+            }
+            selectAllDisabled={hiddenFilteredCount === 0 || bulkVisibilityAction !== null}
+            deselectAllDisabled={visibleFilteredCount === 0 || bulkVisibilityAction !== null}
+          />
+        )}
         <div className="flex flex-wrap gap-3">
-          {models.map((model) => {
+          {filteredModels.map((model) => {
             return (
               <ModelRow
                 key={model.id}
@@ -2094,9 +2418,20 @@ export default function ProviderDetailPage() {
                 getUpstreamHeadersRecord={(p) => getUpstreamHeadersRecordForModel(model.id, p)}
                 saveModelCompatFlags={saveModelCompatFlags}
                 compatDisabled={compatSavingModelId === model.id}
+                onToggleHidden={(modelId, hidden) =>
+                  handleToggleModelHidden(providerId, modelId, hidden)
+                }
+                togglingHidden={togglingModelId === model.id}
               />
             );
           })}
+          {filteredModels.length === 0 && modelFilter && (
+            <p className="text-sm text-text-muted py-2">
+              {providerText(t, "noModelsMatch", `No models match "${modelFilter}"`, {
+                filter: modelFilter,
+              })}
+            </p>
+          )}
         </div>
       </div>
     );
@@ -2182,9 +2517,12 @@ export default function ProviderDetailPage() {
             ) : (
               <h1 className="text-3xl font-semibold tracking-tight">{providerInfo.name}</h1>
             )}
-            <p className="text-text-muted">
-              {t("connectionCountLabel", { count: connections.length })}
-            </p>
+            <div className="flex items-center gap-2">
+              <p className="text-text-muted">
+                {t("connectionCountLabel", { count: connections.length })}
+              </p>
+              <EmailPrivacyToggle size="md" />
+            </div>
           </div>
         </div>
       </div>
@@ -2201,19 +2539,7 @@ export default function ProviderDetailPage() {
                     : t("openaiCompatibleDetails")}
               </h2>
               <p className="text-sm text-text-muted">
-                {isAnthropicProtocolCompatible
-                  ? t("messagesApi")
-                  : providerNode.apiType === "responses"
-                    ? t("responsesApi")
-                    : t("chatCompletions")}{" "}
-                · {(providerNode.baseUrl || "").replace(/\/$/, "")}/
-                {isCcCompatible
-                  ? (providerNode.chatPath || CC_COMPATIBLE_DEFAULT_CHAT_PATH).replace(/^\//, "")
-                  : isAnthropicCompatible
-                    ? (providerNode.chatPath || "/messages").replace(/^\//, "")
-                    : providerNode.apiType === "responses"
-                      ? (providerNode.chatPath || "/responses").replace(/^\//, "")
-                      : (providerNode.chatPath || "/chat/completions").replace(/^\//, "")}
+                {getApiLabel()} · {(providerNode.baseUrl || "").replace(/\/$/, "")}/{getApiPath()}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -2387,6 +2713,11 @@ export default function ProviderDetailPage() {
                       onToggleActive={(isActive) => handleUpdateConnectionStatus(conn.id, isActive)}
                       onToggleRateLimit={(enabled) => handleToggleRateLimit(conn.id, enabled)}
                       isCodex={providerId === "codex"}
+                      isCcCompatible={isCcCompatible}
+                      cliproxyapiEnabled={cpaProviderEnabled}
+                      onToggleCliproxyapiMode={(enabled) =>
+                        handleToggleCliproxyapiMode(conn.id, enabled)
+                      }
                       onToggleCodex5h={(enabled) =>
                         handleToggleCodexLimit(conn.id, "use5h", enabled)
                       }
@@ -2423,7 +2754,7 @@ export default function ProviderDetailPage() {
                         setProxyTarget({
                           level: "key",
                           id: conn.id,
-                          label: conn.name || conn.email || conn.id,
+                          label: pickDisplayValue([conn.name, conn.email], emailsVisible, conn.id),
                         })
                       }
                       hasProxy={!!connProxyMap[conn.id]?.proxy}
@@ -2532,7 +2863,11 @@ export default function ProviderDetailPage() {
                               setProxyTarget({
                                 level: "key",
                                 id: conn.id,
-                                label: conn.name || conn.email || conn.id,
+                                label: pickDisplayValue(
+                                  [conn.name, conn.email],
+                                  emailsVisible,
+                                  conn.id
+                                ),
                               })
                             }
                             hasProxy={!!connProxyMap[conn.id]?.proxy}
@@ -2556,8 +2891,8 @@ export default function ProviderDetailPage() {
           <h2 className="text-lg font-semibold mb-4">{t("availableModels")}</h2>
           {renderModelsSection()}
 
-          {/* Custom Models — available for providers without managed available-model metadata */}
-          {!isManagedAvailableModelsProvider && providerId !== "gemini" && (
+          {/* Custom Models — available for all providers */}
+          {!isManagedAvailableModelsProvider && (
             <CustomModelsSection
               providerId={providerId}
               providerAlias={providerDisplayAlias}
@@ -2705,7 +3040,9 @@ export default function ProviderDetailPage() {
                         {r.valid ? "check_circle" : "error"}
                       </span>
                       <div className="flex-1 min-w-0">
-                        <span className="font-medium">{r.connectionName}</span>
+                        <span className="font-medium">
+                          {pickDisplayValue([r.connectionName], emailsVisible, r.connectionName)}
+                        </span>
                       </div>
                       {r.latencyMs !== undefined && (
                         <span className="text-text-muted font-mono tabular-nums">
@@ -2875,11 +3212,21 @@ function ModelRow({
   getUpstreamHeadersRecord,
   saveModelCompatFlags,
   compatDisabled,
+  onToggleHidden,
+  togglingHidden,
 }: ModelRowProps) {
+  const isHidden = Boolean(model.isHidden);
   return (
-    <div className="flex min-w-[220px] max-w-md items-center gap-2 rounded-lg border border-border px-3 py-2 hover:bg-sidebar/50">
+    <div
+      className={`flex min-w-[220px] max-w-md items-center gap-2 rounded-lg border border-border px-3 py-2 hover:bg-sidebar/50 transition-opacity ${
+        isHidden ? "opacity-50" : ""
+      }`}
+    >
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-        <span className="material-symbols-outlined shrink-0 text-base text-text-muted">
+        <span
+          className="material-symbols-outlined shrink-0 text-base"
+          style={{ color: isHidden ? "var(--color-text-muted)" : undefined }}
+        >
           smart_toy
         </span>
         <code className="rounded bg-sidebar px-1.5 py-0.5 font-mono text-xs text-text-muted">
@@ -2895,7 +3242,23 @@ function ModelRow({
           </span>
         </button>
       </div>
-      <div className="shrink-0">
+      <div className="flex shrink-0 items-center gap-1">
+        {onToggleHidden && (
+          <button
+            onClick={() => onToggleHidden(model.id, !isHidden)}
+            disabled={togglingHidden}
+            className="rounded p-0.5 text-text-muted hover:bg-sidebar hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed"
+            title={
+              isHidden
+                ? providerText(t, "showModel", "Show model")
+                : providerText(t, "hideModel", "Hide model")
+            }
+          >
+            <span className="material-symbols-outlined text-sm">
+              {isHidden ? "visibility_off" : "visibility"}
+            </span>
+          </button>
+        )}
         <ModelCompatPopover
           t={t}
           effectiveModelNormalize={(p) => effectiveModelNormalize(model.id, p)}
@@ -2928,6 +3291,71 @@ ModelRow.propTypes = {
   compatDisabled: PropTypes.bool,
 };
 
+function ModelVisibilityToolbar({
+  t,
+  filterValue,
+  onFilterChange,
+  activeCount,
+  totalCount,
+  onSelectAll,
+  onDeselectAll,
+  selectAllDisabled,
+  deselectAllDisabled,
+}: {
+  t: ((key: string, values?: Record<string, unknown>) => string) & {
+    has?: (key: string) => boolean;
+  };
+  filterValue: string;
+  onFilterChange: (value: string) => void;
+  activeCount: number;
+  totalCount: number;
+  onSelectAll: () => void;
+  onDeselectAll: () => void;
+  selectAllDisabled?: boolean;
+  deselectAllDisabled?: boolean;
+}) {
+  return (
+    <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div className="relative min-w-[220px] flex-1">
+        <span className="material-symbols-outlined pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-[15px] text-text-muted">
+          search
+        </span>
+        <input
+          type="text"
+          value={filterValue}
+          onChange={(e) => onFilterChange(e.target.value)}
+          placeholder={providerText(t, "filterModels", "Filter models…")}
+          className="w-full rounded-lg border border-border bg-sidebar/50 py-1.5 pl-7 pr-3 text-xs text-text-main placeholder:text-text-muted focus:outline-none focus:ring-1 focus:ring-primary"
+        />
+      </div>
+      <button
+        onClick={onSelectAll}
+        disabled={selectAllDisabled}
+        className="flex items-center gap-1.5 rounded-lg border border-border bg-transparent px-2.5 py-1 text-[12px] text-text-main disabled:cursor-not-allowed disabled:opacity-50"
+        title={providerText(t, "selectAllModels", "Select all")}
+      >
+        <span className="material-symbols-outlined text-[16px]">done_all</span>
+        <span>{providerText(t, "selectAllModels", "Select all")}</span>
+      </button>
+      <button
+        onClick={onDeselectAll}
+        disabled={deselectAllDisabled}
+        className="flex items-center gap-1.5 rounded-lg border border-border bg-transparent px-2.5 py-1 text-[12px] text-text-main disabled:cursor-not-allowed disabled:opacity-50"
+        title={providerText(t, "deselectAllModels", "Deselect all")}
+      >
+        <span className="material-symbols-outlined text-[16px]">remove_done</span>
+        <span>{providerText(t, "deselectAllModels", "Deselect all")}</span>
+      </button>
+      <span className="whitespace-nowrap text-xs text-text-muted">
+        {providerText(t, "modelsActiveCount", "{active}/{total} active", {
+          active: activeCount,
+          total: totalCount,
+        })}
+      </span>
+    </div>
+  );
+}
+
 function PassthroughModelsSection({
   providerAlias,
   modelAliases,
@@ -2941,9 +3369,15 @@ function PassthroughModelsSection({
   getUpstreamHeadersRecord,
   saveModelCompatFlags,
   compatSavingModelId,
+  isModelHidden,
+  onToggleHidden,
+  onBulkToggleHidden,
+  bulkTogglePending,
+  togglingModelId,
 }: PassthroughModelsSectionProps) {
   const [newModel, setNewModel] = useState("");
   const [adding, setAdding] = useState(false);
+  const [modelFilter, setModelFilter] = useState("");
 
   const providerAliases = Object.entries(modelAliases).filter(([, model]: [string, any]) =>
     (model as string).startsWith(`${providerAlias}/`)
@@ -2952,12 +3386,20 @@ function PassthroughModelsSection({
   const allModels = providerAliases.map(([alias, fullModel]: [string, any]) => {
     const fmStr = fullModel as string;
     const prefix = `${providerAlias}/`;
+    const modelId = fmStr.startsWith(prefix) ? fmStr.slice(prefix.length) : fmStr;
     return {
-      modelId: fmStr.startsWith(prefix) ? fmStr.slice(prefix.length) : fmStr,
+      modelId,
       fullModel,
       alias,
+      isHidden: isModelHidden(modelId),
     };
   });
+  const filteredModels = modelFilter
+    ? allModels.filter(({ modelId }) => modelId.toLowerCase().includes(modelFilter.toLowerCase()))
+    : allModels;
+  const activeCount = allModels.filter((model) => !model.isHidden).length;
+  const hiddenFilteredCount = filteredModels.filter((model) => model.isHidden).length;
+  const visibleFilteredCount = filteredModels.length - hiddenFilteredCount;
 
   // Generate default alias from modelId (last part after /)
   const generateDefaultAlias = (modelId) => {
@@ -3015,11 +3457,33 @@ function PassthroughModelsSection({
       {/* Models list */}
       {allModels.length > 0 && (
         <div className="flex flex-col gap-3">
-          {allModels.map(({ modelId, fullModel, alias }) => (
+          <ModelVisibilityToolbar
+            t={t}
+            filterValue={modelFilter}
+            onFilterChange={setModelFilter}
+            activeCount={activeCount}
+            totalCount={allModels.length}
+            onSelectAll={() =>
+              onBulkToggleHidden(
+                filteredModels.map((model) => model.modelId),
+                false
+              )
+            }
+            onDeselectAll={() =>
+              onBulkToggleHidden(
+                filteredModels.map((model) => model.modelId),
+                true
+              )
+            }
+            selectAllDisabled={hiddenFilteredCount === 0 || bulkTogglePending}
+            deselectAllDisabled={visibleFilteredCount === 0 || bulkTogglePending}
+          />
+          {filteredModels.map(({ modelId, fullModel, alias, isHidden }) => (
             <PassthroughModelRow
               key={fullModel as string}
               modelId={modelId}
               fullModel={fullModel}
+              isHidden={isHidden}
               copied={copied}
               onCopy={onCopy}
               onDeleteAlias={() => onDeleteAlias(alias)}
@@ -3030,8 +3494,17 @@ function PassthroughModelsSection({
               getUpstreamHeadersRecord={(p) => getUpstreamHeadersRecord(modelId, p)}
               saveModelCompatFlags={saveModelCompatFlags}
               compatDisabled={compatSavingModelId === modelId}
+              onToggleHidden={onToggleHidden}
+              togglingHidden={togglingModelId === modelId}
             />
           ))}
+          {filteredModels.length === 0 && modelFilter && (
+            <p className="py-2 text-sm text-text-muted">
+              {providerText(t, "noModelsMatch", `No models match "${modelFilter}"`, {
+                filter: modelFilter,
+              })}
+            </p>
+          )}
         </div>
       )}
     </div>
@@ -3051,11 +3524,17 @@ PassthroughModelsSection.propTypes = {
   getUpstreamHeadersRecord: PropTypes.func.isRequired,
   saveModelCompatFlags: PropTypes.func.isRequired,
   compatSavingModelId: PropTypes.string,
+  isModelHidden: PropTypes.func.isRequired,
+  onToggleHidden: PropTypes.func.isRequired,
+  onBulkToggleHidden: PropTypes.func.isRequired,
+  bulkTogglePending: PropTypes.bool,
+  togglingModelId: PropTypes.string,
 };
 
 function PassthroughModelRow({
   modelId,
   fullModel,
+  isHidden,
   copied,
   onCopy,
   onDeleteAlias,
@@ -3066,11 +3545,20 @@ function PassthroughModelRow({
   getUpstreamHeadersRecord,
   saveModelCompatFlags,
   compatDisabled,
+  onToggleHidden,
+  togglingHidden,
 }: PassthroughModelRowProps) {
   return (
-    <div className="flex gap-0 rounded-lg border border-border p-3 hover:bg-sidebar/50">
+    <div
+      className={`flex gap-0 rounded-lg border border-border p-3 transition-opacity hover:bg-sidebar/50 ${
+        isHidden ? "opacity-50" : ""
+      }`}
+    >
       <div className="flex min-w-0 flex-1 items-start gap-3">
-        <span className="material-symbols-outlined shrink-0 text-base text-text-muted">
+        <span
+          className="material-symbols-outlined shrink-0 text-base text-text-muted"
+          style={{ color: isHidden ? "var(--color-text-muted)" : undefined }}
+        >
           smart_toy
         </span>
         <div className="min-w-0 flex-1">
@@ -3092,6 +3580,22 @@ function PassthroughModelRow({
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-1 self-start">
+        {onToggleHidden && (
+          <button
+            onClick={() => onToggleHidden(modelId, !isHidden)}
+            disabled={togglingHidden}
+            className="rounded p-0.5 text-text-muted hover:bg-sidebar hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
+            title={
+              isHidden
+                ? providerText(t, "showModel", "Show model")
+                : providerText(t, "hideModel", "Hide model")
+            }
+          >
+            <span className="material-symbols-outlined text-sm">
+              {isHidden ? "visibility_off" : "visibility"}
+            </span>
+          </button>
+        )}
         <ModelCompatPopover
           t={t}
           effectiveModelNormalize={(p) => effectiveModelNormalize(modelId, p)}
@@ -3118,6 +3622,7 @@ function PassthroughModelRow({
 PassthroughModelRow.propTypes = {
   modelId: PropTypes.string.isRequired,
   fullModel: PropTypes.string.isRequired,
+  isHidden: PropTypes.bool,
   copied: PropTypes.string,
   onCopy: PropTypes.func.isRequired,
   onDeleteAlias: PropTypes.func.isRequired,
@@ -3128,6 +3633,8 @@ PassthroughModelRow.propTypes = {
   getUpstreamHeadersRecord: PropTypes.func.isRequired,
   saveModelCompatFlags: PropTypes.func.isRequired,
   compatDisabled: PropTypes.bool,
+  onToggleHidden: PropTypes.func,
+  togglingHidden: PropTypes.bool,
 };
 
 // ============ Custom Models Section (for ALL providers) ============
@@ -3370,8 +3877,12 @@ function CustomModelsSection({
               onChange={(e) => setNewApiFormat(e.target.value)}
               className="w-full px-3 py-2 text-sm border border-border rounded-lg bg-background focus:outline-none focus:border-primary"
             >
-              <option value="chat-completions">Chat Completions</option>
-              <option value="responses">Responses API</option>
+              <option value="chat-completions">{t("chatCompletions")}</option>
+              <option value="responses">{t("responsesApi")}</option>
+              <option value="embeddings">{t("embeddings")}</option>
+              <option value="audio-transcriptions">{t("audioTranscriptions")}</option>
+              <option value="audio-speech">{t("audioSpeech")}</option>
+              <option value="images-generations">{t("imagesGenerations")}</option>
             </select>
           </div>
           <div className="flex-1">
@@ -3497,8 +4008,12 @@ function CustomModelsSection({
                             onChange={(e) => setEditingApiFormat(e.target.value)}
                             className="w-full px-2.5 py-2 text-xs border border-border rounded-lg bg-background text-text-main focus:outline-none focus:border-primary"
                           >
-                            <option value="chat-completions">Chat Completions</option>
-                            <option value="responses">Responses API</option>
+                            <option value="chat-completions">{t("chatCompletions")}</option>
+                            <option value="responses">{t("responsesApi")}</option>
+                            <option value="embeddings">{t("embeddings")}</option>
+                            <option value="audio-transcriptions">{t("audioTranscriptions")}</option>
+                            <option value="audio-speech">{t("audioSpeech")}</option>
+                            <option value="images-generations">{t("imagesGenerations")}</option>
                           </select>
                         </div>
                         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1 overflow-x-auto overflow-y-visible [scrollbar-width:thin]">
@@ -3629,10 +4144,16 @@ function CompatibleModelsSection({
   compatSavingModelId,
   onModelsChanged,
   allowImport,
+  isModelHidden,
+  onToggleHidden,
+  onBulkToggleHidden,
+  bulkTogglePending,
+  togglingModelId,
 }: CompatibleModelsSectionProps) {
   const [newModel, setNewModel] = useState("");
   const [adding, setAdding] = useState(false);
   const [importing, setImporting] = useState(false);
+  const [modelFilter, setModelFilter] = useState("");
   const notify = useNotificationStore();
 
   const providerAliases = useMemo(
@@ -3647,21 +4168,29 @@ function CompatibleModelsSection({
     const rows = providerAliases.map(([alias, fullModel]: [string, any]) => {
       const fmStr = fullModel as string;
       const prefix = `${providerStorageAlias}/`;
+      const modelId = fmStr.startsWith(prefix) ? fmStr.slice(prefix.length) : fmStr;
       return {
-        modelId: fmStr.startsWith(prefix) ? fmStr.slice(prefix.length) : fmStr,
+        modelId,
         alias,
+        isHidden: isModelHidden(modelId),
       };
     });
 
     const seenModelIds = new Set(rows.map((row) => row.modelId));
     for (const model of fallbackModels) {
       if (!model?.id || seenModelIds.has(model.id)) continue;
-      rows.push({ modelId: model.id, alias: null });
+      rows.push({ modelId: model.id, alias: null, isHidden: isModelHidden(model.id) });
       seenModelIds.add(model.id);
     }
 
     return rows;
-  }, [fallbackModels, providerAliases, providerStorageAlias]);
+  }, [fallbackModels, isModelHidden, providerAliases, providerStorageAlias]);
+  const filteredModels = modelFilter
+    ? allModels.filter(({ modelId }) => modelId.toLowerCase().includes(modelFilter.toLowerCase()))
+    : allModels;
+  const activeCount = allModels.filter((model) => !model.isHidden).length;
+  const hiddenFilteredCount = filteredModels.filter((model) => model.isHidden).length;
+  const visibleFilteredCount = filteredModels.length - hiddenFilteredCount;
 
   const resolveAlias = useCallback(
     (modelId: string, workingAliases: Record<string, string>) =>
@@ -3843,11 +4372,33 @@ function CompatibleModelsSection({
 
       {allModels.length > 0 && (
         <div className="flex flex-col gap-3">
-          {allModels.map(({ modelId, alias }) => (
+          <ModelVisibilityToolbar
+            t={t}
+            filterValue={modelFilter}
+            onFilterChange={setModelFilter}
+            activeCount={activeCount}
+            totalCount={allModels.length}
+            onSelectAll={() =>
+              onBulkToggleHidden(
+                filteredModels.map((model) => model.modelId),
+                false
+              )
+            }
+            onDeselectAll={() =>
+              onBulkToggleHidden(
+                filteredModels.map((model) => model.modelId),
+                true
+              )
+            }
+            selectAllDisabled={hiddenFilteredCount === 0 || bulkTogglePending}
+            deselectAllDisabled={visibleFilteredCount === 0 || bulkTogglePending}
+          />
+          {filteredModels.map(({ modelId, alias, isHidden }) => (
             <PassthroughModelRow
               key={`${providerStorageAlias}:${modelId}`}
               modelId={modelId}
               fullModel={`${providerDisplayAlias}/${modelId}`}
+              isHidden={isHidden}
               copied={copied}
               onCopy={onCopy}
               onDeleteAlias={() => handleDeleteModel(modelId, alias)}
@@ -3858,8 +4409,17 @@ function CompatibleModelsSection({
               getUpstreamHeadersRecord={(p) => getUpstreamHeadersRecord(modelId, p)}
               saveModelCompatFlags={saveModelCompatFlags}
               compatDisabled={compatSavingModelId === modelId}
+              onToggleHidden={onToggleHidden}
+              togglingHidden={togglingModelId === modelId}
             />
           ))}
+          {filteredModels.length === 0 && modelFilter && (
+            <p className="py-2 text-sm text-text-muted">
+              {providerText(t, "noModelsMatch", `No models match "${modelFilter}"`, {
+                filter: modelFilter,
+              })}
+            </p>
+          )}
         </div>
       )}
     </div>
@@ -3894,6 +4454,11 @@ CompatibleModelsSection.propTypes = {
   compatSavingModelId: PropTypes.string,
   onModelsChanged: PropTypes.func,
   allowImport: PropTypes.bool.isRequired,
+  isModelHidden: PropTypes.func.isRequired,
+  onToggleHidden: PropTypes.func.isRequired,
+  onBulkToggleHidden: PropTypes.func.isRequired,
+  bulkTogglePending: PropTypes.bool,
+  togglingModelId: PropTypes.string,
 };
 
 function CooldownTimer({ until }: CooldownTimerProps) {
@@ -4125,6 +4690,8 @@ function ConnectionRow({
   connection,
   isOAuth,
   isCodex,
+  isCcCompatible,
+  cliproxyapiEnabled,
   isFirst,
   isLast,
   onMoveUp,
@@ -4133,6 +4700,7 @@ function ConnectionRow({
   onToggleRateLimit,
   onToggleCodex5h,
   onToggleCodexWeekly,
+  onToggleCliproxyapiMode,
   onRetest,
   isRetesting,
   onEdit,
@@ -4150,8 +4718,13 @@ function ConnectionRow({
   isExportingCodexAuthFile,
 }: ConnectionRowProps) {
   const t = useTranslations("providers");
+  const emailsVisible = useEmailPrivacyStore((s) => s.emailsVisible);
   const displayName = isOAuth
-    ? connection.name || connection.email || connection.displayName || t("oauthAccount")
+    ? pickDisplayValue(
+        [connection.name, connection.email, connection.displayName],
+        emailsVisible,
+        t("oauthAccount")
+      )
     : connection.name;
   const applyCodexAuthLabel =
     typeof t.has === "function" && t.has("applyCodexAuthLocal")
@@ -4166,22 +4739,25 @@ function ConnectionRow({
   const [isCooldown, setIsCooldown] = useState(false);
   // T12: token expiry status — lazy init avoids calling Date.now() during render;
   // updates every 30s via interval only (no sync setState in effect body).
+  // Prefer tokenExpiresAt (updated on each refresh) over expiresAt (original grant date).
+  const effectiveExpiresAt = connection.tokenExpiresAt || connection.expiresAt;
   const getTokenMinsLeft = () => {
-    if (!isOAuth || !connection.expiresAt) return null;
-    const expiresMs = new Date(connection.expiresAt).getTime();
+    if (!isOAuth || !effectiveExpiresAt) return null;
+    const expiresMs = new Date(effectiveExpiresAt).getTime();
     return Math.floor((expiresMs - Date.now()) / 60000);
   };
   const [tokenMinsLeft, setTokenMinsLeft] = useState<number | null>(getTokenMinsLeft);
 
   useEffect(() => {
-    if (!isOAuth || !connection.expiresAt) return;
+    if (!isOAuth || !effectiveExpiresAt) return;
     const update = () => {
-      const expiresMs = new Date(connection.expiresAt).getTime();
+      const expiresMs = new Date(effectiveExpiresAt).getTime();
       setTokenMinsLeft(Math.floor((expiresMs - Date.now()) / 60000));
     };
+    update();
     const iv = setInterval(update, 30000);
     return () => clearInterval(iv);
-  }, [isOAuth, connection.expiresAt]);
+  }, [isOAuth, effectiveExpiresAt]);
 
   useEffect(() => {
     const checkCooldown = () => {
@@ -4216,6 +4792,7 @@ function ConnectionRow({
   const normalizedCodexPolicy = normalizeCodexLimitPolicy(codexPolicy);
   const codex5hEnabled = normalizedCodexPolicy.use5h;
   const codexWeeklyEnabled = normalizedCodexPolicy.useWeekly;
+  const cliproxyapiDeepMode = !!cliproxyapiEnabled;
 
   return (
     <div
@@ -4253,7 +4830,7 @@ function ConnectionRow({
               (tokenMinsLeft < 0 ? (
                 <span
                   className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-xs font-medium bg-red-500/15 text-red-500"
-                  title={`Token expired: ${connection.expiresAt}`}
+                  title={`Token expired: ${effectiveExpiresAt}`}
                 >
                   <span className="material-symbols-outlined text-[11px]">error</span>
                   expired
@@ -4278,9 +4855,9 @@ function ConnectionRow({
             {connection.lastError && connection.isActive !== false && (
               <span
                 className={`text-xs truncate max-w-[300px] ${statusPresentation.errorTextClass}`}
-                title={connection.lastError.replace(/<[^>]+>/gm, "")}
+                title={connection.lastError.replace(/[<>]/g, "")}
               >
-                {connection.lastError.replace(/<[^>]+>/gm, "")}
+                {connection.lastError.replace(/[<>]/g, "")}
               </span>
             )}
             <span className="text-xs text-text-muted">#{connection.priority}</span>
@@ -4305,6 +4882,27 @@ function ConnectionRow({
               <span className="material-symbols-outlined text-[13px]">shield</span>
               {rateLimitEnabled ? t("rateLimitProtected") : t("rateLimitUnprotected")}
             </button>
+            {isCcCompatible && (
+              <>
+                <span className="text-text-muted/30 select-none">|</span>
+                <button
+                  onClick={() => onToggleCliproxyapiMode?.(!cliproxyapiDeepMode)}
+                  className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-medium transition-all cursor-pointer ${
+                    cliproxyapiDeepMode
+                      ? "bg-indigo-500/15 text-indigo-500 hover:bg-indigo-500/25"
+                      : "bg-black/[0.03] dark:bg-white/[0.03] text-text-muted/50 hover:text-text-muted hover:bg-black/[0.06] dark:hover:bg-white/[0.06]"
+                  }`}
+                  title={
+                    cliproxyapiDeepMode
+                      ? "Using CLIProxyAPI for deeper Claude Code emulation (uTLS, multi-account, device profiles)"
+                      : "Enable CLIProxyAPI backend for deeper Claude Code OAuth emulation"
+                  }
+                >
+                  <span className="material-symbols-outlined text-[13px]">swap_horiz</span>
+                  CPA {cliproxyapiDeepMode ? "ON" : "OFF"}
+                </button>
+              </>
+            )}
             {isCodex && (
               <>
                 <span className="text-text-muted/30 select-none">|</span>
@@ -4494,6 +5092,9 @@ ConnectionRow.propTypes = {
   onToggleRateLimit: PropTypes.func.isRequired,
   onToggleCodex5h: PropTypes.func,
   onToggleCodexWeekly: PropTypes.func,
+  isCcCompatible: PropTypes.bool,
+  cliproxyapiEnabled: PropTypes.bool,
+  onToggleCliproxyapiMode: PropTypes.func,
   onRetest: PropTypes.func.isRequired,
   isRetesting: PropTypes.bool,
   onEdit: PropTypes.func.isRequired,
@@ -4504,6 +5105,56 @@ ConnectionRow.propTypes = {
   onExportCodexAuthFile: PropTypes.func,
   isExportingCodexAuthFile: PropTypes.bool,
 };
+
+const CONFIGURABLE_BASE_URL_PROVIDERS = new Set([
+  "bailian-coding-plan",
+  "xiaomi-mimo",
+  "heroku",
+  "databricks",
+  "snowflake",
+]);
+
+const DEFAULT_PROVIDER_BASE_URLS: Record<string, string> = {
+  "bailian-coding-plan": "https://coding-intl.dashscope.aliyuncs.com/apps/anthropic/v1",
+  "xiaomi-mimo": "https://token-plan-ams.xiaomimimo.com/v1",
+};
+
+function getProviderBaseUrlDefault(providerId?: string | null) {
+  return providerId ? DEFAULT_PROVIDER_BASE_URLS[providerId] || "" : "";
+}
+
+function getProviderBaseUrlHint(providerId?: string | null) {
+  switch (providerId) {
+    case "bailian-coding-plan":
+      return "Optional: Custom base URL for bailian-coding-plan provider";
+    case "xiaomi-mimo":
+      return "Optional: Xiaomi MiMo token-plan base URL. Examples: https://token-plan-ams.xiaomimimo.com/v1, https://token-plan-sgp.xiaomimimo.com/v1, https://token-plan-cn.xiaomimimo.com/v1. The app will append /chat/completions.";
+    case "heroku":
+      return "Required: paste the Heroku Inference base URL. The app will append /v1/chat/completions.";
+    case "databricks":
+      return "Required: paste the Databricks serving-endpoints base URL. The app will append /chat/completions.";
+    case "snowflake":
+      return "Required: paste the Snowflake account base URL. The app will append /api/v2/cortex/inference:complete.";
+    default:
+      return undefined;
+  }
+}
+
+function getProviderBaseUrlPlaceholder(providerId?: string | null) {
+  switch (providerId) {
+    case "bailian-coding-plan":
+    case "xiaomi-mimo":
+      return getProviderBaseUrlDefault(providerId);
+    case "heroku":
+      return "https://us.inference.heroku.com";
+    case "databricks":
+      return "https://adb-1234567890123456.7.azuredatabricks.net/serving-endpoints";
+    case "snowflake":
+      return "https://example-account.snowflakecomputing.com";
+    default:
+      return "";
+  }
+}
 
 function AddApiKeyModal({
   isOpen,
@@ -4516,22 +5167,25 @@ function AddApiKeyModal({
   onClose,
 }: AddApiKeyModalProps) {
   const t = useTranslations("providers");
-  const isBailian = provider === "bailian-coding-plan";
-  const defaultBailianUrl = "https://coding-intl.dashscope.aliyuncs.com/apps/anthropic/v1";
+  const usesBaseUrl = CONFIGURABLE_BASE_URL_PROVIDERS.has(provider || "");
+  const defaultBaseUrl = getProviderBaseUrlDefault(provider);
   const isVertex = provider === "vertex";
   const defaultRegion = "us-central1";
-  const isGlm = provider === "glm";
+  const isGlm = provider === "glm" || provider === "glmt";
   const isQoder = provider === "qoder";
+  const isCloudflare = provider === "cloudflare-ai";
 
   const [formData, setFormData] = useState({
     name: "",
     apiKey: "",
     priority: 1,
-    baseUrl: isBailian ? defaultBailianUrl : "",
+    baseUrl: defaultBaseUrl,
     region: isVertex ? defaultRegion : "",
     apiRegion: "international",
     validationModelId: "",
     customUserAgent: "",
+    accountId: "",
+    consoleApiKey: "",
   });
   const [validating, setValidating] = useState(false);
   const [validationResult, setValidationResult] = useState(null);
@@ -4551,6 +5205,7 @@ function AddApiKeyModal({
           apiKey: formData.apiKey,
           validationModelId: formData.validationModelId || undefined,
           customUserAgent: formData.customUserAgent.trim() || undefined,
+          baseUrl: formData.baseUrl.trim() || undefined,
         }),
       });
       const data = await res.json();
@@ -4563,19 +5218,19 @@ function AddApiKeyModal({
   };
 
   const handleSubmit = async () => {
-    if (!provider || !formData.apiKey) return;
+    if (!provider || (!isCompatible && !formData.apiKey)) return;
 
     setSaving(true);
     setSaveError(null);
     try {
-      let validatedBailianBaseUrl = null;
-      if (isBailian) {
-        const checked = normalizeAndValidateHttpBaseUrl(formData.baseUrl, defaultBailianUrl);
+      let validatedBaseUrl = null;
+      if (usesBaseUrl) {
+        const checked = normalizeAndValidateHttpBaseUrl(formData.baseUrl, defaultBaseUrl);
         if (checked.error) {
           setSaveError(checked.error);
           return;
         }
-        validatedBailianBaseUrl = checked.value;
+        validatedBaseUrl = checked.value;
       }
 
       let isValid = false;
@@ -4590,6 +5245,7 @@ function AddApiKeyModal({
             apiKey: formData.apiKey,
             validationModelId: formData.validationModelId || undefined,
             customUserAgent: formData.customUserAgent.trim() || undefined,
+            baseUrl: formData.baseUrl.trim() || undefined,
           }),
         });
         const data = await res.json();
@@ -4610,12 +5266,17 @@ function AddApiKeyModal({
       if (formData.customUserAgent.trim()) {
         providerSpecificData.customUserAgent = formData.customUserAgent.trim();
       }
-      if (isBailian) {
-        providerSpecificData.baseUrl = validatedBailianBaseUrl;
+      if (provider === "bailian-coding-plan" && formData.consoleApiKey.trim()) {
+        providerSpecificData.consoleApiKey = formData.consoleApiKey.trim();
+      }
+      if (usesBaseUrl) {
+        providerSpecificData.baseUrl = validatedBaseUrl;
       } else if (isVertex) {
         providerSpecificData.region = formData.region;
       } else if (isGlm) {
         providerSpecificData.apiRegion = formData.apiRegion;
+      } else if (isCloudflare && formData.accountId.trim()) {
+        providerSpecificData.accountId = formData.accountId.trim();
       }
 
       const payload = {
@@ -4674,7 +5335,7 @@ function AddApiKeyModal({
           <div className="pt-6">
             <Button
               onClick={handleValidate}
-              disabled={!formData.apiKey || validating || saving}
+              disabled={(!isCompatible && !formData.apiKey) || validating || saving}
               variant="secondary"
             >
               {validating ? t("checking") : t("check")}
@@ -4731,6 +5392,16 @@ function AddApiKeyModal({
               placeholder="my-app/1.0"
               hint="Optional override sent upstream as the User-Agent header for this connection"
             />
+            {provider === "bailian-coding-plan" && (
+              <Input
+                label="Console API Key (Oracle)"
+                value={formData.consoleApiKey}
+                onChange={(e) => setFormData({ ...formData, consoleApiKey: e.target.value })}
+                placeholder="Alibaba Console API Key"
+                hint="Required for quota fetching. Do not share."
+                type="password"
+              />
+            )}
           </div>
         )}
         <Input
@@ -4748,13 +5419,13 @@ function AddApiKeyModal({
             setFormData({ ...formData, priority: Number.parseInt(e.target.value) || 1 })
           }
         />
-        {isBailian && (
+        {usesBaseUrl && (
           <Input
             label="Base URL"
             value={formData.baseUrl}
             onChange={(e) => setFormData({ ...formData, baseUrl: e.target.value })}
-            placeholder={defaultBailianUrl}
-            hint="Optional: Custom base URL for bailian-coding-plan provider"
+            placeholder={getProviderBaseUrlPlaceholder(provider)}
+            hint={getProviderBaseUrlHint(provider)}
           />
         )}
         {isVertex && (
@@ -4764,6 +5435,15 @@ function AddApiKeyModal({
             onChange={(e) => setFormData({ ...formData, region: e.target.value })}
             placeholder={defaultRegion}
             hint="ex: us-central1 ou europe-west4. Partner models usam a região global automaticamente."
+          />
+        )}
+        {isCloudflare && (
+          <Input
+            label="Account ID"
+            value={formData.accountId}
+            onChange={(e) => setFormData({ ...formData, accountId: e.target.value })}
+            placeholder="Cloudflare Account ID"
+            hint="Find it in the Cloudflare dashboard URL or settings"
           />
         )}
         {isGlm && (
@@ -4786,7 +5466,12 @@ function AddApiKeyModal({
           <Button
             onClick={handleSubmit}
             fullWidth
-            disabled={!formData.name || !formData.apiKey || saving}
+            disabled={
+              !formData.name ||
+              (!isCompatible && !formData.apiKey) ||
+              saving ||
+              (usesBaseUrl && !formData.baseUrl.trim() && !defaultBaseUrl)
+            }
           >
             {saving ? t("saving") : t("save")}
           </Button>
@@ -4836,6 +5521,11 @@ function EditConnectionModal({ isOpen, connection, onSave, onClose }: EditConnec
     validationModelId: "",
     tag: "",
     customUserAgent: "",
+    accountId: "",
+    codexReasoningEffort: "medium",
+    codexFastServiceTier: false,
+    codexOpenaiStoreEnabled: false,
+    consoleApiKey: "",
   });
   const [testing, setTesting] = useState(false);
   const [testResult, setTestResult] = useState(null);
@@ -4846,11 +5536,15 @@ function EditConnectionModal({ isOpen, connection, onSave, onClose }: EditConnec
   const [extraApiKeys, setExtraApiKeys] = useState<string[]>([]);
   const [newExtraKey, setNewExtraKey] = useState("");
   const [showAdvanced, setShowAdvanced] = useState(false);
+  const { emailsVisible: showEmail, toggleEmailVisibility: toggleShowEmail } =
+    useEmailPrivacyStore();
 
-  const isBailian = connection?.provider === "bailian-coding-plan";
-  const defaultBailianUrl = "https://coding-intl.dashscope.aliyuncs.com/apps/anthropic/v1";
+  const usesBaseUrl = CONFIGURABLE_BASE_URL_PROVIDERS.has(connection?.provider || "");
+  const defaultBaseUrl = getProviderBaseUrlDefault(connection?.provider);
   const isVertex = connection?.provider === "vertex";
-  const isGlm = connection?.provider === "glm";
+  const isGlm = connection?.provider === "glm" || connection?.provider === "glmt";
+  const isCloudflare = connection?.provider === "cloudflare-ai";
+  const isCodex = connection?.provider === "codex";
   const defaultRegion = "us-central1";
 
   useEffect(() => {
@@ -4862,28 +5556,39 @@ function EditConnectionModal({ isOpen, connection, onSave, onClose }: EditConnec
       const rawCustomUserAgent = connection.providerSpecificData?.customUserAgent;
       const existingCustomUserAgent =
         typeof rawCustomUserAgent === "string" ? rawCustomUserAgent : "";
+      const rawAccountId = connection.providerSpecificData?.accountId;
+      const existingAccountId = typeof rawAccountId === "string" ? rawAccountId : "";
+      const codexRequestDefaults = getCodexRequestDefaults(connection.providerSpecificData);
+      const rawConsoleApiKey = connection.providerSpecificData?.consoleApiKey;
+      const existingConsoleApiKey = typeof rawConsoleApiKey === "string" ? rawConsoleApiKey : "";
       setFormData({
         name: connection.name || "",
         priority: connection.priority || 1,
         apiKey: "",
         healthCheckInterval: connection.healthCheckInterval ?? 60,
-        baseUrl: existingBaseUrl || (isBailian ? defaultBailianUrl : ""),
+        baseUrl: existingBaseUrl || defaultBaseUrl,
         region: existingRegion || (isVertex ? defaultRegion : ""),
         apiRegion: (connection.providerSpecificData?.apiRegion as string) || "international",
         validationModelId: (connection.providerSpecificData?.validationModelId as string) || "",
         tag: (connection.providerSpecificData?.tag as string) || "",
         customUserAgent: existingCustomUserAgent,
+        accountId: existingAccountId,
+        codexReasoningEffort: codexRequestDefaults.reasoningEffort,
+        codexFastServiceTier: codexRequestDefaults.serviceTier === "priority",
+        codexOpenaiStoreEnabled: connection.providerSpecificData?.openaiStoreEnabled === true,
+        consoleApiKey: existingConsoleApiKey,
       });
       // Load existing extra keys from providerSpecificData
       const existing = connection.providerSpecificData?.extraApiKeys;
       setExtraApiKeys(Array.isArray(existing) ? existing : []);
       setNewExtraKey("");
       setShowAdvanced(!!existingCustomUserAgent);
+      // email visibility controlled by global store
       setTestResult(null);
       setValidationResult(null);
       setSaveError(null);
     }
-  }, [connection, isBailian, isVertex]);
+  }, [connection, defaultBaseUrl, isVertex]);
 
   const handleTest = async () => {
     if (!connection?.provider) return;
@@ -4915,7 +5620,7 @@ function EditConnectionModal({ isOpen, connection, onSave, onClose }: EditConnec
   };
 
   const handleValidate = async () => {
-    if (!connection?.provider || !formData.apiKey) return;
+    if (!connection?.provider || (!isCompatible && !formData.apiKey)) return;
     setValidating(true);
     setValidationResult(null);
     try {
@@ -4927,6 +5632,7 @@ function EditConnectionModal({ isOpen, connection, onSave, onClose }: EditConnec
           apiKey: formData.apiKey,
           validationModelId: formData.validationModelId || undefined,
           customUserAgent: formData.customUserAgent.trim() || undefined,
+          baseUrl: formData.baseUrl.trim() || undefined,
         }),
       });
       const data = await res.json();
@@ -4948,14 +5654,14 @@ function EditConnectionModal({ isOpen, connection, onSave, onClose }: EditConnec
         healthCheckInterval: formData.healthCheckInterval,
       };
 
-      let validatedBailianBaseUrl = null;
-      if (isBailian) {
-        const checked = normalizeAndValidateHttpBaseUrl(formData.baseUrl, defaultBailianUrl);
+      let validatedBaseUrl = null;
+      if (usesBaseUrl) {
+        const checked = normalizeAndValidateHttpBaseUrl(formData.baseUrl, defaultBaseUrl);
         if (checked.error) {
           setSaveError(checked.error);
           return;
         }
-        validatedBailianBaseUrl = checked.value;
+        validatedBaseUrl = checked.value;
       }
 
       if (!isOAuth && formData.apiKey) {
@@ -4973,6 +5679,7 @@ function EditConnectionModal({ isOpen, connection, onSave, onClose }: EditConnec
                 apiKey: formData.apiKey,
                 validationModelId: formData.validationModelId || undefined,
                 customUserAgent: formData.customUserAgent.trim() || undefined,
+                baseUrl: formData.baseUrl.trim() || undefined,
               }),
             });
             const data = await res.json();
@@ -5002,16 +5709,24 @@ function EditConnectionModal({ isOpen, connection, onSave, onClose }: EditConnec
           tag: formData.tag.trim() || undefined,
           customUserAgent: formData.customUserAgent.trim(),
         };
+        if (connection.provider === "bailian-coding-plan") {
+          if (formData.consoleApiKey.trim()) {
+            updates.providerSpecificData.consoleApiKey = formData.consoleApiKey.trim();
+          } else {
+            updates.providerSpecificData.consoleApiKey = undefined;
+          }
+        }
         if (formData.validationModelId) {
           updates.providerSpecificData.validationModelId = formData.validationModelId;
         }
-        // Update baseUrl for bailian-coding-plan
-        if (isBailian) {
-          updates.providerSpecificData.baseUrl = validatedBailianBaseUrl;
+        if (usesBaseUrl) {
+          updates.providerSpecificData.baseUrl = validatedBaseUrl;
         } else if (isVertex) {
           updates.providerSpecificData.region = formData.region;
         } else if (isGlm) {
           updates.providerSpecificData.apiRegion = formData.apiRegion;
+        } else if (isCloudflare && formData.accountId.trim()) {
+          updates.providerSpecificData.accountId = formData.accountId.trim();
         }
       } else {
         // Also persist tag for OAuth accounts
@@ -5019,6 +5734,14 @@ function EditConnectionModal({ isOpen, connection, onSave, onClose }: EditConnec
           ...(connection.providerSpecificData || {}),
           tag: formData.tag.trim() || undefined,
         };
+        if (isCodex) {
+          updates.providerSpecificData.requestDefaults = {
+            reasoningEffort: formData.codexReasoningEffort,
+            ...(formData.codexFastServiceTier ? { serviceTier: "priority" } : {}),
+          };
+          updates.providerSpecificData.openaiStoreEnabled =
+            formData.codexOpenaiStoreEnabled === true;
+        }
       }
       const error = (await onSave(updates)) as void | unknown;
       if (error) {
@@ -5056,10 +5779,47 @@ function EditConnectionModal({ isOpen, connection, onSave, onClose }: EditConnec
           placeholder="e.g. personal, work, team-a"
           hint="Used to group accounts in the provider view"
         />
+        {isCodex && (
+          <div className="flex flex-col gap-4 rounded-lg border border-border/50 bg-surface/20 p-4">
+            <Select
+              label="Default thinking strength"
+              value={formData.codexReasoningEffort}
+              options={CODEX_REASONING_STRENGTH_OPTIONS}
+              onChange={(e) => setFormData({ ...formData, codexReasoningEffort: e.target.value })}
+              hint="Used when the client does not send a reasoning effort and the global Thinking Budget mode is passthrough."
+            />
+            <Toggle
+              checked={formData.codexFastServiceTier}
+              onChange={(checked) => setFormData({ ...formData, codexFastServiceTier: checked })}
+              label="Codex Fast Service Tier"
+              description="When enabled, injects `service_tier=priority` for this connection if the client leaves the tier unset."
+            />
+            <Toggle
+              checked={formData.codexOpenaiStoreEnabled}
+              onChange={(checked) => setFormData({ ...formData, codexOpenaiStoreEnabled: checked })}
+              label="OpenAI Responses Store"
+              description="Preserves `store`, `previous_response_id`, and adds a stable fallback `session_id` for long Codex sessions. Enable only when the upstream account accepts stored Responses."
+            />
+          </div>
+        )}
         {isOAuth && connection.email && (
           <div className="bg-sidebar/50 p-3 rounded-lg">
             <p className="text-sm text-text-muted mb-1">{t("email")}</p>
-            <p className="font-medium">{connection.email}</p>
+            <div className="flex items-center gap-2">
+              <p className="font-medium" title={showEmail ? connection.email : undefined}>
+                {showEmail ? connection.email : maskEmail(connection.email)}
+              </p>
+              <button
+                type="button"
+                onClick={toggleShowEmail}
+                className="rounded p-1 text-text-muted hover:bg-sidebar hover:text-primary"
+                title={showEmail ? "Hide email" : "Show email"}
+              >
+                <span className="material-symbols-outlined text-sm">
+                  {showEmail ? "visibility_off" : "visibility"}
+                </span>
+              </button>
+            </div>
           </div>
         )}
         {isOAuth && (
@@ -5099,7 +5859,7 @@ function EditConnectionModal({ isOpen, connection, onSave, onClose }: EditConnec
               <div className="pt-6">
                 <Button
                   onClick={handleValidate}
-                  disabled={!formData.apiKey || validating || saving}
+                  disabled={(!isCompatible && !formData.apiKey) || validating || saving}
                   variant="secondary"
                 >
                   {validating ? t("checking") : t("check")}
@@ -5143,6 +5903,16 @@ function EditConnectionModal({ isOpen, connection, onSave, onClose }: EditConnec
                   placeholder="my-app/1.0"
                   hint="Optional override sent upstream as the User-Agent header for this connection"
                 />
+                {connection.provider === "bailian-coding-plan" && (
+                  <Input
+                    label="Console API Key (Oracle)"
+                    value={formData.consoleApiKey}
+                    onChange={(e) => setFormData({ ...formData, consoleApiKey: e.target.value })}
+                    placeholder="Alibaba Console API Key"
+                    hint="Required for quota fetching. Do not share."
+                    type="password"
+                  />
+                )}
               </div>
             )}
             <Input
@@ -5155,13 +5925,13 @@ function EditConnectionModal({ isOpen, connection, onSave, onClose }: EditConnec
           </>
         )}
 
-        {isBailian && (
+        {usesBaseUrl && (
           <Input
             label="Base URL"
             value={formData.baseUrl}
             onChange={(e) => setFormData({ ...formData, baseUrl: e.target.value })}
-            placeholder={defaultBailianUrl}
-            hint="Custom base URL for bailian-coding-plan provider"
+            placeholder={getProviderBaseUrlPlaceholder(connection.provider)}
+            hint={getProviderBaseUrlHint(connection.provider)}
           />
         )}
 
@@ -5172,6 +5942,16 @@ function EditConnectionModal({ isOpen, connection, onSave, onClose }: EditConnec
             onChange={(e) => setFormData({ ...formData, region: e.target.value })}
             placeholder={defaultRegion}
             hint="ex: us-central1 ou europe-west4. Partner models usam a região global automaticamente."
+          />
+        )}
+
+        {isCloudflare && (
+          <Input
+            label="Account ID"
+            value={formData.accountId}
+            onChange={(e) => setFormData({ ...formData, accountId: e.target.value })}
+            placeholder="Cloudflare Account ID"
+            hint="Find it in the Cloudflare dashboard URL or settings"
           />
         )}
 
@@ -5352,6 +6132,10 @@ function EditCompatibleNodeModal({
   const apiTypeOptions = [
     { value: "chat", label: t("chatCompletions") },
     { value: "responses", label: t("responsesApi") },
+    { value: "embeddings", label: t("embeddings") },
+    { value: "audio-transcriptions", label: t("audioTranscriptions") },
+    { value: "audio-speech", label: t("audioSpeech") },
+    { value: "images-generations", label: t("imagesGenerations") },
   ];
 
   const handleSubmit = async () => {
