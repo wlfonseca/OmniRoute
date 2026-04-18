@@ -340,7 +340,9 @@ export async function checkConnection(conn) {
     }
 
     if (result.expiresIn) {
-      updateData.tokenExpiresAt = new Date(Date.now() + result.expiresIn * 1000).toISOString();
+      const expiresAt = new Date(Date.now() + result.expiresIn * 1000).toISOString();
+      updateData.expiresAt = expiresAt;
+      updateData.tokenExpiresAt = expiresAt;
     }
 
     if (result.providerSpecificData) {

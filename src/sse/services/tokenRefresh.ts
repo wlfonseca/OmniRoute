@@ -95,7 +95,9 @@ export async function updateProviderCredentials(connectionId: string, newCredent
       updates.refreshToken = newCredentials.refreshToken;
     }
     if (newCredentials.expiresIn) {
-      updates.expiresAt = new Date(Date.now() + newCredentials.expiresIn * 1000).toISOString();
+      const expiresAt = new Date(Date.now() + newCredentials.expiresIn * 1000).toISOString();
+      updates.expiresAt = expiresAt;
+      updates.tokenExpiresAt = expiresAt;
       updates.expiresIn = newCredentials.expiresIn;
     }
     if (newCredentials.providerSpecificData) {
@@ -143,6 +145,9 @@ export async function checkAndRefreshToken(provider: string, credentials: any) {
           expiresAt: newCredentials.expiresIn
             ? new Date(Date.now() + newCredentials.expiresIn * 1000).toISOString()
             : updatedCredentials.expiresAt,
+          tokenExpiresAt: newCredentials.expiresIn
+            ? new Date(Date.now() + newCredentials.expiresIn * 1000).toISOString()
+            : updatedCredentials.tokenExpiresAt,
         };
       }
     }

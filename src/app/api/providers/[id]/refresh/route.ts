@@ -55,12 +55,15 @@ export async function POST(_request: Request, { params }: { params: Promise<{ id
       );
     }
 
-    // Persist new credentials to DB
-    await updateProviderCredentials(id, newCredentials);
-
     const expiresAt = newCredentials.expiresIn
       ? new Date(Date.now() + newCredentials.expiresIn * 1000).toISOString()
       : null;
+    const tokenExpiresAt = expiresAt;
+
+    await updateProviderCredentials(id, {
+      ...newCredentials,
+      ...(expiresAt && { tokenExpiresAt: expiresAt }),
+    });
 
     return NextResponse.json({
       success: true,
