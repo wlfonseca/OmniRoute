@@ -862,6 +862,17 @@ export const APIKEY_PROVIDERS = {
     website: "https://api.laozhang.ai",
     passthroughModels: true,
   },
+  coarena: {
+    id: "coarena",
+    alias: "coarena",
+    name: "CoArena",
+    icon: "emoji_events",
+    color: "#7C3AED",
+    textIcon: "CA",
+    website: "https://coarena.ai",
+    hasFree: true,
+    freeNote: "4 modelos gratuitos: GPT-6 Luna, Gemini 3.8 Flash, DeepSeek V4.1 Flash, Ergo 1.0",
+  },
 };
 
 // Search Providers

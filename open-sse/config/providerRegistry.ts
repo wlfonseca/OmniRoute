@@ -1924,6 +1924,32 @@ export const REGISTRY: Record<string, RegistryEntry> = {
     ],
     passthroughModels: true,
   },
+
+  coarena: {
+    id: "coarena",
+    alias: "coarena",
+    format: "openai",
+    executor: "default",
+    baseUrl: "https://coarena.ai/api/v1/chat/completions",
+    modelsUrl: "https://coarena.ai/api/v1/models",
+    authType: "apikey",
+    authHeader: "bearer",
+    // Free models: deepseek-v4-1-flash-1017, ergo-1-0, gemini-3-8-flash, gpt-6-luna
+    models: [
+      { id: "gpt-6-luna", name: "GPT-6 Luna (Free)" },
+      { id: "gemini-3-8-flash", name: "Gemini 3.8 Flash (Free)" },
+      { id: "deepseek-v4-1-flash-1017", name: "DeepSeek V4.1 Flash (Free)" },
+      { id: "ergo-1-0", name: "Ergo 1.0 (Free)" },
+      { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5" },
+      { id: "claude-opus-5-5", name: "Claude Opus 5.5" },
+      { id: "claude-haiku-5-5", name: "Claude Haiku 5.5" },
+      { id: "claude-fable-5-2", name: "Claude Fable 5.2" },
+      { id: "gpt-6-astra", name: "GPT-6 Astra" },
+      { id: "gpt-6-2-astra", name: "GPT-6.2 Astra" },
+      { id: "gemini-4-carbon", name: "Gemini 4 Carbon" },
+      { id: "kimi-k3", name: "Kimi K3" },
+    ],
+  },
 };
 
 // ── Generator Functions ───────────────────────────────────────────────────
