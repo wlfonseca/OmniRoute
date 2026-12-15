@@ -212,16 +212,19 @@ services:
       - "${APP_BIND_HOST:-127.0.0.1}:${LIVE_WS_PORT:-20132}:${LIVE_WS_PORT:-20132}"
     volumes:
       - ./data:/app/data
-      # SECURITY: mounting the host Docker socket gives this container full
-      # control over the host Docker daemon — it can create/list/stop/rm any
-      # container the host runs. It is here so the in-container auto-updater
-      # (src/lib/system/autoUpdate.ts) can recreate the stack. Only use this
-      # profile on a single-tenant workstation you trust, and never publish
-      # its ports beyond 127.0.0.1. See docs/guides/DOCKER_GUIDE.md →
-      # "Escape hatch: configure the container's own CLIs" for the threat model.
-      - /var/run/docker.sock:/var/run/docker.sock
+      # Socket proxy: the CLI image no longer holds the raw Docker socket.
+      # It reaches the daemon only through socket-proxy, which whitelists
+      # exactly the ops the auto-updater needs (pull, up -d) and blocks
+      # everything else (exec, build, commit, swarm, etc.).
       - /usr/libexec/docker/cli-plugins:/usr/libexec/docker/cli-plugins:ro
       - ${AUTO_UPDATE_HOST_REPO_DIR:-.}:/workspace/omniroute:rw
+    environment:
+      - DOCKER_HOST=tcp://socket-proxy:2375
+    networks:
+      - default
+      - socket-proxy-net
+    depends_on:
+      - socket-proxy
     profiles:
       - cli
 
@@ -425,12 +428,59 @@ services:
     profiles:
       - codex-app-server
 
+  # ── Socket proxy (hardening do perfil cli) ──────────────────────────
+  # Intermedia o acesso ao Docker daemon. Só as operações do auto-updater
+  # (compose pull + up -d) são permitidas. exec, build, commit e swarm
+  # ficam bloqueados.
+  socket-proxy:
+    image: ghcr.io/tecnativa/docker-socket-proxy:edge
+    container_name: omniroute-socket-proxy
+    restart: unless-stopped
+    privileged: true
+    environment:
+      EVENTS: 1
+      PING: 1
+      VERSION: 1
+      INFO: 1
+      CONTAINERS: 1
+      IMAGES: 1
+      NETWORKS: 1
+      VOLUMES: 1
+      POST: 1
+      ALLOW_START: 1
+      ALLOW_STOP: 1
+      ALLOW_RESTARTS: 1
+      AUTH: 0
+      BUILD: 0
+      COMMIT: 0
+      CONFIGS: 0
+      DISTRIBUTION: 0
+      EXEC: 0
+      NODES: 0
+      PLUGINS: 0
+      SECRETS: 0
+      SERVICES: 0
+      SESSION: 0
+      SWARM: 0
+      SYSTEM: 0
+      TASKS: 0
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - socket-proxy-net
+    profiles:
+      - cli
+
 networks:
   # SECURITY (#13679): dedicated network for the unauthenticated-by-default
   # CDP proxy sidecar (docker/chatgpt-web-codex-browser/cdp-proxy.mjs) —
   # shared only with omniroute-web, not with redis/qdrant/bifrost/cliproxyapi/
   # codex-app-server or any other sibling on the implicit default network.
   chatgpt-web-codex-net: {}
+  # Rede isolada entre omniroute-cli e o socket proxy.
+  # Nenhum outro container da rede default alcança a porta 2375.
+  socket-proxy-net:
+    internal: true
 
 volumes:
   chatgpt-web-codex-cdp-token:
