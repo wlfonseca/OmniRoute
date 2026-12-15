@@ -1,10 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Card, Button, Input, Toggle } from "@/shared/components";
+import { Checkbox, CheckboxGroup } from "@omniroute/ui-kit/checkbox";
+import { Card, Button, Input, Toggle, Modal } from "@/shared/components";
+import Icon from "@/shared/components/Icon";
 import { AI_PROVIDERS } from "@/shared/constants/providers";
+import ProviderIcon from "@/shared/components/ProviderIcon";
+import { corsOriginsSchema } from "@/shared/validation/corsOrigins";
 import IPFilterSection from "./IPFilterSection";
+import PiiMaskingCard from "./PiiMaskingCard";
 import SessionInfoCard from "./SessionInfoCard";
+import AuthzSection from "./AuthzSection";
+import MfaSection from "./MfaSection";
 import { useTranslations } from "next-intl";
 
 export default function SecurityTab() {
@@ -12,20 +19,54 @@ export default function SecurityTab() {
   const [loading, setLoading] = useState(true);
   const [passwords, setPasswords] = useState({ current: "", new: "", confirm: "" });
   const [passStatus, setPassStatus] = useState({ type: "", message: "" });
+  const [confirmError, setConfirmError] = useState("");
   const [passLoading, setPassLoading] = useState(false);
+
+  const [requireLoginModalOpen, setRequireLoginModalOpen] = useState(false);
+  // Security-policy change waiting for the current password: `requireLogin`,
+  // `bruteForceProtection` and `corsOrigins` all need `currentPassword` once a password is set.
+  const [pendingSecurityUpdate, setPendingSecurityUpdate] = useState<Record<
+    string,
+    unknown
+  > | null>(null);
+  const [savedCorsOrigins, setSavedCorsOrigins] = useState("");
+  const [requireLoginPassword, setRequireLoginPassword] = useState("");
+  const [requireLoginError, setRequireLoginError] = useState("");
+  const [requireLoginLoading, setRequireLoginLoading] = useState(false);
+
   const t = useTranslations("settings");
+  const tc = useTranslations("common");
+  const getSettingsLabel = (key: string, fallback: string) =>
+    typeof t.has === "function" && t.has(key) ? t(key) : fallback;
 
   useEffect(() => {
     fetch("/api/settings")
       .then((res) => res.json())
       .then((data) => {
         setSettings(data);
+        setSavedCorsOrigins(typeof data?.corsOrigins === "string" ? data.corsOrigins : "");
         setLoading(false);
       })
       .catch(() => setLoading(false));
   }, []);
 
-  const updateRequireLogin = async (requireLogin) => {
+  const rememberSavedSecurityValues = (update: Record<string, unknown>) => {
+    if (typeof update.corsOrigins === "string") setSavedCorsOrigins(update.corsOrigins);
+  };
+
+  const openSecurityUpdateModal = (update: Record<string, unknown>) => {
+    setPendingSecurityUpdate(update);
+    setRequireLoginPassword("");
+    setRequireLoginError("");
+    setRequireLoginModalOpen(true);
+  };
+
+  const updateRequireLogin = async (requireLogin: boolean) => {
+    if (settings.hasPassword) {
+      openSecurityUpdateModal({ requireLogin });
+      return;
+    }
+
     try {
       const res = await fetch("/api/settings", {
         method: "PATCH",
@@ -33,10 +74,41 @@ export default function SecurityTab() {
         body: JSON.stringify({ requireLogin }),
       });
       if (res.ok) {
-        setSettings((prev) => ({ ...prev, requireLogin }));
+        setSettings((prev: any) => ({ ...prev, requireLogin }));
       }
     } catch (err) {
       console.error("Failed to update require login:", err);
+    }
+  };
+
+  const confirmSecurityUpdate = async () => {
+    if (!pendingSecurityUpdate) return;
+    setRequireLoginLoading(true);
+    setRequireLoginError("");
+
+    try {
+      const res = await fetch("/api/settings", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...pendingSecurityUpdate,
+          currentPassword: requireLoginPassword,
+        }),
+      });
+
+      if (res.ok) {
+        setSettings((prev: any) => ({ ...prev, ...pendingSecurityUpdate }));
+        rememberSavedSecurityValues(pendingSecurityUpdate);
+        setRequireLoginModalOpen(false);
+      } else {
+        const data = await res.json();
+        setRequireLoginError(data?.error?.message || t("errorOccurred"));
+      }
+    } catch (err) {
+      console.error("Failed to update require login:", err);
+      setRequireLoginError(t("errorOccurred"));
+    } finally {
+      setRequireLoginLoading(false);
     }
   };
 
@@ -49,10 +121,21 @@ export default function SecurityTab() {
       });
       if (res.ok) {
         setSettings((prev) => ({ ...prev, [key]: value }));
+        rememberSavedSecurityValues({ [key]: value });
       }
     } catch (err) {
       console.error(`Failed to update ${key}:`, err);
     }
+  };
+
+  // `bruteForceProtection` / `corsOrigins` are security-impacting: once a password exists the
+  // server refuses them without `currentPassword`, so ask for it like the requireLogin toggle.
+  const updateSecuritySetting = (key: string, value: unknown) => {
+    if (settings.hasPassword) {
+      openSecurityUpdateModal({ [key]: value });
+      return;
+    }
+    void updateSetting(key, value);
   };
 
   const toggleBlockedProvider = (providerId: string) => {
@@ -66,10 +149,12 @@ export default function SecurityTab() {
   const handlePasswordChange = async (e) => {
     e.preventDefault();
     if (passwords.new !== passwords.confirm) {
-      setPassStatus({ type: "error", message: t("passwordsNoMatch") });
+      setPassStatus({ type: "", message: "" });
+      setConfirmError(t("passwordsNoMatch"));
       return;
     }
 
+    setConfirmError("");
     setPassLoading(true);
     setPassStatus({ type: "", message: "" });
 
@@ -86,6 +171,7 @@ export default function SecurityTab() {
       if (res.ok) {
         setPassStatus({ type: "success", message: t("passwordUpdated") });
         setPasswords({ current: "", new: "", confirm: "" });
+        setSettings((prev: any) => ({ ...prev, hasPassword: true }));
       } else {
         setPassStatus({ type: "error", message: data.error || t("failedUpdatePassword") });
       }
@@ -97,18 +183,11 @@ export default function SecurityTab() {
   };
 
   const blockedProviders: string[] = settings.blockedProviders || [];
+  const corsOrigins = typeof settings.corsOrigins === "string" ? settings.corsOrigins : "";
 
   return (
     <div className="flex flex-col gap-6">
-      <Card>
-        <div className="flex items-center gap-3 mb-4">
-          <div className="p-2 rounded-lg bg-primary/10 text-primary">
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              shield
-            </span>
-          </div>
-          <h3 className="text-lg font-semibold">{t("security")}</h3>
-        </div>
+      <Card title={t("security")} icon="shield">
         <div className="flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <div>
@@ -116,15 +195,57 @@ export default function SecurityTab() {
               <p className="text-sm text-text-muted">{t("requireLoginDesc")}</p>
             </div>
             <Toggle
+              ariaLabel={t("requireLogin")}
               checked={settings.requireLogin === true}
               onChange={() => updateRequireLogin(!settings.requireLogin)}
               disabled={loading}
             />
           </div>
+
+          <Modal
+            isOpen={requireLoginModalOpen}
+            onClose={() => !requireLoginLoading && setRequireLoginModalOpen(false)}
+            title={t("currentPassword")}
+          >
+            <div className="flex flex-col gap-4">
+              <p className="text-sm text-text-muted">{t("enterCurrentPassword")}</p>
+              <Input
+                label={t("currentPassword")}
+                type="password"
+                placeholder={t("currentPassword")}
+                value={requireLoginPassword}
+                onChange={(e) => setRequireLoginPassword(e.target.value)}
+                onKeyDown={(e) =>
+                  e.key === "Enter" && requireLoginPassword && confirmSecurityUpdate()
+                }
+                autoFocus
+                disabled={requireLoginLoading}
+                error={requireLoginError || undefined}
+              />
+              <div className="flex justify-end gap-2 pt-2">
+                <Button
+                  variant="ghost"
+                  onClick={() => setRequireLoginModalOpen(false)}
+                  disabled={requireLoginLoading}
+                >
+                  {tc("cancel")}
+                </Button>
+                <Button
+                  variant="primary"
+                  onClick={confirmSecurityUpdate}
+                  loading={requireLoginLoading}
+                  disabled={!requireLoginPassword}
+                >
+                  {t("confirm")}
+                </Button>
+              </div>
+            </div>
+          </Modal>
+
           {settings.requireLogin === true && (
             <form
               onSubmit={handlePasswordChange}
-              className="flex flex-col gap-4 pt-4 border-t border-border/50"
+              className="flex flex-col gap-4 pt-4 border-t border-border"
             >
               {settings.hasPassword && (
                 <Input
@@ -150,14 +271,19 @@ export default function SecurityTab() {
                   type="password"
                   placeholder={t("confirmPasswordPlaceholder")}
                   value={passwords.confirm}
-                  onChange={(e) => setPasswords({ ...passwords, confirm: e.target.value })}
+                  onChange={(e) => {
+                    setPasswords({ ...passwords, confirm: e.target.value });
+                    if (confirmError) setConfirmError("");
+                  }}
+                  error={confirmError || undefined}
                   required
                 />
               </div>
 
               {passStatus.message && (
                 <p
-                  className={`text-sm ${passStatus.type === "error" ? "text-red-500" : "text-green-500"}`}
+                  role={passStatus.type === "error" ? "alert" : "status"}
+                  className={`text-sm ${passStatus.type === "error" ? "text-error" : "text-success"}`}
                 >
                   {passStatus.message}
                 </p>
@@ -173,74 +299,103 @@ export default function SecurityTab() {
         </div>
       </Card>
 
+      <MfaSection />
+
+      <IPFilterSection />
+
+      <PiiMaskingCard />
+
       {/* API Endpoint Protection */}
-      <Card>
-        <div className="flex items-center gap-3 mb-4">
-          <div className="p-2 rounded-lg bg-amber-500/10 text-amber-600 dark:text-amber-400">
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-              api
-            </span>
-          </div>
-          <h3 className="text-lg font-semibold">{t("apiEndpointProtection")}</h3>
-        </div>
+      <Card title={t("apiEndpointProtection")} icon="api">
         <div className="flex flex-col gap-4">
-          {/* Require auth for /models */}
+          <Card.Section className="text-sm text-text-muted">
+            <p className="font-medium text-text-main">{t("authModelHeading")}</p>
+            <ul className="list-disc pl-5 mt-1 space-y-1">
+              <li>{t("authModelClient")}</li>
+              <li>{t("authModelManagement")}</li>
+              <li>{t("authModelPublic")}</li>
+            </ul>
+          </Card.Section>
+
           <div className="flex items-center justify-between">
             <div>
-              <p className="font-medium">{t("requireAuthModels")}</p>
-              <p className="text-sm text-text-muted">{t("requireAuthModelsDesc")}</p>
+              <p className="font-medium">{t("bruteForceProtection")}</p>
+              <p className="text-sm text-text-muted">{t("bruteForceProtectionDesc")}</p>
             </div>
             <Toggle
-              checked={settings.requireAuthForModels === true}
-              onChange={() => updateSetting("requireAuthForModels", !settings.requireAuthForModels)}
+              ariaLabel={t("bruteForceProtection")}
+              checked={settings.bruteForceProtection !== false}
+              onChange={() =>
+                updateSecuritySetting(
+                  "bruteForceProtection",
+                  !(settings.bruteForceProtection !== false)
+                )
+              }
               disabled={loading}
             />
           </div>
 
+          <div>
+            <Input
+              type="text"
+              label={t("corsAllowedOrigins")}
+              hint={t("corsAllowedOriginsDesc")}
+              placeholder="https://app.example.com, https://admin.example.com"
+              value={corsOrigins}
+              error={
+                corsOriginsSchema.safeParse(corsOrigins).success
+                  ? undefined
+                  : t("corsAllowedOriginsInvalid")
+              }
+              onChange={(e) => setSettings((prev) => ({ ...prev, corsOrigins: e.target.value }))}
+              onBlur={(e) => {
+                const next = corsOriginsSchema.safeParse(e.currentTarget.value);
+                if (next.success && next.data !== savedCorsOrigins) {
+                  updateSecuritySetting("corsOrigins", next.data);
+                }
+              }}
+            />
+          </div>
+
           {/* Blocked Providers */}
-          <div className="pt-4 border-t border-border/50">
-            <div className="mb-3">
-              <p className="font-medium">{t("blockedProviders")}</p>
-              <p className="text-sm text-text-muted">{t("blockedProvidersDesc")}</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {Object.values(AI_PROVIDERS).map((provider: any) => {
-                const isBlocked = blockedProviders.includes(provider.id);
-                return (
-                  <button
-                    key={provider.id}
-                    onClick={() => toggleBlockedProvider(provider.id)}
-                    disabled={loading}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all border ${
-                      isBlocked
-                        ? "bg-red-500/10 border-red-500/30 text-red-600 dark:text-red-400"
-                        : "bg-black/[0.02] dark:bg-white/[0.02] border-transparent text-text-muted hover:bg-black/[0.05] dark:hover:bg-white/[0.05]"
-                    }`}
-                    title={
-                      isBlocked
-                        ? t("unblockProviderTitle", { provider: provider.name })
-                        : t("blockProviderTitle", { provider: provider.name })
-                    }
-                  >
-                    <span
-                      className="material-symbols-outlined text-[14px]"
-                      style={{ color: isBlocked ? undefined : provider.color }}
-                    >
-                      {isBlocked ? "block" : provider.icon}
-                    </span>
-                    {provider.name}
-                    {isBlocked && (
-                      <span className="material-symbols-outlined text-[12px] text-red-500">
-                        close
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+          <div>
+            <CheckboxGroup label={t("blockedProviders")} description={t("blockedProvidersDesc")}>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {Object.values(AI_PROVIDERS).map((provider: any) => {
+                  const isBlocked = blockedProviders.includes(provider.id);
+                  return (
+                    <Checkbox
+                      key={provider.id}
+                      checked={isBlocked}
+                      onChange={() => toggleBlockedProvider(provider.id)}
+                      disabled={loading}
+                      title={
+                        isBlocked
+                          ? t("unblockProviderTitle", { provider: provider.name })
+                          : t("blockProviderTitle", { provider: provider.name })
+                      }
+                      label={
+                        <span className="inline-flex min-w-0 items-center gap-1.5 text-xs">
+                          {isBlocked ? (
+                            <Icon name="block" size={14} className="text-error" />
+                          ) : (
+                            <ProviderIcon
+                              providerId={provider.id}
+                              size={14}
+                              className="shrink-0 text-text-muted"
+                            />
+                          )}
+                          <span className="truncate">{provider.name}</span>
+                        </span>
+                      }
+                    />
+                  );
+                })}
+              </div>
+            </CheckboxGroup>
             {blockedProviders.length > 0 && (
-              <p className="text-xs text-amber-600 dark:text-amber-400 mt-2 flex items-center gap-1">
-                <span className="material-symbols-outlined text-[14px]">warning</span>
+              <p className="text-xs text-warning mt-2 flex items-center gap-1">
+                <Icon name="warning" size={14} />
                 {t("providersBlocked", { count: blockedProviders.length })}
               </p>
             )}
@@ -248,8 +403,39 @@ export default function SecurityTab() {
         </div>
       </Card>
 
+      <Card
+        icon="shield"
+        title={getSettingsLabel("credentialRedaction", "Credential Redaction")}
+        subtitle={getSettingsLabel(
+          "credentialRedactionDesc",
+          "Redact API keys, tokens, and secrets from context sent to providers and from responses."
+        )}
+      >
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <p className="font-medium">
+              {getSettingsLabel("enableCredentialRedaction", "Enable credential redaction")}
+            </p>
+            <p className="text-sm text-text-muted">
+              {getSettingsLabel(
+                "enableCredentialRedactionDesc",
+                "Scrubs API keys, tokens, private keys, and JWTs from messages, tool calls, and responses."
+              )}
+            </p>
+          </div>
+          <Toggle
+            ariaLabel={getSettingsLabel("enableCredentialRedaction", "Enable credential redaction")}
+            checked={settings.credentialRedactionEnabled === true}
+            onChange={() =>
+              updateSetting("credentialRedactionEnabled", !settings.credentialRedactionEnabled)
+            }
+            disabled={loading}
+          />
+        </div>
+      </Card>
+
+      <AuthzSection />
       <SessionInfoCard />
-      <IPFilterSection />
     </div>
   );
 }

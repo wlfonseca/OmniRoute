@@ -5,7 +5,8 @@ import {
   detectFormat,
   getTargetFormat,
 } from "@omniroute/open-sse/services/provider.ts";
-import { getProviderConnections } from "@/lib/localDb";
+import { getProviderConnections } from "@/lib/db/providers";
+import { isConnectionUnavailableToAuxiliaryActivity } from "@/lib/exclusiveLeaseIsolation";
 import { toJsonErrorPayload } from "@/shared/utils/upstreamError";
 import { logTranslationEvent } from "@/lib/translatorEvents";
 import { translatorSendSchema } from "@/shared/validation/schemas";
@@ -40,14 +41,21 @@ export async function POST(request) {
     if (isValidationFailure(validation)) {
       return NextResponse.json({ success: false, error: validation.error }, { status: 400 });
     }
-    const { provider, body } = validation.data;
+    const { provider, body, sourceFormat: declaredSourceFormat } = validation.data;
 
-    const sourceFormat = detectFormat(body);
-    const targetFormat = getTargetFormat(provider);
+    const sourceFormat = declaredSourceFormat ?? detectFormat(body);
+    let targetFormat = getTargetFormat(provider);
 
     // Get provider credentials from database
     const connections = await getProviderConnections({ provider });
-    const connection = connections.find((c) => c.isActive !== false);
+    const connection = (
+      await Promise.all(
+        connections.map(async (candidate) => ({
+          candidate,
+          blocked: await isConnectionUnavailableToAuxiliaryActivity(candidate.id),
+        }))
+      )
+    ).find(({ candidate, blocked }) => candidate.isActive !== false && !blocked)?.candidate;
 
     if (!connection) {
       logTranslationEvent({
@@ -77,11 +85,13 @@ export async function POST(request) {
       projectId: connection.projectId,
       providerSpecificData: connection.providerSpecificData,
     };
+    targetFormat = getTargetFormat(provider, connection.providerSpecificData);
 
     // Build URL and headers using provider service
     const url = buildProviderUrl(provider, body.model || "test-model", true, {
       baseUrlIndex: 0,
       baseUrl: getProviderBaseUrl(connection.providerSpecificData),
+      providerSpecificData: connection.providerSpecificData,
     });
     const headers = buildProviderHeaders(provider, credentials, true, body);
 

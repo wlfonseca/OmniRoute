@@ -1,6 +1,6 @@
 # Contributing to OmniRoute (العربية)
 
-🌐 **Languages:** 🇺🇸 [English](../../../CONTRIBUTING.md) · 🇪🇸 [es](../es/CONTRIBUTING.md) · 🇫🇷 [fr](../fr/CONTRIBUTING.md) · 🇩🇪 [de](../de/CONTRIBUTING.md) · 🇮🇹 [it](../it/CONTRIBUTING.md) · 🇷🇺 [ru](../ru/CONTRIBUTING.md) · 🇨🇳 [zh-CN](../zh-CN/CONTRIBUTING.md) · 🇯🇵 [ja](../ja/CONTRIBUTING.md) · 🇰🇷 [ko](../ko/CONTRIBUTING.md) · 🇸🇦 [ar](../ar/CONTRIBUTING.md) · 🇮🇳 [hi](../hi/CONTRIBUTING.md) · 🇮🇳 [in](../in/CONTRIBUTING.md) · 🇹🇭 [th](../th/CONTRIBUTING.md) · 🇻🇳 [vi](../vi/CONTRIBUTING.md) · 🇮🇩 [id](../id/CONTRIBUTING.md) · 🇲🇾 [ms](../ms/CONTRIBUTING.md) · 🇳🇱 [nl](../nl/CONTRIBUTING.md) · 🇵🇱 [pl](../pl/CONTRIBUTING.md) · 🇸🇪 [sv](../sv/CONTRIBUTING.md) · 🇳🇴 [no](../no/CONTRIBUTING.md) · 🇩🇰 [da](../da/CONTRIBUTING.md) · 🇫🇮 [fi](../fi/CONTRIBUTING.md) · 🇵🇹 [pt](../pt/CONTRIBUTING.md) · 🇷🇴 [ro](../ro/CONTRIBUTING.md) · 🇭🇺 [hu](../hu/CONTRIBUTING.md) · 🇧🇬 [bg](../bg/CONTRIBUTING.md) · 🇸🇰 [sk](../sk/CONTRIBUTING.md) · 🇺🇦 [uk-UA](../uk-UA/CONTRIBUTING.md) · 🇮🇱 [he](../he/CONTRIBUTING.md) · 🇵🇭 [phi](../phi/CONTRIBUTING.md) · 🇧🇷 [pt-BR](../pt-BR/CONTRIBUTING.md) · 🇨🇿 [cs](../cs/CONTRIBUTING.md) · 🇹🇷 [tr](../tr/CONTRIBUTING.md)
+🌐 **Languages:** 🇺🇸 [English](../../../CONTRIBUTING.md) · 🇪🇹 [am](../am/CONTRIBUTING.md) · 🇦🇿 [az](../az/CONTRIBUTING.md) · 🇧🇬 [bg](../bg/CONTRIBUTING.md) · 🇧🇩 [bn](../bn/CONTRIBUTING.md) · 🇧🇦 [bs](../bs/CONTRIBUTING.md) · 🇨🇿 [cs](../cs/CONTRIBUTING.md) · 🇩🇰 [da](../da/CONTRIBUTING.md) · 🇩🇪 [de](../de/CONTRIBUTING.md) · 🇬🇷 [el](../el/CONTRIBUTING.md) · 🇪🇸 [es](../es/CONTRIBUTING.md) · 🇪🇪 [et](../et/CONTRIBUTING.md) · 🇮🇷 [fa](../fa/CONTRIBUTING.md) · 🇫🇮 [fi](../fi/CONTRIBUTING.md) · 🇫🇷 [fr](../fr/CONTRIBUTING.md) · 🇮🇪 [ga](../ga/CONTRIBUTING.md) · 🇮🇳 [gu](../gu/CONTRIBUTING.md) · 🇳🇬 [ha](../ha/CONTRIBUTING.md) · 🇮🇱 [he](../he/CONTRIBUTING.md) · 🇮🇳 [hi](../hi/CONTRIBUTING.md) · 🇭🇷 [hr](../hr/CONTRIBUTING.md) · 🇭🇺 [hu](../hu/CONTRIBUTING.md) · 🇦🇲 [hy](../hy/CONTRIBUTING.md) · 🇮🇩 [id](../id/CONTRIBUTING.md) · 🇳🇬 [ig](../ig/CONTRIBUTING.md) · 🇮🇹 [it](../it/CONTRIBUTING.md) · 🇯🇵 [ja](../ja/CONTRIBUTING.md) · 🇬🇪 [ka](../ka/CONTRIBUTING.md) · 🇰🇭 [km](../km/CONTRIBUTING.md) · 🇮🇳 [kn](../kn/CONTRIBUTING.md) · 🇰🇷 [ko](../ko/CONTRIBUTING.md) · 🇱🇹 [lt](../lt/CONTRIBUTING.md) · 🇱🇻 [lv](../lv/CONTRIBUTING.md) · 🇮🇳 [ml](../ml/CONTRIBUTING.md) · 🇮🇳 [mr](../mr/CONTRIBUTING.md) · 🇲🇾 [ms](../ms/CONTRIBUTING.md) · 🇲🇹 [mt](../mt/CONTRIBUTING.md) · 🇲🇲 [my](../my/CONTRIBUTING.md) · 🇳🇵 [ne](../ne/CONTRIBUTING.md) · 🇳🇱 [nl](../nl/CONTRIBUTING.md) · 🇳🇴 [no](../no/CONTRIBUTING.md) · 🇮🇳 [or](../or/CONTRIBUTING.md) · 🇮🇳 [pa](../pa/CONTRIBUTING.md) · 🇵🇭 [phi](../phi/CONTRIBUTING.md) · 🇵🇱 [pl](../pl/CONTRIBUTING.md) · 🇵🇹 [pt](../pt/CONTRIBUTING.md) · 🇧🇷 [pt-BR](../pt-BR/CONTRIBUTING.md) · 🇷🇴 [ro](../ro/CONTRIBUTING.md) · 🇷🇺 [ru](../ru/CONTRIBUTING.md) · 🇱🇰 [si](../si/CONTRIBUTING.md) · 🇸🇰 [sk](../sk/CONTRIBUTING.md) · 🇸🇮 [sl](../sl/CONTRIBUTING.md) · 🇷🇸 [sr](../sr/CONTRIBUTING.md) · 🇸🇪 [sv](../sv/CONTRIBUTING.md) · 🇰🇪 [sw](../sw/CONTRIBUTING.md) · 🇮🇳 [ta](../ta/CONTRIBUTING.md) · 🇮🇳 [te](../te/CONTRIBUTING.md) · 🇹🇭 [th](../th/CONTRIBUTING.md) · 🇹🇷 [tr](../tr/CONTRIBUTING.md) · 🇺🇦 [uk-UA](../uk-UA/CONTRIBUTING.md) · 🇵🇰 [ur](../ur/CONTRIBUTING.md) · 🇺🇿 [uz](../uz/CONTRIBUTING.md) · 🇻🇳 [vi](../vi/CONTRIBUTING.md) · 🇳🇬 [yo](../yo/CONTRIBUTING.md) · 🇨🇳 [zh-CN](../zh-CN/CONTRIBUTING.md) · 🇹🇼 [zh-TW](../zh-TW/CONTRIBUTING.md)
 
 ---
 
@@ -8,101 +8,144 @@ Thank you for your interest in contributing! This guide covers everything you ne
 
 ---
 
-## Development Setup
+## إعداد التطوير
 
-### Prerequisites
+### المتطلبات الأساسية
 
-- **Node.js** >= 18 < 24 (recommended: 22 LTS)
-- **npm** 10+
-- **Git**
+- **Node.js** `>=22.22.2 <23` أو `>=24.0.0 <27` (موصى به: 24 LTS)
+- **npm** 10 +
 
-### Clone & Install
+> **Windows مع العقدة 24:** استخدم إصدار تصحيح 24 LTS الحالي (24.20.0 على الأقل). يمكن أن يتم إحباط الإصدارات السابقة بعد إجراء اختبارات ناجحة عندما يقوم `--test-force-exit` بإغلاق العملية. يعالج [إصلاح Windows libuv](https://github.com/nodejs/node/pull/61999) الخاص بالعقدة هذا العطل أثناء التشغيل؛ احتفظ بتأكيدات الاختبار وفحوصات خروج العداء ممكنة.
+
+- **بوابة**
+
+### استنساخ وتثبيت
 
 ```bash
-git clone https://github.com/diegosouzapw/OmniRoute.git
+git clone https://github.com/cheaper-inference/OmniRoute.git
 cd OmniRoute
-npm install
+npm ci --ignore-scripts
+npm run setup:dev
 ```
 
-### Environment Variables
+استخدم الخروج مع شجرة التبعية الخاصة به للتثبيت. لمطابقة إصدار CI npm، استخدم الدبوس الموجود في [config/ci/toolchain.json](config/ci/toolchain.json).
+
+يقوم `setup:dev` بإعداد ملف Bun المقفل القابل للتنفيذ، والتحقق من أوقات التشغيل الأصلية المثبتة، ومزامنة `.env`، وتثبيت خطافات Husky. قم بإعداد OpenCode القابل للتنفيذ قبل تشغيل مجموعة التكامل محليًا.
 
 ```bash
-# Create your .env from the template
-cp .env.example .env
-
-# Generate required secrets
-echo "JWT_SECRET=$(openssl rand -base64 48)" >> .env
-echo "API_KEY_SECRET=$(openssl rand -hex 32)" >> .env
+node scripts/ci/prepare-install-scripts.mjs --profile opencode-integration
+npm run test:integration
 ```
 
-Key variables for development:
+### متغيرات البيئة
 
-| Variable               | Development Default      | Description           |
-| ---------------------- | ------------------------ | --------------------- |
-| `PORT`                 | `20128`                  | Server port           |
-| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128` | Base URL for frontend |
-| `JWT_SECRET`           | (generate above)         | JWT signing secret    |
-| `INITIAL_PASSWORD`     | `CHANGEME`               | First login password  |
-| `APP_LOG_LEVEL`        | `info`                   | Log verbosity level   |
+قم بتشغيل `npm run env:sync` لإنشاء `.env` من القالب أو إضافة الإدخالات المفقودة. فهو يولد ملح الآلة ID لبيئة جديدة ويحافظ على القيم الموجودة. يوفر الخادم أسرار المفتاح JWT و API عند البداية لأول مرة.
 
-### Dashboard Settings
+المتغيرات الرئيسية للتنمية:
 
-The dashboard provides UI toggles for features that can also be configured via environment variables:
+| عامل                   | التنمية الافتراضية           | وصف                              |
+| ---------------------- | ---------------------------- | -------------------------------- |
+| `PORT`                 | `20128`                      | منفذ الخادم                      |
+| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128`     | قاعدة URL للواجهة الأمامية       |
+| `JWT_SECRET`           | (تم إنشاؤها عند بدء التشغيل) | سر التوقيع JWT                   |
+| `INITIAL_PASSWORD`     | `CHANGEME`                   | كلمة المرور الأولى لتسجيل الدخول |
+| `APP_LOG_LEVEL`        | `info`                       | تسجيل مستوى الإسهاب              |
 
-| Setting Location    | Toggle             | Description                    |
-| ------------------- | ------------------ | ------------------------------ |
-| Settings → Advanced | Debug Mode         | Enable debug request logs (UI) |
-| Settings → General  | Sidebar Visibility | Show/hide sidebar sections     |
+### إعدادات لوحة القيادة
 
-These settings are stored in the database and persist across restarts, overriding env var defaults when set.
+توفر لوحة المعلومات أدوات تبديل UI للميزات التي يمكن تهيئتها أيضًا عبر متغيرات البيئة:
 
-### Running Locally
+| تحديد الموقع       | تبديل               | وصف                            |
+| ------------------ | ------------------- | ------------------------------ |
+| إعدادات → المتقدمة | وضع التصحيح         | تمكين سجلات طلبات التصحيح (UI) |
+| إعدادات → عام      | رؤية الشريط الجانبي | أقسام الشريط الجانبي Show/hide |
+
+يتم تخزين هذه الإعدادات في قاعدة البيانات وتستمر خلال عمليات إعادة التشغيل، مما يؤدي إلى تجاوز إعدادات env var الافتراضية عند ضبطها.
+
+### تشغيل محليا
 
 ```bash
 # Development mode (hot reload)
 npm run dev
 
 # Production build
-npm run build
+npm run build    # next build → .build/next/ then assembleStandalone → dist/
 npm run start
+
+# Fast backend/API-only compile for contributor changes
+npm run build:contributor
+
+# Release build (clean rebuild + HEAD sentinel — required for deploy)
+npm run build:release   # rm -rf .build dist && build + writes dist/BUILD_SHA
 
 # Common port configuration
 PORT=20128 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run dev
 ```
 
-Default URLs:
+يقوم الإصدار المساهم بإجراء التحقق من صحة الترجمة فقط: فهو لا يقوم بتجميع التوزيع المستقل أو إنشاء أصول تعبئة أصلية اختيارية. استخدم إصدار الإنتاج العادي عندما تحتاج إلى التحقق من صحة الحزمة القابلة للشحن.
 
-- **Dashboard**: `http://localhost:20128/dashboard`
+### بناء تخطيط الإخراج
+
+| دليل      | محتويات                                                                        | تتبع |
+| --------- | ------------------------------------------------------------------------------ | ---- |
+| `src/`    | مصدر التطبيق (TypeScript / TSX)                                                | نعم  |
+| `.build/` | وسيطة إخراج — `next build` (gitignored، `distDir = .build/next`)               | لا   |
+| `dist/`   | حزمة — القابلة للشحن والتي تم تجميعها بواسطة `assembleStandalone` (gitignored) | لا   |
+
+خط أنابيب البناء عبارة عن ممر واحد:
+
+```
+npm run build
+  └─ next build → .build/next/standalone  (Next.js output)
+  └─ assembleStandalone()                 (copies standalone + static + public + native assets)
+       └─ output: dist/                   (server.js, .next/static/, public/, node_modules/)
+```
+
+يقوم `npm run build:release` أيضًا بتنظيف كلا الدليلين أولاً ويكتب `dist/BUILD_SHA` (= `git rev-parse --short HEAD`) كحارس تكامل للنشر.
+
+يستخدم `npm run build:contributor` ملف تعريف البناء للواجهة الخلفية فقط. يقوم مؤقتًا بإيقاف ملفات UI للوحة المعلومات أثناء الإنشاء، ويحتفظ بمعالجات توجيه API ، ويستعيد الملفات الأصلية بعد الإنشاء. استخدم `npm run build` للتغييرات التي تؤثر على لوحة المعلومات UI أو للتحقق من صحة الإصدار الكامل؛ لا يعد ملف تعريف المساهم بديلاً عن إصدار الإصدار.
+
+> **ملاحظة نشر VPS :** لم يتغير دليل الصور البعيد `/usr/lib/node_modules/omniroute/app/`. تقوم مهارات النشر بمزامنة محتويات `dist/` فيها. تم نقل مسار إخراج البناء داخل الريبو فقط (`app/` → `dist/`).
+
+URLs الافتراضية :
+
+- **لوحة القيادة** : `http://localhost:20128/dashboard`
 - **API**: `http://localhost:20128/v1`
 
 ---
 
-## Git Workflow
+## سير عمل Git
 
-> ⚠️ **NEVER commit directly to `main`.** Always use feature branches.
+> ⚠️ **لا تُجرِ أي عملية commit مباشرةً إلى `main` مطلقًا.** استخدم دائمًا فروع الميزات.
+>
+> **قاعدة PR:** استهدف فرع `release/vX.Y.Z` النشط (وليس `main`). راجع
+> [`docs/ops/BRANCHING_MODEL.md`](docs/ops/BRANCHING_MODEL.md) للاطلاع على
+> نموذج إصدار لكل فرع + وسم عند الإطلاق.
 
 ```bash
-git checkout -b feat/your-feature-name
-# ... make changes ...
+# أنشئ الفرع من أحدث نقطة في الإصدار النشط (مثال: release/v3.8.49)
+git fetch origin
+git checkout -b feat/your-feature-name origin/release/v3.8.49
+# ... أجرِ التغييرات ...
 git commit -m "feat: describe your change"
 git push -u origin feat/your-feature-name
-# Open a Pull Request on GitHub
+# افتح طلب سحب بحيث تكون القاعدة = release/v3.8.49
 ```
 
-### Branch Naming
+### تسمية الفروع
 
-| Prefix      | Purpose                   |
+| البادئة     | الغرض                     |
 | ----------- | ------------------------- |
-| `feat/`     | New features              |
-| `fix/`      | Bug fixes                 |
-| `refactor/` | Code restructuring        |
-| `docs/`     | Documentation changes     |
-| `test/`     | Test additions/fixes      |
-| `chore/`    | Tooling, CI, dependencies |
+| `feat/`     | ميزات جديدة               |
+| `fix/`      | إصلاحات الأخطاء           |
+| `refactor/` | إعادة هيكلة الشيفرة       |
+| `docs/`     | تغييرات التوثيق           |
+| `test/`     | إضافات/إصلاحات الاختبارات |
+| `chore/`    | الأدوات، CI، التبعيات     |
 
-### Commit Messages
+### رسائل Commit
 
-Follow [Conventional Commits](https://www.conventionalcommits.org/):
+اتبع معيار [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 feat: add circuit breaker for provider calls
@@ -112,18 +155,25 @@ test: add observability unit tests
 refactor(db): consolidate rate limit tables
 ```
 
-Scopes: `db`, `sse`, `oauth`, `dashboard`, `api`, `cli`, `docker`, `ci`, `mcp`, `a2a`, `memory`, `skills`.
+النطاقات (v3.8): `db`، `sse`، `oauth`، `dashboard`، `api`، `cli`، `docker`، `ci`، `mcp`، `a2a`، `memory`، `skills`، `cloud-agent`، `guardrails`، `compression`، `auto-combo`، `resilience`، `providers`، `executors`، `translator`، `domain`، `authz`.
 
 ---
 
-## Running Tests
+## تشغيل الاختبارات
 
 ```bash
 # All tests (unit + vitest + ecosystem + e2e)
 npm run test:all
 
 # Single test file (Node.js native test runner — most tests use this)
-node --import tsx/esm --test tests/unit/your-file.test.mjs
+node --import tsx/esm --test tests/unit/your-file.test.ts
+
+# Only the unit tests impacted by your change (same TIA selector as the CI gate, #8084)
+npm run test:scoped            # changes in the last commit (or the working tree)
+npm run test:scoped:staged     # staged changes only — pairs well with a pre-commit run
+npm run test:scoped:full       # rebuild the import-graph map first (after adding/moving files)
+# Exit 1 + "run the full suite" means a hub file (tsconfig, package.json, …) or an
+# unmapped source changed — the selector fails safe, it never silently skips.
 
 # Vitest (MCP server, autoCombo, cache)
 npm run test:vitest
@@ -137,47 +187,97 @@ npm run test:protocols:e2e
 # Ecosystem compatibility tests
 npm run test:ecosystem
 
-# Coverage (55% min statements/lines/functions; 60% branches)
+# Coverage gate: 60% statements/lines/functions/branches
 npm run test:coverage
 npm run coverage:report
 
 # Lint + format check
 npm run lint
 npm run check
+
+# Gated real-upstream combo smoke (requires VPS access + real provider credits)
+# Hits REAL providers — costs a little. NEVER runs in CI. Skips cleanly without the gate.
+# Needs: ssh root@192.168.0.15 access (sources a read-only DB snapshot from the VPS).
+RUN_COMBO_LIVE=1 npm run test:combo:live
+
+# Phase-3 VPS live smoke — plain Node ESM scripts, hit the live .15 server directly.
+# Requires: ssh root@192.168.0.15 access (combos created/torn down via SSH sqlite).
+# Hits REAL providers (small cost). Creates/deletes only __live_test__* combos. NEVER runs in CI.
+# REQUIRE_API_KEY=false on .15 so no API key needed, but honors COMBO_LIVE_BASE_URL / COMBO_LIVE_API_KEY if set.
+npm run test:combo:live:vps              # 7 HTTP scenarios (priority/round-robin/weighted/cost/fusion/auto + health)
+npm run test:combo:live:vps:failover     # adds a real cross-provider failover scenario (8 total)
 ```
 
-Coverage notes:
+ملاحظات التغطية:
 
-- `npm run test:coverage` measures source coverage for the main unit test suite, excludes `tests/**`, and includes `open-sse/**`
-- `npm run coverage:report` prints the detailed file-by-file report from the latest coverage run
-- `npm run test:coverage:legacy` preserves the older metric for historical comparison
-- See `docs/COVERAGE_PLAN.md` for the phased coverage improvement roadmap
+- يقوم `npm run test:coverage` بمسح `coverage/` قبل تشغيل `c8`. فهو يقيس تغطية المصدر لمجموعة اختبار الوحدة الرئيسية، ويستبعد `tests/**`، ويتضمن `open-sse/**`.
+- يجب أن تحافظ طلبات السحب على بوابة التغطية عندها** 60%+** statements/lines/functions/branches
+- إذا PR بتغيير كود الإنتاج في `src/` أو `open-sse/` أو `electron/` أو `bin/`، فيجب عليه إضافة أو تحديث الاختبارات الآلية في نفس PR
+- يقوم `npm run coverage:report` بطباعة التقرير التفصيلي ملفًا تلو الآخر من أحدث عملية تشغيل للتغطية
+- تحافظ `npm run test:coverage:legacy` على المقياس الأقدم للمقارنة التاريخية
+- راجع `docs/ops/COVERAGE_PLAN.md` للاطلاع على خارطة طريق تحسين التغطية المرحلية
 
-Current test status: **122 unit test files** covering:
+### سحب متطلبات الطلب
 
-- Provider translators and format conversion
-- Rate limiting, circuit breaker, and resilience
-- Semantic cache, idempotency, progress tracking
-- Database operations and schema (21 DB modules)
-- OAuth flows and authentication
-- API endpoint validation (Zod v4)
-- MCP server tools and scope enforcement
-- Memory and Skills systems
+قبل فتح PR، استخدم [المسار الذهبي للمساهمة](docs/ops/CONTRIBUTION_GOLDEN_PATH.md) لتشغيل الحلقة المركزة لما قمت بتغييره. مجموعة الوحدة الكاملة (4 شظايا CI )، Vitest،** 60%+** بوابة التغطية، وبناء الإنتاج هي مسؤولية CI— حيث أن تشغيلها محليًا لا يضيف أي إشارة إلى أن اختبارات PR لن تعطيك بالفعل، وعلى الأجهزة الأصغر يمكن أن تشبع المضيف (#8084):
+
+- قم بتشغيل ملفات الاختبار التي تغطي التغيير الخاص بك: `node --import tsx/esm --test tests/unit/<file>.test.ts`
+- تشغيل `npm run lint`
+- قم بتضمين أو تحديث الاختبارات الآلية في نفس PR كلما تغير رمز الإنتاج
+- في ملفات `node:test` ، ضع كل مستوى أعلى `await` (مثل `await import(...)`) قبل `test()` / `describe()` الأول: ضمن `--test-force-exit`، لا يمكن أبدًا تشغيل الاختبارات المسجلة بعده بصمت (#18045;forced by `npm run check:test-tla-order`)
+- قم بتضمين ملفات الاختبار التي تم تغييرها أو إضافتها في وصف PR عند تغيير رمز الإنتاج
+- تحقق من نتيجة SonarQube على PR عندما يتم تكوين أسرار المشروع في CI
+
+حالة الاختبار الحالية:** 122 ملف اختبار الوحدة** تغطية:
+
+- توفير المترجمين وتحويل التنسيق
+- الحد من المعدل، وقاطع الدائرة، والمرونة
+- ذاكرة التخزين المؤقت الدلالية، والعجز، وتتبع التقدم
+- عمليات قاعدة البيانات ومخططها (21 وحدة DB )
+- تدفقات OAuth والمصادقة
+- التحقق من صحة نقطة النهاية API (Zod v4)
+- أدوات خادم MCP وإنفاذ النطاق
+- أنظمة الذاكرة والمهارات
 
 ---
 
-## Code Style
+## نمط الشيفرة
 
-- **ESLint** — Run `npm run lint` before committing
-- **Prettier** — Auto-formatted via `lint-staged` on commit (2 spaces, semicolons, double quotes, 100 char width, es5 trailing commas)
-- **TypeScript** — All `src/` code uses `.ts`/`.tsx`; `open-sse/` uses `.ts`/`.js`; document with TSDoc (`@param`, `@returns`, `@throws`)
-- **No `eval()`** — ESLint enforces `no-eval`, `no-implied-eval`, `no-new-func`
-- **Zod validation** — Use Zod v4 schemas for all API input validation
-- **Naming**: Files = camelCase/kebab-case, components = PascalCase, constants = UPPER_SNAKE
+- **ESLint** — شغّل `npm run lint` قبل إجراء الالتزام
+- **Prettier** — تُنسَّق الشيفرة تلقائيًا عبر `lint-staged` عند الالتزام (مسافتان، فواصل منقوطة، علامات اقتباس مزدوجة، عرض 100 محرف، وفواصل لاحقة وفق es5)
+- **TypeScript** — تستخدم جميع الشيفرات في `src/` الامتدادات `.ts`/`.tsx`؛ ويستخدم `open-sse/` الامتدادات `.ts`/`.js`؛ وثّق باستخدام TSDoc (`@param`، `@returns`، `@throws`)
+- **ممنوع استخدام `eval()`** — يفرض ESLint القواعد `no-eval`، و`no-implied-eval`، و`no-new-func`
+- **التحقق باستخدام Zod** — استخدم مخططات Zod v4 للتحقق من جميع مدخلات API
+- **التسمية**: الملفات = camelCase/kebab-case، والمكوّنات = PascalCase، والثوابت = UPPER_SNAKE
+
+### معالجة الأخطاء / كتل catch الفارغة
+
+لا تترك أي `catch` من دون تفسير. صنّفها ضمن إحدى الفئتين التاليتين (لتطبيق
+القاعدة الصارمة «عدم تجاهل الأخطاء بصمت مطلقًا في تدفقات SSE»):
+
+- **متعمدة (عمليات التنظيف/القياس عن بُعد بأفضل جهد من جانبنا)** — الفشل هنا متوقع
+  وغير ضار؛ أضف تعليقًا من سطر واحد يوضح السبب، من دون تسجيل (فالتسجيل مع كل طلب هو
+  الضوضاء التي تتجنبها هذه القاعدة).
+
+  ```ts
+  } catch {} // من المتوقع إغلاق متحكم مغلق بالفعل بعد انقطاع اتصال العميل
+  ```
+
+- **يجب تسجيلها (شيفرة خارجية/مقدمة من المستدعي، أو عندما يؤدي التجاهل إلى تغيير تدفق التحكم)** — أبقِ
+  كتلة catch (ولا تسمح لها مطلقًا بتعطيل التدفق)، ولكن أصدِر `console.debug`/`warn` سياقيًا حتى يكون
+  الفشل قابلًا للاكتشاف.
+
+  ```ts
+  } catch (e) {
+    console.debug("[STREAM] onFailure callback error:", e);
+  }
+  ```
+
+راجع `open-sse/utils/stream.ts` و`open-sse/utils/streamHandler.ts` للاطلاع على أمثلة مطبقة.
 
 ---
 
-## Project Structure
+## هيكل المشروع
 
 ```
 src/                        # TypeScript (.ts / .tsx)
@@ -190,7 +290,7 @@ src/                        # TypeScript (.ts / .tsx)
 │   ├── a2a/                # Agent-to-Agent v0.3 protocol server
 │   ├── acp/                # Agent Communication Protocol registry
 │   ├── compliance/         # Compliance policy engine
-│   ├── db/                 # SQLite database layer (21 modules + 16 migrations)
+│   ├── db/                 # SQLite domain modules + 130 migrations
 │   ├── memory/             # Persistent conversational memory
 │   ├── oauth/              # OAuth providers, services, and utilities
 │   ├── skills/             # Extensible skill framework
@@ -200,16 +300,16 @@ src/                        # TypeScript (.ts / .tsx)
 ├── mitm/                   # MITM proxy (cert, DNS, target routing)
 ├── shared/
 │   ├── components/         # React components (.tsx)
-│   ├── constants/          # Provider definitions (60+), MCP scopes, routing strategies
+│   ├── constants/          # Provider definitions (329), MCP scopes, 22 routing strategies
 │   ├── utils/              # Circuit breaker, sanitizer, auth helpers
 │   └── validation/         # Zod v4 schemas
 └── sse/                    # SSE proxy pipeline
 
 open-sse/                   # @omniroute/open-sse workspace
-├── executors/              # 14 provider-specific request executors
+├── executors/              # 150 executor modules (executor classes + per-provider helpers)
 ├── handlers/               # 11 request handlers (chat, responses, embeddings, images, etc.)
-├── mcp-server/             # MCP server (25 tools, 3 transports, 10 scopes)
-├── services/               # 36+ services (combo, autoCombo, rateLimitManager, etc.)
+├── mcp-server/             # MCP server (110 unique tools, 3 transports, 33 scopes)
+├── services/               # 178 top-level services (combo, autoCombo, rateLimitManager, etc.)
 ├── translator/             # Format translators (OpenAI ↔ Claude ↔ Gemini ↔ Responses ↔ Ollama)
 ├── transformer/            # Responses API transformer
 └── utils/                  # 22 utility modules (stream, TLS, proxy, logging)
@@ -217,83 +317,131 @@ open-sse/                   # @omniroute/open-sse workspace
 electron/                   # Electron desktop app (cross-platform)
 
 tests/
-├── unit/                   # Node.js test runner (122 test files)
+├── unit/                   # Node.js test runner (1,574 test files)
 ├── integration/            # Integration tests
 ├── e2e/                    # Playwright tests
 ├── security/               # Security tests
 ├── translator/             # Translator-specific tests
 └── load/                   # Load tests
 
-docs/                       # Documentation
-├── ARCHITECTURE.md         # System architecture
-├── API_REFERENCE.md        # All endpoints
-├── USER_GUIDE.md           # Provider setup, CLI integration
-├── TROUBLESHOOTING.md      # Common issues
-├── MCP-SERVER.md           # MCP server (25 tools)
-├── A2A-SERVER.md           # A2A agent protocol
-├── AUTO-COMBO.md           # Auto-combo engine
-├── CLI-TOOLS.md            # CLI tools integration
-├── COVERAGE_PLAN.md        # Test coverage improvement plan
-├── openapi.yaml            # OpenAPI specification
-└── adr/                    # Architecture Decision Records
+docs/
+├── adr/                     # Architecture Decision Records
+├── architecture/            # System architecture & resilience
+├── comparison/              # OmniRoute vs alternatives
+├── compression/             # Compression guides & rules
+├── dev/                     # Development guides
+├── diagrams/                # Architecture diagrams
+├── frameworks/              # MCP, A2A, OpenCode, Memory, Skills
+├── guides/                  # User guide, Docker, setup, troubleshooting
+├── i18n/                    # Internationalized README translations
+├── marketing/               # Marketing materials
+├── ops/                     # Deployment, proxy, coverage, releases
+├── providers/               # Provider-specific docs
+├── reference/               # API reference, env vars, CLI tools, free tiers
+├── releases/                # Release notes
+├── routing/                 # Auto-combo engine, reasoning replay
+├── screenshots/             # Dashboard screenshots
+├── security/                # Guardrails, compliance, stealth, tokens
+└── specs/                   # Design specs
 ```
 
 ---
 
-## Adding a New Provider
+## إضافة مزوّد جديد
 
-### Step 1: Register Provider Constants
+### الخطوة 1: تسجيل ثوابت المزوّد
 
-Add to `src/shared/constants/providers.ts` — Zod-validated at module load.
+أضفها إلى `src/shared/constants/providers.ts` — حيث يتم التحقق منها باستخدام Zod عند تحميل الوحدة.
 
-### Step 2: Add Executor (if custom logic needed)
+### الخطوة 2: إضافة منفّذ (إذا كان يلزم منطق مخصّص)
 
-Create executor in `open-sse/executors/your-provider.ts` extending the base executor.
+أنشئ منفّذًا في `open-sse/executors/your-provider.ts` يمتد من المنفّذ الأساسي.
 
-### Step 3: Add Translator (if non-OpenAI format)
+### الخطوة 3: إضافة مترجم (إذا كان التنسيق غير متوافق مع OpenAI)
 
-Create request/response translators in `open-sse/translator/`.
+أنشئ مترجمات للطلبات والاستجابات في `open-sse/translator/`.
 
-### Step 4: Add OAuth Config (if OAuth-based)
+### الخطوة 4: إضافة إعدادات OAuth (إذا كان يعتمد على OAuth)
 
-Add OAuth credentials in `src/lib/oauth/constants/oauth.ts` and service in `src/lib/oauth/services/`.
+أضف بيانات اعتماد OAuth في `src/lib/oauth/constants/oauth.ts` والخدمة في `src/lib/oauth/services/`.
 
-### Step 5: Register Models
+إذا كان المزوّد المصدر يوزّع `client_id`/سرًا عامًا لـ OAuth أو مفتاح Firebase Web API ضمن أداة CLI عامة أو حزمة متصفح عامة، **فلا** تضمّنه كسلسلة نصية حرفية. استخدم `resolvePublicCred()` من `open-sse/utils/publicCreds.ts` وأضف إدخال بايتات مُقنّعًا إلى `EMBEDDED_DEFAULTS`. سير العمل الإلزامي الكامل موثّق في [`docs/security/PUBLIC_CREDS.md`](./docs/security/PUBLIC_CREDS.md).
 
-Add model definitions in `open-sse/config/providerRegistry.ts`.
+داخل المعالجات/المنفّذات، يجب تمرير رسائل الخطأ التي تصل إلى العميل عبر `buildErrorBody()` / `sanitizeErrorMessage()` من `open-sse/utils/error.ts` — لا تضع مطلقًا `err.stack` أو `err.message` الخام في نص Response. راجع [`docs/security/ERROR_SANITIZATION.md`](./docs/security/ERROR_SANITIZATION.md).
 
-### Step 6: Add Tests
+### الخطوة 5: تسجيل النماذج
 
-Write unit tests in `tests/unit/` covering at minimum:
+أضف تعريفات النماذج في `open-sse/config/providerRegistry.ts`.
 
-- Provider registration
-- Request/response translation
-- Error handling
+### الخطوة 6: إضافة اختبارات
 
----
+اكتب اختبارات وحدة في `tests/unit/` تغطي، كحد أدنى:
 
-## Pull Request Checklist
-
-- [ ] Tests pass (`npm test`)
-- [ ] Linting passes (`npm run lint`)
-- [ ] Build succeeds (`npm run build`)
-- [ ] TypeScript types added for new public functions and interfaces
-- [ ] No hardcoded secrets or fallback values
-- [ ] All inputs validated with Zod schemas
-- [ ] CHANGELOG updated (if user-facing change)
-- [ ] Documentation updated (if applicable)
+- تسجيل المزوّد
+- ترجمة الطلبات/الاستجابات
+- معالجة الأخطاء
 
 ---
 
-## Releasing
+## أصلح خطة مجانية في 10 دقائق
 
-Releases are managed via the `/generate-release` workflow. When a new GitHub Release is created, the package is **automatically published to npm** via GitHub Actions.
+1. افتح الصفحة الرسمية للمزود. انسخ الجملة أو الحقل JSON الذي يوضح التغيير.
+2. ابحث عن الصف في `open-sse/config/freeModelCatalog.data.ts`. قم بتحديث `monthlyTokens` أو `freeType` أو IDs حسب الحاجة. قم بتحديث تعليق `// evidence:` باستخدام URL والتاريخ والاقتباس. اضبط `FREE_CATALOG_CURATED_AT` على التاريخ الذي قمت فيه بالتحقق من المصدر.
+3. بالنسبة للصف الذي لا يزال يمنح الوصول المجاني، قم بتشغيل المساعد باستخدام الموفر المحدث والنموذج IDs والمصدر الرسمي URL.
+
+   ```bash
+   npm run quality:evidence-stub -- --provider '<id>' --model '<id>' --url '<url>' --source-type public-page
+   ```
+
+   أضف JSON إلى مصفوفة `evidence` في `config/quality/free-catalog-evidence.json`، مع استبدال أي إدخال لهذا الصف. املأ كل `TODO` بمقتطف المصدر إذا طلب ذلك، وملخصًا، والقيود، واسمك أو مؤشر GitHub. قم بإزالة مفتاح الصف القديم من `debt` إذا كان موجودًا. قم بإزالة السجلات القديمة للنموذج IDs التي تمت إزالتها أو إعادة تسميتها أو وضع علامة عليها `discontinued`.
+
+4. في نفس PR، قم بتحديث مسبار الموفر في `scripts/quality/catalog-drift/manifest.json`. قم بتحديث العبارة المتوقعة أو تأكيد JSON ، `excerpt.sha256_16`، و `backs` حسب الاقتضاء. أضف مسبارًا إذا لم يكن لدى الموفر أي شيء. استخدم GET عام لصفحة أو API في المجال الخاص بالموفر. إذا كان مصدر اليوم يتعارض مع الكتالوج وكان يجب انتظار الإصلاح، فلا تقم بتغيير `backs` لإخفائه. قل ذلك في المسألة وفي وصف PR. إذا ظل المسبار يكتشف نفس التغيير بعد إغلاق المشكلة على أنها مكتملة، يعلق الكاشف بأن المسبار لا يزال يرى خط الأساس القديم.
+5. قم بتشغيل كلا الفحصين.
+
+   ```bash
+   npm run check:free-catalog-evidence
+   node --import tsx/esm --test tests/unit/catalog-drift-live-manifest.test.ts
+   ```
+
+6. افتح PR وأضف `Closes #<issue>` إلى وصفه.
+
+[الإبلاغ عن تغيير في الخطة المجانية](https://github.com/cheaper-inference/OmniRoute/issues/new?template=free_tier_change.yml). عند تمكين كتابة المشكلات، يفتح الكاشف اليومي مشكلات `catalog-drift` التي يمكن لأي شخص التقاطها.
 
 ---
 
-## Getting Help
+## سحب قائمة التحقق من الطلب
 
-- **Architecture**: See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-- **API Reference**: See [`docs/API_REFERENCE.md`](docs/API_REFERENCE.md)
-- **Issues**: [github.com/diegosouzapw/OmniRoute/issues](https://github.com/diegosouzapw/OmniRoute/issues)
-- **ADRs**: See `docs/adr/` for architectural decision records
+- [ ] اجتياز الاختبارات (`npm test`)
+- [ ] تمريرات الوبر (`npm run lint`)
+- [ ] البناء ينجح (`npm run build`)
+- [ ] تمت إضافة أنواع TypeScript للوظائف والواجهات العامة الجديدة
+- [ ] لا توجد أسرار مضمنة أو قيم احتياطية
+- [ ] بيانات الاعتماد العامة المنبع مضمنة عبر `resolvePublicCred()` (انظر [`docs/security/PUBLIC_CREDS.md`](./docs/security/PUBLIC_CREDS.md) ) ، وليس كأحرف حرفية أبدًا
+- [ ] يتم توجيه استجابات الأخطاء عبر `buildErrorBody()` / `sanitizeErrorMessage()` — ولا توجد آثار مكدس أولية في أجسام الاستجابة (راجع [`docs/security/ERROR_SANITIZATION.md`](./docs/security/ERROR_SANITIZATION.md) )
+- [ ] أوامر Shell (`exec` / `spawn`) تمرر قيم وقت التشغيل عبر `env`، وليس عبر استيفاء السلسلة
+- [ ] تم التحقق من صحة جميع المدخلات باستخدام مخططات Zod
+- [ ] سجل التغيير** جزء** تمت إضافته ضمن `changelog.d/{features|fixes|maintenance}/<PR>-<slug>.md` للتغييرات التي يواجهها المستخدم (انظر [`changelog.d/README.md`](./changelog.d/README.md) ) — do** لا** تحرير `CHANGELOG.md` مباشرة؛ يتم تجميع الأجزاء في وقت الإصدار ولا تتعارض أبدًا بين PRs
+- [ ] تم تحديث الوثائق (إن وجدت)
+- [ ] لم يتم فتح تنبيهات CodeQL / Secret-Scanning جديدة، أو تم رفض كل منها مع وجود مبرر فني يشير إلى مستند `docs/security/` ذي الصلة
+- [ ] المسارات التي تنتج العمليات الفرعية (`/api/mcp/`, `/api/cli-tools/runtime/`) المصنفة على أنها `isLocalOnlyPath()` في `src/server/authz/routeGuard.ts` — راجع [القاعدة الصعبة #15](docs/security/ROUTE_GUARD_TIERS.md)
+- [ ] لا توجد مقطورات AI/bot `Co-authored-by` في رسائل الالتزام (القاعدة الصارمة #16) يُنسب الفضل إلى المتعاونين البشريين — الذين تمت إعادة استخدام عملهم في مقطورات `Co-authored-by: Name <email>` القياسية
+
+---
+
+## الإصدار
+
+تُدار الإصدارات عبر سير العمل `/generate-release`. عند إنشاء إصدار GitHub جديد، تُنشر الحزمة **تلقائيًا على npm** عبر GitHub Actions.
+
+لعمليات النشر على VPS، استخدم `npm run build:release` (وليس `npm run build`) — إذ يُجري
+إعادة بناء نظيفة، ويُجمّع الحزمة داخل `dist/`، وينشئ الملف الدال `dist/BUILD_SHA`.
+ثم استخدم مهارات `/deploy-vps-*-cc` التي تستخدم rsync لمزامنة `dist/` مع دليل `app/` البعيد.
+
+---
+
+## الحصول على المساعدة
+
+- **بنيان** : انظر [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md)
+- **مرجع API** : انظر [`docs/reference/API_REFERENCE.md`](docs/reference/API_REFERENCE.md)
+- **مستندات الأمن** : [`docs/security/CLI_TOKEN.md`](docs/security/CLI_TOKEN.md) ، [`docs/security/ROUTE_GUARD_TIERS.md`](docs/security/ROUTE_GUARD_TIERS.md) ، [`docs/security/ERROR_SANITIZATION.md`](docs/security/ERROR_SANITIZATION.md) ، [`docs/security/PUBLIC_CREDS.md`](docs/security/PUBLIC_CREDS.md)
+- **مستندات العمليات** : [`docs/ops/SQLITE_RUNTIME.md`](docs/ops/SQLITE_RUNTIME.md)
+- **مشاكل** : [github.com/cheaper-inference/OmniRoute/issues](https://github.com/cheaper-inference/OmniRoute/issues)

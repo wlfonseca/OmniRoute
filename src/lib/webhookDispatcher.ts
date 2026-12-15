@@ -1,107 +1,34 @@
-/**
- * Webhook Dispatcher
- * Dispatches events to registered webhooks with HMAC-SHA256 signing and retries
- */
+import { registerRefreshFailureNotifier } from "@omniroute/open-sse/utils/registeredRefreshFailureNotifier.ts";
+import type { WebhookEvent } from "./webhooks/eventDescriptions";
 
-import crypto from "crypto";
+export type { WebhookEvent };
+export { decryptMetadata, encryptMetadata } from "./webhooks/metadata";
+export { deliverWebhook } from "./webhooks/transport";
+export type { WebhookDeliveryOptions, WebhookPayload } from "./webhooks/transport";
 
-export type WebhookEvent =
-  | "request.completed"
-  | "request.failed"
-  | "provider.error"
-  | "provider.recovered"
-  | "quota.exceeded"
-  | "combo.switched"
-  | "test.ping";
-
-export interface WebhookPayload {
-  event: WebhookEvent;
-  timestamp: string;
-  data: Record<string, any>;
-}
-
-function signPayload(payload: string, secret: string): string {
-  return `sha256=${crypto.createHmac("sha256", secret).update(payload).digest("hex")}`;
-}
-
-export async function deliverWebhook(
-  url: string,
-  payload: WebhookPayload,
-  secret?: string | null,
-  maxRetries = 3
-): Promise<{ success: boolean; status: number; error?: string }> {
-  const body = JSON.stringify(payload);
-  const headers: Record<string, string> = {
-    "Content-Type": "application/json",
-    "User-Agent": "OmniRoute-Webhook/1.0",
-    "X-Webhook-Event": payload.event,
-    "X-Webhook-Timestamp": payload.timestamp,
-  };
-
-  if (secret) {
-    headers["X-Webhook-Signature"] = signPayload(body, secret);
-  }
-
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 10000); // 10s timeout
-
-      const res = await fetch(url, {
-        method: "POST",
-        headers,
-        body,
-        signal: controller.signal,
-      });
-      clearTimeout(timeoutId);
-
-      if (res.ok || res.status < 500) {
-        return { success: res.ok, status: res.status };
-      }
-
-      // Server error — retry with exponential backoff
-      if (attempt < maxRetries) {
-        await new Promise((r) => setTimeout(r, Math.pow(2, attempt) * 1000));
-      }
-    } catch (error: any) {
-      if (attempt === maxRetries) {
-        return { success: false, status: 0, error: error.message || "Network error" };
-      }
-      await new Promise((r) => setTimeout(r, Math.pow(2, attempt) * 1000));
-    }
-  }
-
-  return { success: false, status: 0, error: "Max retries exceeded" };
-}
-
-/**
- * Dispatch an event to all matching enabled webhooks
- */
-export async function dispatchEvent(event: WebhookEvent, data: Record<string, any>): Promise<void> {
-  // Lazy import to avoid circular deps
-  const { getEnabledWebhooks, recordWebhookDelivery, disableWebhooksWithHighFailures } =
-    await import("./db/webhooks");
-
-  const webhooks = getEnabledWebhooks();
-  const payload: WebhookPayload = {
-    event,
-    timestamp: new Date().toISOString(),
-    data,
-  };
-
-  const deliveries = webhooks
-    .filter((wh) => {
-      const events = wh.events;
-      return events.includes("*") || events.includes(event);
+/** Fire-and-forget producer for request and refresh paths. */
+export function notifyWebhookEvent(event: WebhookEvent, data: object): void {
+  void import("./webhooks/webhookQueue")
+    .then(({ enqueueWebhookEvent, startWebhookDeliveryWorker }) => {
+      if (enqueueWebhookEvent(event, data).length > 0) startWebhookDeliveryWorker();
     })
-    .map(async (wh) => {
-      const result = await deliverWebhook(wh.url, payload, wh.secret);
-      recordWebhookDelivery(wh.id, result.status, result.success);
-      return { webhookId: wh.id, ...result };
+    .catch(() => {
+      console.warn("[WEBHOOKS] Could not enqueue event delivery");
     });
-
-  await Promise.allSettled(deliveries);
-
-  // Auto-disable webhooks with too many failures
-  disableWebhooksWithHighFailures(10);
 }
+
+/** Enqueue and wait for the deliveries associated with this event. */
+export async function dispatchEvent(event: WebhookEvent, data: object): Promise<void> {
+  const { enqueueWebhookEvent, waitForWebhookDelivery } = await import("./webhooks/webhookQueue");
+  const ids = enqueueWebhookEvent(event, data);
+  await Promise.allSettled(ids.map(waitForWebhookDelivery));
+}
+
+// Lets open-sse/services/tokenRefresh.ts raise the opt-in refresh alert without importing src/.
+registerRefreshFailureNotifier((provider, connectionId) =>
+  notifyWebhookEvent("token.refresh_failed", {
+    provider,
+    connectionId,
+    errorClass: "refresh_failed",
+  })
+);

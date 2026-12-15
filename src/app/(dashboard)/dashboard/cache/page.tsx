@@ -1,12 +1,33 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
-import { Card, Button, EmptyState } from "@/shared/components";
+import { useState, useEffect, useCallback, type ReactNode } from "react";
+import { Progress } from "@omniroute/ui-kit/progress";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@omniroute/ui-kit/table";
+import Badge from "@/shared/components/Badge";
+import Button from "@/shared/components/Button";
+import Card from "@/shared/components/Card";
+import EmptyState from "@/shared/components/EmptyState";
+import Icon from "@/shared/components/Icon";
+import { Skeleton } from "@/shared/components/Loading";
+import SegmentedControl, {
+  SegmentedPanel,
+  SegmentedTabs,
+} from "@/shared/components/SegmentedControl";
+import { useConfirmDialog } from "@/shared/hooks/useConfirmDialog";
 import { useNotificationStore } from "@/store/notificationStore";
 import { useTranslations } from "next-intl";
+import { PageHeader } from "@omniroute/ui-kit/page-header";
+import { useProviderNodeMap, resolveProviderName } from "@/lib/display/useProviderNodeMap";
+import { cacheMetric, cacheRatio, cachePercent, cacheActivityComplete } from "./cacheUsageDisplay";
 import CacheEntriesTab from "./components/CacheEntriesTab";
-
-// ─── Types ───────────────────────────────────────────────────────────────────
+import ReasoningCacheTab from "./components/ReasoningCacheTab";
 
 interface SemanticCacheStats {
   memoryEntries: number;
@@ -18,20 +39,29 @@ interface SemanticCacheStats {
 }
 
 interface PromptCacheProviderStats {
+  estimated?: boolean;
   requests: number;
+  totalRequests?: number;
+  cachedRequests?: number;
   inputTokens: number;
-  cachedTokens: number;
-  cacheCreationTokens: number;
+  cachedTokens: number | null;
+  cacheCreationTokens: number | null;
+  cachedTokensComplete?: boolean;
+  cacheCreationTokensComplete?: boolean;
 }
 
 interface PromptCacheMetrics {
+  estimated?: boolean;
   totalRequests: number;
   requestsWithCacheControl: number;
   totalInputTokens: number;
-  totalCachedTokens: number;
-  totalCacheCreationTokens: number;
-  tokensSaved: number;
-  estimatedCostSaved: number;
+  totalCachedTokens: number | null;
+  totalCacheCreationTokens: number | null;
+  totalCachedTokensComplete?: boolean;
+  totalCacheCreationTokensComplete?: boolean;
+  tokensSaved: number | null;
+  estimatedCostSaved: number | null;
+  savingsComplete?: boolean;
   byProvider: Record<string, PromptCacheProviderStats>;
   byStrategy: Record<string, PromptCacheProviderStats>;
   lastUpdated: string;
@@ -43,12 +73,19 @@ interface IdempotencyStats {
 }
 
 interface CacheTrendPoint {
+  estimated?: boolean;
   timestamp: string;
   requests: number;
   cachedRequests: number;
   inputTokens: number;
-  cachedTokens: number;
-  cacheCreationTokens: number;
+  cachedTokens: number | null;
+  cacheCreationTokens: number | null;
+  cachedTokensComplete?: boolean;
+  cacheCreationTokensComplete?: boolean;
+}
+
+interface CacheConfig {
+  semanticCacheEnabled: boolean;
 }
 
 interface CacheStats {
@@ -56,91 +93,314 @@ interface CacheStats {
   promptCache: PromptCacheMetrics | null;
   trend: CacheTrendPoint[];
   idempotency: IdempotencyStats;
+  config?: CacheConfig;
 }
 
-// ─── Sub-components ──────────────────────────────────────────────────────────
+type CacheView = "prompt" | "semantic" | "reasoning";
 
 function StatCard({
   icon,
   label,
   value,
   sub,
-  valueClass = "text-text",
+  accent = "text-text-main",
+  size = "default",
 }: {
   icon: string;
   label: string;
   value: string | number;
   sub?: string;
-  valueClass?: string;
+  accent?: string;
+  size?: "default" | "hero";
 }) {
-  return (
-    <div className="flex flex-col gap-1 p-4 rounded-xl bg-surface-raised border border-border/40">
-      <div className="flex items-center gap-1.5 text-text-muted text-xs">
-        <span className="material-symbols-outlined text-base leading-none" aria-hidden="true">
-          {icon}
-        </span>
-        {label}
-      </div>
-      <div className={`text-2xl font-semibold tabular-nums ${valueClass}`}>{value}</div>
-      {sub && <div className="text-xs text-text-muted">{sub}</div>}
-    </div>
-  );
-}
-
-function HitRateBar({ hitRate, label }: { hitRate: number; label: string }) {
-  const colorClass = hitRate >= 70 ? "bg-green-500" : hitRate >= 40 ? "bg-amber-400" : "bg-red-500";
-  const textClass =
-    hitRate >= 70 ? "text-green-500" : hitRate >= 40 ? "text-amber-400" : "text-red-500";
+  const isHero = size === "hero";
 
   return (
     <div
-      className="w-full"
-      role="progressbar"
-      aria-label={label}
-      aria-valuenow={hitRate}
-      aria-valuemin={0}
-      aria-valuemax={100}
+      className={
+        isHero
+          ? "rounded-xl border border-border bg-bg-subtle p-5"
+          : "rounded-lg border border-border bg-bg-subtle p-4"
+      }
     >
-      <div className="flex justify-between text-xs mb-1.5">
-        <span className="text-text-muted">{label}</span>
-        <span className={`font-semibold tabular-nums ${textClass}`}>{hitRate.toFixed(1)}%</span>
+      <div className="flex items-center gap-1.5 text-xs text-text-muted">
+        <Icon name={icon} size={isHero ? 18 : 16} />
+        <span>{label}</span>
       </div>
-      <div className="w-full h-2 rounded-full bg-surface/50 overflow-hidden">
-        <div
-          className={`h-full rounded-full transition-all duration-500 ${colorClass}`}
-          style={{ width: `${Math.min(hitRate, 100)}%` }}
-        />
+      <div
+        className={`mt-3 font-semibold tabular-nums ${accent} ${isHero ? "text-3xl" : "text-2xl"}`}
+      >
+        {value}
       </div>
+      {sub && <div className={`mt-1 text-text-muted ${isHero ? "text-sm" : "text-xs"}`}>{sub}</div>}
     </div>
   );
 }
 
-function InfoRow({ icon, children }: { icon: string; children: React.ReactNode }) {
+function SectionBadge({
+  icon,
+  children,
+  tone = "neutral",
+}: {
+  icon: string;
+  children: ReactNode;
+  tone?: "neutral" | "green" | "amber";
+}) {
+  const variant = tone === "green" ? "success" : tone === "amber" ? "warning" : "default";
+
+  return (
+    <Badge variant={variant} icon={<Icon name={icon} size={14} />}>
+      {children}
+    </Badge>
+  );
+}
+
+function LinearMeter({ label, value, helper }: { label: string; value: number; helper?: string }) {
+  return (
+    <div className="space-y-1.5">
+      <div className="flex items-center justify-between gap-3 text-xs">
+        <span className="text-text-muted">{label}</span>
+        <span className="font-semibold tabular-nums text-text-main">{value.toFixed(1)}%</span>
+      </div>
+      <Progress
+        aria-label={label}
+        aria-valuetext={`${value.toFixed(1)}%`}
+        value={Math.min(value, 100)}
+      />
+      {helper && <div className="text-xs text-text-muted">{helper}</div>}
+    </div>
+  );
+}
+
+function DetailStat({
+  label,
+  value,
+  accent = "text-text-main",
+}: {
+  label: string;
+  value: string;
+  accent?: string;
+}) {
+  return (
+    <div className="rounded-lg bg-bg-subtle px-3 py-2.5">
+      <div className="ci-eyebrow" data-size="2xs">
+        {label}
+      </div>
+      <div className={`mt-1 text-sm font-semibold tabular-nums ${accent}`}>{value}</div>
+    </div>
+  );
+}
+
+function InfoRow({ icon, children }: { icon: string; children: ReactNode }) {
   return (
     <div className="flex gap-2 text-sm text-text-muted">
-      <span
-        className="material-symbols-outlined text-base leading-5 text-blue-400 shrink-0"
-        aria-hidden="true"
-      >
-        {icon}
-      </span>
+      <Icon name={icon} size={16} className="mt-0.5 text-info" />
       <span>{children}</span>
     </div>
   );
 }
 
-// ─── Page ────────────────────────────────────────────────────────────────────
+function formatHour(timestamp: string): string {
+  return new Date(timestamp).toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+}
+
+function PromptTrendPanel({
+  trend,
+  title,
+  description,
+  busiestHourLabel,
+  peakCacheRateLabel,
+  cachedRequestsLabel,
+  hoursTrackedLabel,
+  hourLabel,
+  activityLabel,
+  requestsLabel,
+  cacheRateLabel,
+  cachedTokensLabel,
+  noDataLabel,
+}: {
+  trend: CacheTrendPoint[];
+  title: string;
+  description: string;
+  busiestHourLabel: string;
+  peakCacheRateLabel: string;
+  cachedRequestsLabel: string;
+  hoursTrackedLabel: string;
+  hourLabel: string;
+  activityLabel: string;
+  requestsLabel: string;
+  cacheRateLabel: string;
+  cachedTokensLabel: string;
+  noDataLabel: string;
+}) {
+  const tEvidence = useTranslations("common.usageEvidence");
+  const unknown = tEvidence("unknown");
+  const incomplete = tEvidence("historicalUnknown");
+  // Plain sections: the cache page's Card is the only frame around this panel and its table
+  // (#19620), the same as the "by provider" section beside it.
+  if (trend.length === 0) {
+    return (
+      <div>
+        <div className="flex items-center gap-2">
+          <Icon name="timeline" size={16} className="text-text-muted" />
+          <h3 className="ci-heading" data-size="sm">
+            {title}
+          </h3>
+        </div>
+        <p className="mt-2 text-sm text-text-muted">{noDataLabel}</p>
+      </div>
+    );
+  }
+
+  const trackedHours = trend.length;
+  const activityComplete = trend.every((point) =>
+    cacheActivityComplete(
+      point.cachedTokens,
+      point.cacheCreationTokens,
+      point.cachedTokensComplete,
+      point.cacheCreationTokensComplete
+    )
+  );
+  const totalCachedRequests = trend.reduce((sum, point) => sum + point.cachedRequests, 0);
+  const busiestHour = trend.reduce((best, point) =>
+    point.requests > best.requests ? point : best
+  );
+  const peakCacheRatePoint = trend.reduce((best, point) => {
+    const bestRate = best.requests > 0 ? best.cachedRequests / best.requests : 0;
+    const currentRate = point.requests > 0 ? point.cachedRequests / point.requests : 0;
+    return currentRate > bestRate ? point : best;
+  });
+  const maxRequests = Math.max(1, ...trend.map((point) => point.requests));
+
+  return (
+    <div className="w-full self-start">
+      <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
+        <div>
+          <div className="flex items-center gap-2">
+            <Icon name="timeline" size={16} className="text-text-muted" />
+            <h3 className="ci-heading" data-size="sm">
+              {title}
+            </h3>
+          </div>
+          <p className="mt-2 text-sm text-text-muted">{description}</p>
+        </div>
+        <SectionBadge icon="schedule">
+          {trackedHours} {hoursTrackedLabel}
+        </SectionBadge>
+      </div>
+
+      <div className="mt-5 grid gap-3 md:grid-cols-3">
+        <DetailStat
+          label={cachedRequestsLabel}
+          value={activityComplete ? totalCachedRequests.toLocaleString() : unknown}
+        />
+        <DetailStat label={busiestHourLabel} value={formatHour(busiestHour.timestamp)} />
+        <DetailStat
+          label={peakCacheRateLabel}
+          value={cachePercent(
+            cacheRatio(
+              peakCacheRatePoint.cachedRequests,
+              peakCacheRatePoint.requests,
+              activityComplete
+            ),
+            unknown
+          )}
+          accent="text-success"
+        />
+      </div>
+
+      <Table
+        variant="plain"
+        containerClassName="mt-5"
+        maxHeight="20rem"
+        scrollLabel={title}
+        scrollbarLabel={title}
+      >
+        <TableHeader>
+          <TableRow>
+            <TableHead className="w-[84px]">{hourLabel}</TableHead>
+            <TableHead>{activityLabel}</TableHead>
+            <TableHead className="w-[92px]">{cacheRateLabel}</TableHead>
+            <TableHead className="w-[120px]">{cachedTokensLabel}</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {trend
+            .slice()
+            .reverse()
+            .map((point) => {
+              const cacheRate = cacheRatio(
+                point.cachedRequests,
+                point.requests,
+                cacheActivityComplete(
+                  point.cachedTokens,
+                  point.cacheCreationTokens,
+                  point.cachedTokensComplete,
+                  point.cacheCreationTokensComplete
+                )
+              );
+              // The bar keeps a visible sliver for quiet hours; the spoken value is the request count.
+              const volumeWidth = Math.max(8, (point.requests / maxRequests) * 100);
+              const volumeText = `${point.requests.toLocaleString()} ${requestsLabel.toLowerCase()}`;
+
+              return (
+                <TableRow key={point.timestamp}>
+                  <TableCell className="tabular-nums text-text-main">
+                    {formatHour(point.timestamp)}
+                  </TableCell>
+                  <TableCell>
+                    <div className="space-y-1.5">
+                      <Progress
+                        aria-label={activityLabel}
+                        aria-valuetext={volumeText}
+                        value={volumeWidth}
+                        animate={false}
+                      />
+                      <div className="text-xs text-text-muted">{volumeText}</div>
+                    </div>
+                  </TableCell>
+                  <TableCell className="tabular-nums text-text-main">
+                    {cachePercent(cacheRate, tEvidence("unknown"))}
+                  </TableCell>
+                  <TableCell className="tabular-nums text-chart-2-ink">
+                    {cacheMetric(
+                      point.cachedTokens,
+                      point.cachedTokensComplete,
+                      unknown,
+                      incomplete
+                    )}
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}
 
 const REFRESH_INTERVAL_MS = 10_000;
 const REFRESH_INTERVAL_SECONDS = REFRESH_INTERVAL_MS / 1000;
 
 export default function CachePage() {
   const t = useTranslations("cache");
+  const tSidebar = useTranslations("sidebar");
+  const tHeader = useTranslations("header");
+  const tEvidence = useTranslations("common.usageEvidence");
+  const tSettings = useTranslations("settings");
+  const tRoot = useTranslations();
+  const notify = useNotificationStore();
+  const nodeMap = useProviderNodeMap();
+  const { requestConfirm, confirmDialog } = useConfirmDialog();
+
   const [stats, setStats] = useState<CacheStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [clearing, setClearing] = useState(false);
-  const [activeTab, setActiveTab] = useState<"overview" | "entries">("overview");
-  const notify = useNotificationStore();
+  const [activeView, setActiveView] = useState<CacheView>("prompt");
 
   const fetchStats = useCallback(async () => {
     try {
@@ -150,7 +410,6 @@ export default function CachePage() {
         setStats(data);
       }
     } catch (error) {
-      // Network error — keep stale stats rather than clearing the UI
       console.error("[CachePage] Failed to fetch cache stats:", error);
     } finally {
       setLoading(false);
@@ -158,18 +417,27 @@ export default function CachePage() {
   }, []);
 
   useEffect(() => {
-    void fetchStats();
+    void (async () => {
+      await fetchStats();
+    })();
     const id = setInterval(() => void fetchStats(), REFRESH_INTERVAL_MS);
     return () => clearInterval(id);
   }, [fetchStats]);
 
   const handleClearAll = async () => {
+    const confirmed = await requestConfirm({
+      title: t("clearAll"),
+      message: t("clearAllConfirm"),
+      confirmText: t("clearAll"),
+    });
+    if (!confirmed) return;
+
     setClearing(true);
     try {
       const res = await fetch("/api/cache", { method: "DELETE" });
       if (res.ok) {
         const data = await res.json();
-        notify.success(t("clearSuccess", { count: data.expiredRemoved ?? 0 }));
+        notify.success(t("clearSuccess", { count: data.cleared ?? 0 }));
         await fetchStats();
       } else {
         notify.error(t("clearError"));
@@ -186,118 +454,366 @@ export default function CachePage() {
   const pc = stats?.promptCache;
   const trend = stats?.trend ?? [];
   const idp = stats?.idempotency;
-  const hitRate = sc ? parseFloat(sc.hitRate) : 0;
-  const totalRequests = sc ? sc.hits + sc.misses : 0;
+  const semanticCacheEnabled = stats?.config?.semanticCacheEnabled !== false;
 
-  const promptCacheHitRate =
-    pc && pc.totalRequests > 0 ? (pc.requestsWithCacheControl / pc.totalRequests) * 100 : 0;
-  const promptCacheReuseRatio =
-    pc && pc.totalInputTokens > 0 ? (pc.totalCachedTokens / pc.totalInputTokens) * 100 : 0;
+  const semanticHitRate = sc ? parseFloat(sc.hitRate) : 0;
+  const semanticTotalRequests = sc ? sc.hits + sc.misses : 0;
+  const activityComplete = pc
+    ? cacheActivityComplete(
+        pc.totalCachedTokens,
+        pc.totalCacheCreationTokens,
+        pc.totalCachedTokensComplete,
+        pc.totalCacheCreationTokensComplete
+      )
+    : false;
+  const promptCacheRate = pc
+    ? cacheRatio(pc.requestsWithCacheControl, pc.totalRequests, activityComplete)
+    : null;
+  const promptReuseRatio = pc
+    ? cacheRatio(pc.totalCachedTokens, pc.totalInputTokens, pc.totalCachedTokensComplete)
+    : null;
   const providerEntries = pc
-    ? Object.entries(pc.byProvider).sort(
-        ([, left], [, right]) => right.cachedTokens - left.cachedTokens
-      )
-    : [];
-  const strategyEntries = pc
-    ? Object.entries(pc.byStrategy).sort(
-        ([, left], [, right]) => right.cachedTokens - left.cachedTokens
-      )
-    : [];
+    ? Object.entries(pc.byProvider).sort(([, left], [, right]) => {
+        const leftCachedRequests = left.cachedRequests ?? left.requests;
+        const leftTotalRequests = left.totalRequests ?? leftCachedRequests;
+        const rightCachedRequests = right.cachedRequests ?? right.requests;
+        const rightTotalRequests = right.totalRequests ?? rightCachedRequests;
+        const leftRate = leftTotalRequests > 0 ? (leftCachedRequests / leftTotalRequests) * 100 : 0;
+        const rightRate =
+          rightTotalRequests > 0 ? (rightCachedRequests / rightTotalRequests) * 100 : 0;
 
-  const maxTrendRequests = Math.max(1, ...trend.map((p) => p.requests));
+        if (rightRate !== leftRate) {
+          return rightRate - leftRate;
+        }
+
+        return (right.cachedTokens ?? -1) - (left.cachedTokens ?? -1);
+      })
+    : [];
 
   return (
-    <div className="flex flex-col gap-6">
-      {/* Header */}
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-semibold">{t("title")}</h1>
-          <p className="text-sm text-text-muted mt-0.5">{t("description")}</p>
-        </div>
-        <div className="flex gap-2 shrink-0">
-          <Button
-            variant="secondary"
-            icon="refresh"
-            size="sm"
-            onClick={() => void fetchStats()}
-            disabled={loading}
-            aria-label={t("refresh")}
-          >
-            {t("refresh")}
-          </Button>
-          <Button
-            variant="danger"
-            icon="delete_sweep"
-            size="sm"
-            onClick={() => void handleClearAll()}
-            disabled={clearing || loading}
-            loading={clearing}
-            aria-label={t("clearAll")}
-          >
-            {t("clearAll")}
-          </Button>
-        </div>
+    <SegmentedTabs
+      value={activeView}
+      onChange={(next) => setActiveView(next as CacheView)}
+      className="gap-6"
+    >
+      <PageHeader compact title={tSidebar("cache")} description={tHeader("cacheDescription")} />
+      <div className="flex justify-end">
+        <Button
+          variant="secondary"
+          icon="refresh"
+          size="sm"
+          onClick={() => void fetchStats()}
+          disabled={loading}
+          aria-label={t("refresh")}
+        >
+          {t("refresh")}
+        </Button>
       </div>
 
-      {/* Tab navigation */}
-      <div className="flex gap-1 p-1 rounded-lg bg-black/5 dark:bg-white/5 w-fit">
-        <button
-          onClick={() => setActiveTab("overview")}
-          className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
-            activeTab === "overview"
-              ? "bg-white dark:bg-white/10 text-text-main shadow-sm"
-              : "text-text-muted hover:text-text-main"
-          }`}
-        >
-          {t("overview")}
-        </button>
-        <button
-          onClick={() => setActiveTab("entries")}
-          className={`px-4 py-2 rounded-md text-sm font-medium transition-all ${
-            activeTab === "entries"
-              ? "bg-white dark:bg-white/10 text-text-main shadow-sm"
-              : "text-text-muted hover:text-text-main"
-          }`}
-        >
-          {t("entries")}
-        </button>
-      </div>
+      <SegmentedControl
+        semantics="tabs"
+        aria-label={t("viewSwitcherAria")}
+        options={[
+          { value: "prompt", label: t("promptCache") },
+          { value: "semantic", label: t("semanticCache") },
+          { value: "reasoning", label: t("reasoningCache") },
+        ]}
+      />
 
-      {/* Entries tab */}
-      {activeTab === "entries" && <CacheEntriesTab />}
+      {loading && (
+        <div className="grid grid-cols-1 gap-6" aria-busy="true" aria-label={t("loadingCacheAria")}>
+          <Skeleton className="h-96 w-full rounded-xl" />
+        </div>
+      )}
 
-      {/* Overview tab content */}
-      {activeTab === "overview" && (
-        <>
-          {/* Loading skeleton */}
-          {loading && (
-            <div
-              className="grid grid-cols-2 md:grid-cols-4 gap-4"
-              aria-busy="true"
-              aria-label="Loading cache statistics"
-            >
-              {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="h-24 rounded-xl bg-surface-raised animate-pulse" />
-              ))}
+      {!loading && !stats && (
+        <EmptyState
+          icon="cached"
+          title={t("unavailable")}
+          description={t("unavailableDesc")}
+          actionLabel={t("refresh")}
+          onAction={() => void fetchStats()}
+        />
+      )}
+
+      {!loading && stats && (
+        <SegmentedPanel value="prompt">
+          <Card>
+            <div className="flex flex-col gap-6 p-5 md:p-6">
+              <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                <div className="space-y-2">
+                  <SectionBadge icon="bolt" tone="green">
+                    {t("promptCache")}
+                  </SectionBadge>
+                  <div>
+                    <h2 className="ci-heading" data-size="lg">
+                      {t("promptCache")}
+                    </h2>
+                    <p className="mt-1 max-w-3xl text-sm text-text-muted">
+                      {t("promptCacheSectionDesc")}
+                    </p>
+                  </div>
+                </div>
+                {pc && (
+                  <div className="text-sm text-text-muted">
+                    {t("lastUpdated")}: {new Date(pc.lastUpdated).toLocaleString()}
+                  </div>
+                )}
+              </div>
+
+              {pc ? (
+                <>
+                  {pc.estimated && (
+                    <p className="text-sm text-text-muted">{tEvidence("containsEstimates")}</p>
+                  )}
+                  <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+                    <StatCard
+                      icon="speed"
+                      label={t("cacheRate")}
+                      value={cachePercent(promptCacheRate, tEvidence("unknown"))}
+                      sub={`${cacheMetric(pc.totalCachedTokens === null && pc.totalCacheCreationTokens === null ? null : pc.requestsWithCacheControl, activityComplete, tEvidence("unknown"), tEvidence("historicalUnknown"))} / ${pc.totalRequests.toLocaleString()} ${t("requests").toLowerCase()}`}
+                      accent="text-success"
+                      size="hero"
+                    />
+                    <StatCard
+                      icon="savings"
+                      label={t("cacheReuseRatio")}
+                      value={cachePercent(promptReuseRatio, tEvidence("unknown"))}
+                      sub={
+                        pc.estimated
+                          ? `${t("cacheReuseRatioDesc")} (${tEvidence("estimated")})`
+                          : t("cacheReuseRatioDesc")
+                      }
+                      accent="text-info"
+                      size="hero"
+                    />
+                    <StatCard
+                      icon="token"
+                      label={t("cachedTokens")}
+                      value={cacheMetric(
+                        pc.totalCachedTokens,
+                        pc.totalCachedTokensComplete,
+                        tEvidence("unknown"),
+                        tEvidence("historicalUnknown")
+                      )}
+                      sub={t("cachedTokensRead")}
+                      accent="text-chart-2-ink"
+                      size="hero"
+                    />
+                    <StatCard
+                      icon="upload"
+                      label={t("cacheCreationTokens")}
+                      value={cacheMetric(
+                        pc.totalCacheCreationTokens,
+                        pc.totalCacheCreationTokensComplete,
+                        tEvidence("unknown"),
+                        tEvidence("historicalUnknown")
+                      )}
+                      sub={t("cacheCreationWrite")}
+                      accent="text-chart-4-ink"
+                      size="hero"
+                    />
+                    <StatCard
+                      icon="attach_money"
+                      label={t("estCostSaved")}
+                      value={
+                        pc.estimatedCostSaved == null
+                          ? tEvidence("unknown")
+                          : `$${pc.estimatedCostSaved.toFixed(4)}${pc.savingsComplete === false ? ` (${tEvidence("historicalUnknown")})` : ""}`
+                      }
+                      sub={tEvidence("catalogueCost")}
+                      accent="text-success"
+                      size="hero"
+                    />
+                  </div>
+
+                  {/* A plain section: the Card is the only frame around the table (#19620). */}
+                  <div className="w-full">
+                    <div>
+                      <h3 className="ci-heading" data-size="sm">
+                        {t("byProvider")}
+                      </h3>
+                      <p className="mt-1 text-sm text-text-muted">{t("providerCacheRateDesc")}</p>
+                    </div>
+
+                    {providerEntries.length > 0 ? (
+                      <Table
+                        variant="plain"
+                        containerClassName="mt-3"
+                        scrollbarLabel={t("byProvider")}
+                        scrollLabel={t("byProvider")}
+                      >
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>{t("provider")}</TableHead>
+                            <TableHead>{t("inputTokens")}</TableHead>
+                            <TableHead>{t("cachedTokensCol")}</TableHead>
+                            <TableHead>{t("cacheCreation")}</TableHead>
+                            <TableHead>{t("cacheReuseRatio")}</TableHead>
+                            <TableHead>{t("cacheRate")}</TableHead>
+                            <TableHead>{t("cachedRequests")}</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {providerEntries.map(([provider, data]) => {
+                            const cachedRequests = data.cachedRequests ?? data.requests;
+                            const totalRequests = data.totalRequests ?? cachedRequests;
+                            const providerActivityComplete = cacheActivityComplete(
+                              data.cachedTokens,
+                              data.cacheCreationTokens,
+                              data.cachedTokensComplete,
+                              data.cacheCreationTokensComplete
+                            );
+                            const cacheRate = cacheRatio(
+                              cachedRequests,
+                              totalRequests,
+                              providerActivityComplete
+                            );
+                            const reuseRatio = cacheRatio(
+                              data.cachedTokens,
+                              data.inputTokens,
+                              data.cachedTokensComplete
+                            );
+
+                            return (
+                              <TableRow key={provider}>
+                                <TableCell>
+                                  <div className="font-medium text-text-main">
+                                    {resolveProviderName(provider, nodeMap)}
+                                  </div>
+                                  <div className="mt-1 text-xs text-text-muted">
+                                    {totalRequests.toLocaleString()} {t("requests").toLowerCase()}
+                                  </div>
+                                </TableCell>
+                                <TableCell className="tabular-nums text-text-main">
+                                  {data.inputTokens.toLocaleString()}
+                                  {data.estimated ? ` (${tEvidence("estimated")})` : ""}
+                                </TableCell>
+                                <TableCell className="tabular-nums text-chart-2-ink">
+                                  {cacheMetric(
+                                    data.cachedTokens,
+                                    data.cachedTokensComplete,
+                                    tEvidence("unknown"),
+                                    tEvidence("historicalUnknown")
+                                  )}
+                                </TableCell>
+                                <TableCell className="tabular-nums text-chart-4-ink">
+                                  {cacheMetric(
+                                    data.cacheCreationTokens,
+                                    data.cacheCreationTokensComplete,
+                                    tEvidence("unknown"),
+                                    tEvidence("historicalUnknown")
+                                  )}
+                                </TableCell>
+                                <TableCell className="tabular-nums text-info">
+                                  {cachePercent(reuseRatio, tEvidence("unknown"))}
+                                  {data.estimated && reuseRatio !== null
+                                    ? ` (${tEvidence("estimated")})`
+                                    : ""}
+                                </TableCell>
+                                <TableCell className="tabular-nums text-success">
+                                  {cachePercent(cacheRate, tEvidence("unknown"))}
+                                </TableCell>
+                                <TableCell className="tabular-nums text-text-main">
+                                  {cacheMetric(
+                                    data.cachedTokens === null && data.cacheCreationTokens === null
+                                      ? null
+                                      : cachedRequests,
+                                    providerActivityComplete,
+                                    tEvidence("unknown"),
+                                    tEvidence("historicalUnknown")
+                                  )}{" "}
+                                  / {totalRequests.toLocaleString()}
+                                </TableCell>
+                              </TableRow>
+                            );
+                          })}
+                        </TableBody>
+                      </Table>
+                    ) : (
+                      <EmptyState
+                        layout="inline"
+                        border="dashed"
+                        title={t("noPromptCacheData")}
+                        className="mt-3"
+                      />
+                    )}
+                  </div>
+
+                  <PromptTrendPanel
+                    trend={trend}
+                    title={t("trend24h")}
+                    description={t("promptTrendDesc")}
+                    busiestHourLabel={t("busiestHour")}
+                    peakCacheRateLabel={t("peakCacheRate")}
+                    cachedRequestsLabel={t("cachedRequests24h")}
+                    hoursTrackedLabel={t("hoursTracked")}
+                    hourLabel={t("trendHour")}
+                    activityLabel={t("activityVolume")}
+                    requestsLabel={t("requests")}
+                    cacheRateLabel={t("cacheRate")}
+                    cachedTokensLabel={t("cachedTokensCol")}
+                    noDataLabel={t("noTrendData")}
+                  />
+                </>
+              ) : (
+                <EmptyState layout="inline" border="dashed" title={t("noPromptCacheData")} />
+              )}
             </div>
-          )}
+          </Card>
+        </SegmentedPanel>
+      )}
 
-          {/* Error / empty state */}
-          {!loading && !stats && (
-            <EmptyState
-              icon="cached"
-              title={t("unavailable")}
-              description={t("unavailableDesc")}
-              actionLabel={t("refresh")}
-              onAction={() => void fetchStats()}
-            />
-          )}
+      {!loading && stats && (
+        <SegmentedPanel value="semantic">
+          <Card>
+            <div className="flex flex-col gap-6 p-5 md:p-6">
+              <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <SectionBadge
+                      icon={semanticCacheEnabled ? "database" : "block"}
+                      tone={semanticCacheEnabled ? "green" : "amber"}
+                    >
+                      {t("semanticCache")}
+                    </SectionBadge>
+                    <SectionBadge
+                      icon={semanticCacheEnabled ? "check_circle" : "do_not_disturb_on"}
+                      tone={semanticCacheEnabled ? "green" : "amber"}
+                    >
+                      {semanticCacheEnabled ? tSettings("enabled") : tRoot("disabled")}
+                    </SectionBadge>
+                  </div>
+                  <div>
+                    <h2 className="ci-heading" data-size="lg">
+                      {t("semanticCache")}
+                    </h2>
+                    <p className="mt-1 max-w-3xl text-sm text-text-muted">
+                      {t("semanticCacheSectionDesc")}
+                    </p>
+                  </div>
+                </div>
 
-          {/* Main content */}
-          {!loading && stats && (
-            <>
-              {/* Stats grid */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <Button
+                  variant="danger"
+                  icon="delete_sweep"
+                  size="sm"
+                  onClick={() => void handleClearAll()}
+                  disabled={clearing || loading}
+                  loading={clearing}
+                  aria-label={t("clearAll")}
+                >
+                  {t("clearAll")}
+                </Button>
+              </div>
+
+              {!semanticCacheEnabled && (
+                <div className="rounded-lg border border-warning/30 bg-warning-bg px-4 py-3 text-sm text-warning">
+                  {t("semanticCacheDisabledDesc")}
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
                 <StatCard
                   icon="memory"
                   label={t("memoryEntries")}
@@ -314,377 +830,122 @@ export default function CachePage() {
                   icon="trending_up"
                   label={t("cacheHits")}
                   value={sc?.hits ?? 0}
-                  sub={t("cacheHitsSub", { total: totalRequests })}
-                  valueClass="text-green-500"
+                  sub={t("cacheHitsSub", { total: semanticTotalRequests })}
+                  accent="text-success"
                 />
                 <StatCard
                   icon="token"
                   label={t("tokensSaved")}
                   value={(sc?.tokensSaved ?? 0).toLocaleString()}
                   sub={t("tokensSavedSub")}
-                  valueClass="text-blue-400"
+                  accent="text-info"
                 />
               </div>
 
-              {/* Hit rate + breakdown */}
-              <Card>
-                <div className="p-5 flex flex-col gap-4">
-                  <div className="flex items-center justify-between">
-                    <h2 className="font-medium text-sm">{t("performance")}</h2>
-                    <span className="text-xs text-text-muted">
-                      {t("autoRefresh", { seconds: REFRESH_INTERVAL_SECONDS })}
-                    </span>
+              <div className="grid gap-4 xl:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+                <div className="rounded-xl border border-border bg-bg-subtle p-5">
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <h3 className="ci-heading" data-size="sm">
+                        {t("performance")}
+                      </h3>
+                      <p className="mt-1 text-sm text-text-muted">
+                        {t("autoRefresh", { seconds: REFRESH_INTERVAL_SECONDS })}
+                      </p>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-3xl font-semibold tabular-nums text-success">
+                        {semanticHitRate.toFixed(1)}%
+                      </div>
+                      <div className="text-xs text-text-muted">{t("hitRate")}</div>
+                    </div>
                   </div>
-                  <HitRateBar hitRate={hitRate} label={t("hitRate")} />
-                  <div className="grid grid-cols-3 gap-4 pt-3 border-t border-border/30 text-center">
-                    <div>
-                      <div className="text-lg font-semibold tabular-nums text-green-500">
-                        {sc?.hits ?? 0}
-                      </div>
-                      <div className="text-xs text-text-muted mt-0.5">{t("hits")}</div>
-                    </div>
-                    <div>
-                      <div className="text-lg font-semibold tabular-nums text-red-400">
-                        {sc?.misses ?? 0}
-                      </div>
-                      <div className="text-xs text-text-muted mt-0.5">{t("misses")}</div>
-                    </div>
-                    <div>
-                      <div className="text-lg font-semibold tabular-nums">{totalRequests}</div>
-                      <div className="text-xs text-text-muted mt-0.5">{t("total")}</div>
-                    </div>
+
+                  <div className="mt-5 space-y-3">
+                    <LinearMeter
+                      label={t("hitRate")}
+                      value={semanticHitRate}
+                      helper={`${sc?.hits ?? 0} ${t("hits").toLowerCase()} / ${semanticTotalRequests} ${t("total").toLowerCase()}`}
+                    />
+                  </div>
+
+                  <div className="mt-4 grid gap-3 md:grid-cols-3">
+                    <DetailStat
+                      label={t("hits")}
+                      value={(sc?.hits ?? 0).toLocaleString()}
+                      accent="text-success"
+                    />
+                    <DetailStat
+                      label={t("misses")}
+                      value={(sc?.misses ?? 0).toLocaleString()}
+                      accent="text-error"
+                    />
+                    <DetailStat label={t("total")} value={semanticTotalRequests.toLocaleString()} />
                   </div>
                 </div>
-              </Card>
 
-              {/* Prompt Cache Stats */}
-              {pc && (
-                <Card>
-                  <div className="p-5 flex flex-col gap-4">
-                    <div className="flex flex-col gap-1 md:flex-row md:items-center md:justify-between">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className="material-symbols-outlined text-base text-text-muted"
-                          aria-hidden="true"
-                        >
-                          bolt
-                        </span>
-                        <h2 className="font-medium text-sm">{t("promptCache")}</h2>
-                      </div>
-                      <span className="text-xs text-text-muted">
-                        Last updated {new Date(pc.lastUpdated).toLocaleString()}
-                      </span>
+                <div className="space-y-4">
+                  <div className="rounded-xl border border-border bg-bg-subtle p-5">
+                    <h3 className="ci-heading" data-size="sm">
+                      {t("behavior")}
+                    </h3>
+                    <div className="mt-4 grid gap-3">
+                      <InfoRow icon="info">{t("behaviorDeterministic")}</InfoRow>
+                      <InfoRow icon="info">
+                        {t("behaviorBypass", { header: "X-OmniRoute-No-Cache: true" })}
+                      </InfoRow>
+                      <InfoRow icon="info">{t("behaviorTwoTier")}</InfoRow>
+                      <InfoRow icon="info">
+                        {t("behaviorTtl", { envVar: "SEMANTIC_CACHE_TTL_MS" })}
+                      </InfoRow>
                     </div>
-
-                    <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
-                      <div className="p-3 rounded-lg bg-surface/50">
-                        <div className="text-lg font-semibold tabular-nums">
-                          {pc.totalRequests.toLocaleString()}
-                        </div>
-                        <div className="text-xs text-text-muted mt-0.5">{t("total")}</div>
-                      </div>
-                      <div className="p-3 rounded-lg bg-surface/50">
-                        <div className="text-lg font-semibold tabular-nums">
-                          {pc.requestsWithCacheControl.toLocaleString()}
-                        </div>
-                        <div className="text-xs text-text-muted mt-0.5">
-                          {t("withCacheControl")}
-                        </div>
-                      </div>
-                      <div className="p-3 rounded-lg bg-surface/50">
-                        <div className="text-lg font-semibold tabular-nums text-green-500">
-                          {promptCacheHitRate.toFixed(1)}%
-                        </div>
-                        <div className="text-xs text-text-muted mt-0.5">{t("cacheHitRate")}</div>
-                      </div>
-                      <div className="p-3 rounded-lg bg-surface/50">
-                        <div className="text-lg font-semibold tabular-nums text-emerald-500">
-                          {promptCacheReuseRatio.toFixed(1)}%
-                        </div>
-                        <div className="text-xs text-text-muted mt-0.5">{t("cacheReuseRatio")}</div>
-                      </div>
-                      <div className="p-3 rounded-lg bg-surface/50">
-                        <div className="text-lg font-semibold tabular-nums text-blue-400">
-                          {pc.totalCachedTokens.toLocaleString()}
-                        </div>
-                        <div className="text-xs text-text-muted mt-0.5">{t("cachedTokens")}</div>
-                      </div>
-                      <div className="p-3 rounded-lg bg-surface/50">
-                        <div className="text-lg font-semibold tabular-nums text-purple-400">
-                          {pc.totalCacheCreationTokens.toLocaleString()}
-                        </div>
-                        <div className="text-xs text-text-muted mt-0.5">
-                          {t("cacheCreationTokens")}
-                        </div>
-                      </div>
-                      <div className="p-3 rounded-lg bg-surface/50">
-                        <div className="text-lg font-semibold tabular-nums text-green-500">
-                          ${pc.estimatedCostSaved.toFixed(4)}
-                        </div>
-                        <div className="text-xs text-text-muted mt-0.5">{t("estCostSaved")}</div>
-                      </div>
-                    </div>
-
-                    <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-                      <div className="rounded-xl border border-border/30 bg-surface/20 p-4">
-                        <div className="flex items-center justify-between gap-3 mb-3">
-                          <div>
-                            <h3 className="text-sm font-medium text-text-main">
-                              {t("cacheMetrics")}
-                            </h3>
-                            <p className="text-xs text-text-muted">{t("cacheReuseRatioDesc")}</p>
-                          </div>
-                          <div className="text-right">
-                            <div className="text-lg font-semibold tabular-nums text-emerald-500">
-                              {promptCacheReuseRatio.toFixed(1)}%
-                            </div>
-                            <div className="text-xs text-text-muted">
-                              {pc.totalCachedTokens.toLocaleString()} /{" "}
-                              {pc.totalInputTokens.toLocaleString()}{" "}
-                              {t("inputTokens").toLowerCase()}
-                            </div>
-                          </div>
-                        </div>
-                        <HitRateBar hitRate={promptCacheReuseRatio} label={t("cacheReuseRatio")} />
-                        <div className="mt-3">
-                          <HitRateBar
-                            hitRate={promptCacheHitRate}
-                            label={`${t("withCacheControl")} (${pc.requestsWithCacheControl}/${pc.totalRequests})`}
-                          />
-                        </div>
-                        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-4">
-                          <div className="rounded-lg bg-surface/40 px-3 py-2">
-                            <div className="text-xs text-text-muted">{t("tokensSaved")}</div>
-                            <div className="text-sm font-semibold tabular-nums text-green-500 mt-1">
-                              {pc.tokensSaved.toLocaleString()}
-                            </div>
-                          </div>
-                          <div className="rounded-lg bg-surface/40 px-3 py-2">
-                            <div className="text-xs text-text-muted">{t("cachedTokensRead")}</div>
-                            <div className="text-sm font-semibold tabular-nums text-blue-400 mt-1">
-                              {pc.totalCachedTokens.toLocaleString()}
-                            </div>
-                          </div>
-                          <div className="rounded-lg bg-surface/40 px-3 py-2">
-                            <div className="text-xs text-text-muted">{t("cacheCreationWrite")}</div>
-                            <div className="text-sm font-semibold tabular-nums text-purple-400 mt-1">
-                              {pc.totalCacheCreationTokens.toLocaleString()}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {strategyEntries.length > 0 && (
-                        <div className="rounded-xl border border-border/30 bg-surface/20 p-4">
-                          <h3 className="text-sm font-medium text-text-main">Strategy Breakdown</h3>
-                          <div className="mt-3 space-y-3">
-                            {strategyEntries.map(([strategy, data]) => {
-                              const ratio =
-                                data.inputTokens > 0
-                                  ? (data.cachedTokens / data.inputTokens) * 100
-                                  : 0;
-                              return (
-                                <div key={strategy} className="space-y-1.5">
-                                  <div className="flex items-center justify-between gap-3 text-sm">
-                                    <span className="font-medium text-text-main capitalize">
-                                      {strategy}
-                                    </span>
-                                    <span className="tabular-nums text-text-muted">
-                                      {ratio.toFixed(1)}%
-                                    </span>
-                                  </div>
-                                  <div className="h-2 rounded-full bg-surface/50 overflow-hidden">
-                                    <div
-                                      className="h-full rounded-full bg-blue-400"
-                                      style={{ width: `${Math.min(ratio, 100)}%` }}
-                                    />
-                                  </div>
-                                  <div className="flex items-center justify-between text-xs text-text-muted">
-                                    <span>
-                                      {data.requests.toLocaleString()} {t("requestsShort")}
-                                    </span>
-                                    <span>
-                                      {data.cachedTokens.toLocaleString()}{" "}
-                                      {t("cachedTokensCol").toLowerCase()}
-                                    </span>
-                                  </div>
-                                </div>
-                              );
-                            })}
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    {providerEntries.length > 0 && (
-                      <div className="pt-3 border-t border-border/30">
-                        <h3 className="text-xs font-medium text-text-muted mb-3">
-                          {t("byProvider")}
-                        </h3>
-                        <div className="overflow-x-auto">
-                          <table className="w-full text-sm">
-                            <thead>
-                              <tr className="text-left text-xs text-text-muted border-b border-border/30">
-                                <th className="pb-2 pr-4">{t("provider")}</th>
-                                <th className="pb-2 pr-4">{t("requests")}</th>
-                                <th className="pb-2 pr-4">{t("inputTokens")}</th>
-                                <th className="pb-2 pr-4">{t("cachedTokensCol")}</th>
-                                <th className="pb-2">{t("cacheCreation")}</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              {providerEntries.map(([provider, data]) => (
-                                <tr key={provider} className="border-b border-border/20">
-                                  <td className="py-2 pr-4 font-medium">{provider}</td>
-                                  <td className="py-2 pr-4 tabular-nums">
-                                    {data.requests.toLocaleString()}
-                                  </td>
-                                  <td className="py-2 pr-4 tabular-nums">
-                                    {data.inputTokens.toLocaleString()}
-                                  </td>
-                                  <td className="py-2 pr-4 tabular-nums text-green-500">
-                                    {data.cachedTokens.toLocaleString()}
-                                  </td>
-                                  <td className="py-2 tabular-nums text-purple-400">
-                                    {data.cacheCreationTokens.toLocaleString()}
-                                  </td>
-                                </tr>
-                              ))}
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-                    )}
                   </div>
-                </Card>
-              )}
 
-              {/* Cache Trend (24h) */}
-              {trend.length > 0 && (
-                <Card>
-                  <div className="p-5 flex flex-col gap-4">
+                  <div className="rounded-xl border border-border bg-bg-subtle p-5">
                     <div className="flex items-center gap-2">
-                      <span
-                        className="material-symbols-outlined text-base text-text-muted"
-                        aria-hidden="true"
-                      >
-                        timeline
-                      </span>
-                      <h2 className="font-medium text-sm">{t("trend24h")}</h2>
+                      <Icon name="fingerprint" size={16} className="text-text-muted" />
+                      <h3 className="ci-heading" data-size="sm">
+                        {t("idempotency")}
+                      </h3>
                     </div>
-                    <div className="flex items-end gap-1 h-32">
-                      {trend.map((point) => {
-                        const height = Math.max(4, (point.requests / maxTrendRequests) * 100);
-                        const cachedHeight =
-                          point.requests > 0
-                            ? Math.max(2, (point.cachedRequests / point.requests) * height)
-                            : 0;
-                        const hour = new Date(point.timestamp).toLocaleTimeString([], {
-                          hour: "2-digit",
-                          minute: "2-digit",
-                          hour12: false,
-                        });
-                        return (
-                          <div
-                            key={point.timestamp}
-                            className="flex-1 flex flex-col items-center gap-1 group relative"
-                          >
-                            <div className="absolute bottom-full mb-1 hidden group-hover:block bg-surface-raised border border-border rounded px-2 py-1 text-xs whitespace-nowrap z-10">
-                              {hour}: {point.requests} {t("requests").toLowerCase()},{" "}
-                              {point.cachedRequests} {t("cached").toLowerCase()}
-                            </div>
-                            <div className="w-full flex flex-col justify-end h-full gap-px">
-                              <div
-                                className="w-full bg-green-500/30 rounded-t"
-                                style={{ height: `${cachedHeight}%` }}
-                              />
-                              <div
-                                className="w-full bg-text-muted/20 rounded-t"
-                                style={{ height: `${height - cachedHeight}%` }}
-                              />
-                            </div>
-                            <span className="text-[10px] text-text-muted truncate w-full text-center">
-                              {hour.split(":")[0]}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                    <div className="flex items-center gap-4 text-xs text-text-muted">
-                      <div className="flex items-center gap-1.5">
-                        <div className="w-3 h-3 rounded bg-text-muted/20" />
-                        <span>{t("total")}</span>
-                      </div>
-                      <div className="flex items-center gap-1.5">
-                        <div className="w-3 h-3 rounded bg-green-500/30" />
-                        <span>{t("cached")}</span>
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-              )}
-
-              {/* Cache behavior */}
-              <Card>
-                <div className="p-5 flex flex-col gap-3">
-                  <h2 className="font-medium text-sm">{t("behavior")}</h2>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <InfoRow icon="info">{t("behaviorDeterministic")}</InfoRow>
-                    <InfoRow icon="info">
-                      {t.rich("behaviorBypass", {
-                        header: () => (
-                          <code className="bg-surface px-1 py-0.5 rounded text-xs font-mono">
-                            X-OmniRoute-No-Cache: true
-                          </code>
-                        ),
-                      })}
-                    </InfoRow>
-                    <InfoRow icon="info">{t("behaviorTwoTier")}</InfoRow>
-                    <InfoRow icon="info">
-                      {t.rich("behaviorTtl", {
-                        envVar: () => (
-                          <code className="bg-surface px-1 py-0.5 rounded text-xs font-mono">
-                            SEMANTIC_CACHE_TTL_MS
-                          </code>
-                        ),
-                      })}
-                    </InfoRow>
-                  </div>
-                </div>
-              </Card>
-
-              {/* Idempotency */}
-              <Card>
-                <div className="p-5 flex flex-col gap-3">
-                  <div className="flex items-center gap-2">
-                    <span
-                      className="material-symbols-outlined text-base text-text-muted"
-                      aria-hidden="true"
-                    >
-                      fingerprint
-                    </span>
-                    <h2 className="font-medium text-sm">{t("idempotency")}</h2>
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="p-3 rounded-lg bg-surface/50">
-                      <div className="text-lg font-semibold tabular-nums">
-                        {idp?.activeKeys ?? 0}
-                      </div>
-                      <div className="text-xs text-text-muted mt-0.5">{t("activeDedupKeys")}</div>
-                    </div>
-                    <div className="p-3 rounded-lg bg-surface/50">
-                      <div className="text-lg font-semibold tabular-nums">
-                        {idp ? `${(idp.windowMs / 1000).toFixed(0)}s` : "—"}
-                      </div>
-                      <div className="text-xs text-text-muted mt-0.5">{t("dedupWindow")}</div>
+                    <div className="mt-4 grid gap-3 md:grid-cols-2">
+                      <DetailStat
+                        label={t("activeDedupKeys")}
+                        value={(idp?.activeKeys ?? 0).toLocaleString()}
+                      />
+                      <DetailStat
+                        label={t("dedupWindow")}
+                        value={idp ? `${(idp.windowMs / 1000).toFixed(0)}s` : "0s"}
+                        accent="text-warning"
+                      />
                     </div>
                   </div>
                 </div>
-              </Card>
-            </>
-          )}
-        </>
+              </div>
+
+              {/* A plain section: the Card is the only frame around the entries (#19620). */}
+              <div>
+                <div className="mb-4 flex flex-col gap-1">
+                  <h3 className="ci-heading" data-size="sm">
+                    {t("entries")}
+                  </h3>
+                  <p className="text-sm text-text-muted">{t("semanticEntriesDesc")}</p>
+                </div>
+                <CacheEntriesTab />
+              </div>
+            </div>
+          </Card>
+        </SegmentedPanel>
       )}
-    </div>
+
+      <SegmentedPanel value="reasoning">
+        <Card className="overflow-hidden">
+          <div className="p-6">
+            <ReasoningCacheTab />
+          </div>
+        </Card>
+      </SegmentedPanel>
+      {confirmDialog}
+    </SegmentedTabs>
   );
 }

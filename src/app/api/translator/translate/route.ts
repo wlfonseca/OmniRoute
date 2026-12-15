@@ -7,7 +7,8 @@ import {
 } from "@omniroute/open-sse/services/provider.ts";
 import { translateRequest } from "@omniroute/open-sse/translator/index.ts";
 import { FORMATS } from "@omniroute/open-sse/translator/formats.ts";
-import { getProviderConnections } from "@/lib/localDb";
+import { getProviderConnections } from "@/lib/db/providers";
+import { isConnectionUnavailableToAuxiliaryActivity } from "@/lib/exclusiveLeaseIsolation";
 import { translatorTranslateSchema } from "@/shared/validation/schemas";
 import { isValidationFailure, validateBody } from "@/shared/validation/helpers";
 
@@ -34,6 +35,23 @@ function getProviderBaseUrl(providerSpecificData: unknown): string | undefined {
   const data = asJsonRecord(providerSpecificData);
   const baseUrl = data.baseUrl;
   return typeof baseUrl === "string" && baseUrl.trim().length > 0 ? baseUrl : undefined;
+}
+
+async function getActiveProviderSpecificData(provider?: string | null): Promise<JsonRecord | null> {
+  if (!provider) return null;
+  const connection = await getUnmanagedActiveConnection(provider);
+  return connection ? asJsonRecord(connection.providerSpecificData) : null;
+}
+
+async function getUnmanagedActiveConnection(provider: string) {
+  const connections = await getProviderConnections({ provider });
+  for (const connection of connections) {
+    if (
+      connection.isActive !== false &&
+      !(await isConnectionUnavailableToAuxiliaryActivity(connection.id))
+    )
+      return connection;
+  }
 }
 
 export async function POST(request) {
@@ -71,7 +89,9 @@ export async function POST(request) {
     // Direct translation mode (Playground): sourceFormat → targetFormat in one shot
     if (step === "direct") {
       const src = reqSourceFormat || detectFormat(body);
-      const tgt = reqTargetFormat || (provider ? getTargetFormat(provider) : "openai");
+      const providerSpecificData = await getActiveProviderSpecificData(provider);
+      const tgt =
+        reqTargetFormat || (provider ? getTargetFormat(provider, providerSpecificData) : "openai");
       const model = getModelId(asJsonRecord(body));
       const translated = translateRequest(src, tgt, model, body, true, null, provider);
       return NextResponse.json({
@@ -129,7 +149,8 @@ export async function POST(request) {
         // Return format: { timestamp, body }
         const actualBody = getActualBody(asJsonRecord(body));
         const sourceFormat = FORMATS.OPENAI;
-        const targetFormat = getTargetFormat(provider);
+        const providerSpecificData = await getActiveProviderSpecificData(provider);
+        const targetFormat = getTargetFormat(provider, providerSpecificData);
         const model = getModelId(actualBody);
         const translated = translateRequest(
           sourceFormat,
@@ -155,8 +176,7 @@ export async function POST(request) {
         const model = getModelId(actualBody);
 
         // Get provider credentials
-        const connections = await getProviderConnections({ provider });
-        const connection = connections.find((c) => c.isActive !== false);
+        const connection = await getUnmanagedActiveConnection(provider);
 
         if (!connection) {
           return NextResponse.json(
@@ -181,6 +201,7 @@ export async function POST(request) {
         const url = buildProviderUrl(provider, model, true, {
           baseUrlIndex: 0,
           baseUrl: getProviderBaseUrl(connection.providerSpecificData),
+          providerSpecificData: connection.providerSpecificData,
         });
         const headers = buildProviderHeaders(provider, credentials, true, actualBody);
 

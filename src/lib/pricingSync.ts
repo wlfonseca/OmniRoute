@@ -11,8 +11,9 @@
  */
 
 import { getDbInstance } from "./db/core";
-import { invalidateDbCache } from "./db/readCache";
+import { invalidateDbCache, getModelCatalogCacheVersion } from "./db/readCache";
 import { backupDbFile } from "./db/backup";
+import { LITELLM_PROVIDER_MAP, remapHistoricalLitellmRows } from "./litellmProviderMap";
 
 // ─── Types ───────────────────────────────────────────────
 
@@ -21,6 +22,21 @@ type PricingEntry = {
   output: number;
   cached?: number;
   cache_creation?: number;
+  mode?: string;
+  // Non-token pricing dimensions (absolute USD, NOT scaled ×1e6).
+  input_cost_per_second?: number;
+  output_cost_per_second?: number;
+  input_cost_per_image?: number;
+  output_cost_per_image?: number;
+  input_cost_per_pixel?: number;
+  output_cost_per_pixel?: number;
+  input_cost_per_character?: number;
+  output_cost_per_character?: number;
+  input_cost_per_video_per_second?: number;
+  output_cost_per_video_per_second?: number;
+  search_unit_cost?: number;
+  ocr_cost_per_page?: number;
+  ocr_cost_per_annotated_page?: number;
 };
 
 type PricingModels = Record<string, PricingEntry>;
@@ -33,6 +49,21 @@ interface LiteLLMModelInfo {
   cache_creation_input_token_cost?: number;
   litellm_provider?: string;
   mode?: string;
+  // Non-token pricing dimensions (absolute USD, NOT scaled ×1e6).
+  input_cost_per_second?: number;
+  output_cost_per_second?: number;
+  input_cost_per_image?: number;
+  output_cost_per_image?: number;
+  input_cost_per_pixel?: number;
+  output_cost_per_pixel?: number;
+  input_cost_per_character?: number;
+  output_cost_per_character?: number;
+  input_cost_per_video_per_second?: number;
+  output_cost_per_video_per_second?: number;
+  search_unit_cost?: number;
+  ocr_cost_per_page?: number;
+  ocr_cost_per_annotated_page?: number;
+  annotation_cost_per_page?: number;
 }
 
 interface SyncStatus {
@@ -70,24 +101,6 @@ const SYNC_SOURCES = (process.env.PRICING_SYNC_SOURCES || "litellm")
 const LITELLM_PRICING_URL =
   "https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json";
 
-// ─── Provider mapping: LiteLLM provider → OmniRoute aliases ─────
-
-const LITELLM_PROVIDER_MAP: Record<string, string[]> = {
-  openai: ["openai", "cx"],
-  anthropic: ["anthropic", "cc"],
-  vertex_ai: ["gemini", "gemini-cli"],
-  "vertex_ai-anthropic_models": ["anthropic"],
-  google: ["gemini", "gemini-cli"],
-  deepseek: ["if"],
-  groq: ["groq"],
-  together_ai: ["openrouter"],
-  bedrock: ["kiro"],
-  fireworks_ai: ["fireworks"],
-  cerebras: ["cerebras"],
-  nvidia_nim: ["nvidia"],
-  siliconflow: ["siliconflow"],
-};
-
 // ─── Periodic sync state ─────────────────────────────────
 
 let syncTimer: ReturnType<typeof setInterval> | null = null;
@@ -118,18 +131,38 @@ export async function fetchLiteLLMPricing(): Promise<Record<string, LiteLLMModel
 /**
  * Transform LiteLLM raw data → OmniRoute PricingByProvider format.
  *
- * Conversion: cost_per_token × 1_000_000 → $/1M tokens (OmniRoute format)
- * Filters: only chat/completion modes (skip image/audio/embedding)
+ * Conversion: cost_per_token × 1_000_000 → $/1M tokens (OmniRoute format).
+ * Ingests both chat (token) AND non-token modes (image / audio / rerank /
+ * video / embedding). Token pricing is scaled to $/1M; non-token fields
+ * (per-image, per-second, per-character, search-unit, …) are carried through
+ * verbatim as absolute USD.
  */
 export function transformToOmniRoute(raw: Record<string, LiteLLMModelInfo>): PricingByProvider {
   const result: PricingByProvider = {};
 
   for (const [modelKey, info] of Object.entries(raw)) {
-    // Skip non-chat models
-    if (info.mode && !["chat", "completion"].includes(info.mode)) continue;
+    const NON_TOKEN_FIELDS = [
+      "input_cost_per_second",
+      "output_cost_per_second",
+      "input_cost_per_image",
+      "output_cost_per_image",
+      "input_cost_per_pixel",
+      "output_cost_per_pixel",
+      "input_cost_per_character",
+      "output_cost_per_character",
+      "input_cost_per_video_per_second",
+      "output_cost_per_video_per_second",
+      "search_unit_cost",
+      "ocr_cost_per_page",
+      "ocr_cost_per_annotated_page",
+    ] as const;
 
-    // Must have at least input pricing
-    if (!info.input_cost_per_token && info.input_cost_per_token !== 0) continue;
+    const hasToken = info.input_cost_per_token != null || info.output_cost_per_token != null;
+    const annotationRate = info.annotation_cost_per_page;
+    const hasAnnotationRate =
+      typeof annotationRate === "number" && Number.isFinite(annotationRate) && annotationRate >= 0;
+    const hasNonToken = NON_TOKEN_FIELDS.some((f) => info[f] != null) || hasAnnotationRate;
+    if (!hasToken && !hasNonToken) continue;
 
     const inputCost = (info.input_cost_per_token || 0) * 1_000_000;
     const outputCost = (info.output_cost_per_token || 0) * 1_000_000;
@@ -138,6 +171,7 @@ export function transformToOmniRoute(raw: Record<string, LiteLLMModelInfo>): Pri
       input: Math.round(inputCost * 1000) / 1000,
       output: Math.round(outputCost * 1000) / 1000,
     };
+    if (info.mode) entry.mode = info.mode;
 
     if (info.cache_read_input_token_cost != null) {
       entry.cached = Math.round(info.cache_read_input_token_cost * 1_000_000 * 1000) / 1000;
@@ -145,6 +179,15 @@ export function transformToOmniRoute(raw: Record<string, LiteLLMModelInfo>): Pri
     if (info.cache_creation_input_token_cost != null) {
       entry.cache_creation =
         Math.round(info.cache_creation_input_token_cost * 1_000_000 * 1000) / 1000;
+    }
+
+    for (const f of NON_TOKEN_FIELDS) {
+      const v = info[f];
+      if (typeof v === "number" && Number.isFinite(v)) entry[f] = v;
+    }
+    // LiteLLM's upstream spelling differs; retain an explicit canonical value, including zero.
+    if (entry.ocr_cost_per_annotated_page === undefined && hasAnnotationRate) {
+      entry.ocr_cost_per_annotated_page = annotationRate;
     }
 
     // Extract model name (strip provider prefix from key)
@@ -177,10 +220,36 @@ function toRecord(value: unknown): Record<string, unknown> {
   return value && typeof value === "object" ? (value as Record<string, unknown>) : {};
 }
 
+// getSyncedPricing() re-ran the SELECT + JSON.parse of the pricing_synced
+// blobs on every call — resolveCatalogPricing() calls it per model lookup, so
+// each call rebuilt a fresh object and findInsensitive() (WeakMap keyed by
+// object identity) rebuilt its lowercase index per lookup, emitting hundreds
+// of 'case-insensitive key collision' warnings per second and pinning CPU.
+// Memoized here, invalidated via the same modelCatalogCacheVersion signal
+// saveSyncedPricing/clearSyncedPricing already bump through
+// invalidateDbCache("pricing") — mirrors getModelsDevPricing() in
+// modelsDevSync.ts.
+let pricingMemo: PricingByProvider | null = null;
+let pricingMemoVersion = -1; // -1: never equals a real cacheVersion (starts at 0), guarantees a miss on the first call
+
 /**
  * Read synced pricing from `pricing_synced` namespace.
  */
 export function getSyncedPricing(): PricingByProvider {
+  const currentVersion = getModelCatalogCacheVersion();
+  if (pricingMemo !== null && pricingMemoVersion === currentVersion) {
+    return pricingMemo;
+  }
+
+  const synced = readStoredPricingRows();
+  remapHistoricalLitellmRows(synced);
+  pricingMemo = synced;
+  pricingMemoVersion = currentVersion;
+  return synced;
+}
+
+/** The `pricing_synced` rows as stored: no alias remap, so each model is present once. */
+function readStoredPricingRows(): PricingByProvider {
   const db = getDbInstance();
   const rows = db
     .prepare("SELECT key, value FROM key_value WHERE namespace = 'pricing_synced'")
@@ -198,6 +267,24 @@ export function getSyncedPricing(): PricingByProvider {
     }
   }
   return synced;
+}
+
+function countPricingModels(map: PricingByProvider): number {
+  return Object.values(map).reduce((sum, models) => sum + Object.keys(models).length, 0);
+}
+
+/**
+ * A truncated upstream file must not replace a good map: saveSyncedPricing() is a full
+ * replace. Half the stored size still passes, so real removals sync. The stored side is
+ * counted before the historical-alias remap, which would list some models twice.
+ */
+function assertFetchedPriceMapNotTruncated(modelCount: number): void {
+  const storedCount = countPricingModels(readStoredPricingRows());
+  if (modelCount === 0 || modelCount * 2 < storedCount) {
+    throw new Error(
+      `Fetched price map rejected: ${modelCount} models, stored map has ${storedCount}`
+    );
+  }
 }
 
 /**
@@ -228,6 +315,51 @@ export function clearSyncedPricing(): void {
   db.prepare("DELETE FROM key_value WHERE namespace = 'pricing_synced'").run();
   backupDbFile("pre-write");
   invalidateDbCache("pricing");
+}
+
+// ─── DB: Sync status namespace ───────────────────────────
+//
+// Persisted separately from `pricing_synced` because Next.js standalone
+// builds load this module from independent webpack chunks (e.g. the
+// instrumentation hook vs an API route handler) — each gets its OWN
+// top-level module state. Module-level vars (`lastSyncTime`,
+// `lastSyncModelCount`) are therefore invisible across those instances;
+// persisting them to the DB lets any instance read the real status.
+
+const SYNC_STATUS_NAMESPACE = "pricing_sync_status";
+const SYNC_STATUS_KEY = "last_sync";
+
+function readPersistedSyncStatus(): { lastSyncTime: string; lastSyncModelCount: number } | null {
+  const db = getDbInstance();
+  const row = db
+    .prepare("SELECT value FROM key_value WHERE namespace = ? AND key = ?")
+    .get(SYNC_STATUS_NAMESPACE, SYNC_STATUS_KEY);
+  const record = toRecord(row);
+  const rawValue = typeof record.value === "string" ? record.value : null;
+  if (!rawValue) return null;
+  try {
+    const parsed = JSON.parse(rawValue) as { lastSyncTime?: string; lastSyncModelCount?: number };
+    if (typeof parsed.lastSyncTime !== "string") return null;
+    return {
+      lastSyncTime: parsed.lastSyncTime,
+      lastSyncModelCount:
+        typeof parsed.lastSyncModelCount === "number" ? parsed.lastSyncModelCount : 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writePersistedSyncStatus(lastSync: string, modelCount: number): void {
+  const db = getDbInstance();
+  db.prepare(
+    "INSERT INTO key_value (namespace, key, value) VALUES (?, ?, ?) " +
+      "ON CONFLICT(namespace, key) DO UPDATE SET value = excluded.value"
+  ).run(
+    SYNC_STATUS_NAMESPACE,
+    SYNC_STATUS_KEY,
+    JSON.stringify({ lastSyncTime: lastSync, lastSyncModelCount: modelCount })
+  );
 }
 
 // ─── Main sync function ─────────────────────────────────
@@ -276,16 +408,15 @@ export async function syncPricingFromSources(opts?: {
       }
     }
 
-    const modelCount = Object.values(aggregated).reduce(
-      (sum, models) => sum + Object.keys(models).length,
-      0
-    );
+    const modelCount = countPricingModels(aggregated);
     const providerCount = Object.keys(aggregated).length;
 
     if (!dryRun) {
+      assertFetchedPriceMapNotTruncated(modelCount);
       saveSyncedPricing(aggregated);
       lastSyncTime = new Date().toISOString();
       lastSyncModelCount = modelCount;
+      writePersistedSyncStatus(lastSyncTime, modelCount);
     }
 
     return {
@@ -352,6 +483,10 @@ export function startPeriodicSync(intervalMs?: number): void {
         );
       });
   }, interval);
+
+  if (syncTimer && typeof syncTimer === "object" && "unref" in syncTimer) {
+    (syncTimer as { unref?: () => void }).unref?.();
+  }
 }
 
 /**
@@ -370,20 +505,28 @@ export function stopPeriodicSync(): void {
  */
 export function getSyncStatus(): SyncStatus {
   const enabled = process.env.PRICING_SYNC_ENABLED === "true";
+  // `lastSyncTime`/`lastSyncModelCount` are only reliably populated on the
+  // module instance that performed the sync (see note above
+  // writePersistedSyncStatus) — fall back to the persisted DB record so
+  // status reads from a different module instance still see it.
+  const persisted = lastSyncTime === null ? readPersistedSyncStatus() : null;
+  const effectiveLastSync = lastSyncTime ?? persisted?.lastSyncTime ?? null;
+  const effectiveModelCount =
+    lastSyncTime !== null ? lastSyncModelCount : (persisted?.lastSyncModelCount ?? 0);
   return {
     enabled,
-    lastSync: lastSyncTime,
-    lastSyncModelCount,
+    lastSync: effectiveLastSync,
+    lastSyncModelCount: effectiveModelCount,
     nextSync:
-      syncTimer && lastSyncTime
-        ? new Date(new Date(lastSyncTime).getTime() + activeSyncIntervalMs).toISOString()
+      enabled && effectiveLastSync
+        ? new Date(new Date(effectiveLastSync).getTime() + activeSyncIntervalMs).toISOString()
         : null,
     intervalMs: activeSyncIntervalMs,
     sources: SYNC_SOURCES,
   };
 }
 
-// ─── Init (called from server-init.ts) ───────────────────
+// ─── Init (called from instrumentation-node.ts) ───────────────────
 
 /**
  * Initialize pricing sync if enabled.

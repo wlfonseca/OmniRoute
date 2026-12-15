@@ -1,72 +1,307 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Card, Button, Input, Toggle } from "@/shared/components";
-import { cn } from "@/shared/utils/cn";
-import { ROUTING_STRATEGIES } from "@/shared/constants/routingStrategies";
+import { useState, useEffect, useRef } from "react";
+import { SearchableSelect } from "@omniroute/ui-kit/searchable-select";
+import { Card, Button, ModelSelectField, NumberInput, Select, Toggle } from "@/shared/components";
+import Icon from "@/shared/components/Icon";
+import { searchKeywordsFor } from "@/shared/utils/turkishText";
+import FusionDefaultsFields from "./FusionDefaultsFields";
+import SavedNumberInput from "./SavedNumberInput";
+import {
+  ROUTING_STRATEGIES,
+  SETTINGS_FALLBACK_STRATEGY_VALUES,
+} from "@/shared/constants/routingStrategies";
 import { useTranslations } from "next-intl";
+import type { GeminiPromptCacheMode } from "@omniroute/open-sse/utils/cacheControlPolicy";
+import IconChip from "@/shared/components/IconChip";
+
+const STRATEGY_LABEL_FALLBACKS: Record<string, string> = {
+  "context-relay": "Context Relay",
+};
+
+const LEGACY_COMBO_RESILIENCE_KEYS = new Set([
+  "timeoutMs",
+  "healthCheckEnabled",
+  "healthCheckTimeoutMs",
+]);
+const ACCOUNT_FALLBACK_STRATEGIES = new Set<string>(SETTINGS_FALLBACK_STRATEGY_VALUES);
+const MS_PER_SECOND = 1000;
+
+function msToSeconds(value: unknown): number {
+  const ms = Number(value);
+  if (!Number.isFinite(ms) || ms <= 0) return 0;
+  return Math.round(ms / MS_PER_SECOND);
+}
+
+/** Seconds for an optional timeout field; `null` (an empty field) when the timeout is unset. */
+function msToOptionalSeconds(value: unknown): number | null {
+  const ms = Number(value);
+  if (!Number.isFinite(ms) || ms <= 0) return null;
+  return Math.round(ms / MS_PER_SECOND);
+}
+
+function secondsInputToMs(value: number | null, maxSeconds: number): number {
+  const seconds = Number(value);
+  if (!Number.isFinite(seconds) || seconds <= 0) return 0;
+  return Math.min(maxSeconds, Math.round(seconds)) * MS_PER_SECOND;
+}
+
+function secondsInputToOptionalMs(value: number | null, maxSeconds = 86400): number | undefined {
+  const seconds = Number(value);
+  if (!Number.isFinite(seconds) || seconds <= 0) return undefined;
+  return Math.min(maxSeconds, Math.round(seconds)) * MS_PER_SECOND;
+}
+
+function translateOrFallback(
+  t: ReturnType<typeof useTranslations>,
+  key: string,
+  fallback: string
+): string {
+  return typeof t.has === "function" && t.has(key) ? t(key) : fallback;
+}
+
+function sanitizeComboRuntimeConfig(config?: Record<string, any> | null) {
+  if (!config || typeof config !== "object") return {};
+  return Object.fromEntries(
+    Object.entries(config).filter(
+      ([key, value]) =>
+        value !== undefined && value !== null && !LEGACY_COMBO_RESILIENCE_KEYS.has(key)
+    )
+  );
+}
+
+function sanitizeProviderOverrides(overrides?: Record<string, any> | null) {
+  if (!overrides || typeof overrides !== "object") return {};
+  return Object.fromEntries(
+    Object.entries(overrides).map(([providerId, config]) => [
+      providerId,
+      sanitizeComboRuntimeConfig(config),
+    ])
+  );
+}
+
+function toGlobalRoutingPatch(strategy: string | undefined, stickyRoundRobinLimit?: number) {
+  const patch: Record<string, unknown> = {};
+  if (strategy && ACCOUNT_FALLBACK_STRATEGIES.has(strategy)) {
+    patch.fallbackStrategy = strategy;
+  }
+  if (strategy === "round-robin" && stickyRoundRobinLimit !== undefined) {
+    patch.stickyRoundRobinLimit = stickyRoundRobinLimit;
+  }
+  return patch;
+}
+
+function GeminiPromptCacheToggle({
+  mode,
+  saving,
+  onChange,
+}: {
+  mode?: GeminiPromptCacheMode;
+  saving: boolean;
+  onChange: (mode: GeminiPromptCacheMode) => void;
+}) {
+  const t = useTranslations("settings");
+  return (
+    <Toggle
+      checked={mode === "implicit"}
+      disabled={mode === undefined || saving}
+      label={t("geminiPromptCacheMode")}
+      description={t("geminiPromptCacheModeDesc")}
+      side="right"
+      onChange={(enabled) => onChange(enabled ? "implicit" : "off")}
+    />
+  );
+}
 
 export default function ComboDefaultsTab() {
   const [comboDefaults, setComboDefaults] = useState<any>({
     strategy: "priority",
     maxRetries: 1,
     retryDelayMs: 2000,
-    timeoutMs: 120000,
-    healthCheckEnabled: true,
-    healthCheckTimeoutMs: 3000,
     maxComboDepth: 3,
     trackMetrics: true,
+    reasoningTokenBufferEnabled: true,
+    handoffThreshold: 0.85,
+    handoffModel: "",
+    maxMessagesForSummary: 30,
+    stickyRoundRobinLimit: 3,
+    disableSessionStickiness: false,
+    resetAwareQuotaCacheTtlMs: 0,
+    resetAwareQuotaCacheMaxStaleMs: 0,
+    zeroLatencyOptimizationsEnabled: false,
   });
+  const [sessionAffinityTtlMs, setSessionAffinityTtlMs] = useState(0);
+  const [promptCacheAffinityEnabled, setPromptCacheAffinityEnabled] = useState(true);
+  const [geminiPromptCacheMode, setGeminiPromptCacheMode] = useState<GeminiPromptCacheMode>();
+  const savedGeminiPromptCacheMode = useRef<GeminiPromptCacheMode | undefined>(undefined);
   const [providerOverrides, setProviderOverrides] = useState<any>({});
-  const [newOverrideProvider, setNewOverrideProvider] = useState("");
+  const [availableProviders, setAvailableProviders] = useState<{ id: string; provider: string }[]>(
+    []
+  );
   const [saving, setSaving] = useState(false);
+  const [status, setStatus] = useState<{ type: "success" | "error" | ""; message: string }>({
+    type: "",
+    message: "",
+  });
   const t = useTranslations("settings");
   const tc = useTranslations("common");
   const strategyOptions = ROUTING_STRATEGIES.map((strategy) => ({
     value: strategy.value,
-    label: t(strategy.labelKey),
+    label: translateOrFallback(
+      t,
+      strategy.labelKey,
+      STRATEGY_LABEL_FALLBACKS[strategy.value] || strategy.value
+    ),
     icon: strategy.icon,
   }));
   const numericSettings = [
     { key: "maxRetries", label: t("maxRetriesLabel"), min: 0, max: 5 },
     { key: "retryDelayMs", label: t("retryDelayLabel"), min: 500, max: 10000, step: 500 },
-    { key: "timeoutMs", label: t("timeoutLabel"), min: 5000, max: 300000, step: 5000 },
     { key: "maxComboDepth", label: t("maxNestingDepth"), min: 1, max: 10 },
   ];
 
   useEffect(() => {
-    fetch("/api/settings/combo-defaults")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.comboDefaults) setComboDefaults(data.comboDefaults);
-        if (data.providerOverrides) setProviderOverrides(data.providerOverrides);
+    Promise.all([
+      fetch("/api/settings/combo-defaults").then((res) => res.json()),
+      fetch("/api/settings").then((res) => {
+        if (!res.ok) throw new Error("Failed to load global routing settings");
+        return res.json();
+      }),
+      fetch("/api/providers")
+        .then((res) => res.json())
+        .then((providers: any[]) => {
+          // Filter: include a provider only if at least one of its connections is active.
+          // Disabled providers (all connections inactive) are excluded.
+          const byProvider = new Map<string, any[]>();
+          for (const p of providers) {
+            if (!p.provider) continue;
+            const list = byProvider.get(p.provider) || [];
+            list.push(p);
+            byProvider.set(p.provider, list);
+          }
+          const activeProviders = Array.from(byProvider.entries())
+            .filter(([, conns]) => conns.some((c) => c.isActive !== false))
+            .map(([name]) => name)
+            .sort();
+          setAvailableProviders(activeProviders.map((p) => ({ id: p, provider: p })));
+        })
+        .catch(() => {
+          /* providers fetch is non-critical */
+        }),
+    ])
+      .then(([comboData, settingsData]) => {
+        setComboDefaults((prev) => ({
+          ...prev,
+          ...sanitizeComboRuntimeConfig(comboData.comboDefaults),
+          strategy:
+            comboData.comboDefaults?.strategy ?? settingsData.fallbackStrategy ?? prev.strategy,
+          stickyRoundRobinLimit:
+            settingsData.stickyRoundRobinLimit ??
+            comboData.comboDefaults?.stickyRoundRobinLimit ??
+            prev.stickyRoundRobinLimit,
+          disableSessionStickiness:
+            settingsData.disableSessionStickiness ??
+            comboData.comboDefaults?.disableSessionStickiness ??
+            prev.disableSessionStickiness,
+        }));
+        if (comboData.providerOverrides) {
+          setProviderOverrides(sanitizeProviderOverrides(comboData.providerOverrides));
+        }
+        setSessionAffinityTtlMs(
+          Number.isFinite(Number(settingsData.sessionAffinityTtlMs))
+            ? Number(settingsData.sessionAffinityTtlMs)
+            : 0
+        );
+        setPromptCacheAffinityEnabled(settingsData.promptCacheAffinityEnabled !== false);
+        const loadedGeminiPromptCacheMode =
+          settingsData.geminiPromptCacheMode === "implicit" ? "implicit" : "off";
+        savedGeminiPromptCacheMode.current = loadedGeminiPromptCacheMode;
+        setGeminiPromptCacheMode(loadedGeminiPromptCacheMode);
       })
       .catch((err) => console.error("Failed to fetch combo defaults:", err));
   }, []);
 
+  // The banner timer outlives the component: without a handle to clear it, a save
+  // that lands just before unmount fires a state update into a torn-down tree.
+  const statusTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(
+    () => () => {
+      if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
+    },
+    []
+  );
+
+  const showStatus = (type: "success" | "error", message: string) => {
+    setStatus({ type, message });
+    if (statusTimerRef.current) clearTimeout(statusTimerRef.current);
+    statusTimerRef.current = setTimeout(() => setStatus({ type: "", message: "" }), 2500);
+  };
+
+  const syncGlobalRoutingSettings = async (patch: Record<string, unknown>) => {
+    if (Object.keys(patch).length === 0) return;
+
+    const res = await fetch("/api/settings", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(patch),
+    });
+
+    if (!res.ok) {
+      throw new Error("Failed to sync global routing settings");
+    }
+  };
+
   const saveComboDefaults = async () => {
     setSaving(true);
     try {
-      await fetch("/api/settings/combo-defaults", {
+      const { stickyRoundRobinLimit, disableSessionStickiness, ...comboDefaultsPayload } =
+        comboDefaults;
+      const settingsPatch = {
+        ...toGlobalRoutingPatch(comboDefaults.strategy, stickyRoundRobinLimit),
+        sessionAffinityTtlMs,
+        // #6168: global session-stickiness opt-out — persisted top-level on settings
+        // (mirrors stickyRoundRobinLimit) so combo.ts resolution reads settings.disableSessionStickiness.
+        disableSessionStickiness: disableSessionStickiness === true,
+        promptCacheAffinityEnabled,
+        // An unchanged tab snapshot must not overwrite a newer choice from another client.
+        geminiPromptCacheMode:
+          geminiPromptCacheMode === savedGeminiPromptCacheMode.current
+            ? undefined
+            : geminiPromptCacheMode,
+      };
+
+      const comboDefaultsRes = await fetch("/api/settings/combo-defaults", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ comboDefaults, providerOverrides }),
+        body: JSON.stringify({
+          comboDefaults: sanitizeComboRuntimeConfig(comboDefaultsPayload),
+          providerOverrides: sanitizeProviderOverrides(providerOverrides),
+        }),
       });
+
+      if (!comboDefaultsRes.ok) {
+        throw new Error("Failed to save combo defaults");
+      }
+
+      await syncGlobalRoutingSettings(settingsPatch);
+      savedGeminiPromptCacheMode.current =
+        settingsPatch.geminiPromptCacheMode ?? savedGeminiPromptCacheMode.current;
+      showStatus("success", t("savedSuccessfully"));
     } catch (err) {
       console.error("Failed to save combo defaults:", err);
+      showStatus("error", t("errorOccurred"));
     } finally {
       setSaving(false);
     }
   };
 
-  const addProviderOverride = () => {
-    const name = newOverrideProvider.trim().toLowerCase();
-    if (!name || providerOverrides[name]) return;
-    setProviderOverrides((prev) => ({ ...prev, [name]: { maxRetries: 1, timeoutMs: 120000 } }));
-    setNewOverrideProvider("");
+  const addProviderOverride = (name: string) => {
+    const trimmed = name.trim().toLowerCase();
+    if (!trimmed || providerOverrides[trimmed]) return;
+    setProviderOverrides((prev) => ({ ...prev, [trimmed]: { maxRetries: 1 } }));
   };
 
-  const removeProviderOverride = (provider) => {
+  const removeProviderOverride = (provider: string) => {
     setProviderOverrides((prev) => {
       const copy = { ...prev };
       delete copy[provider];
@@ -74,21 +309,70 @@ export default function ComboDefaultsTab() {
     });
   };
 
+  // Reorder a provider override by rebuilding the object in the new order.
+  // direction: -1 = move up, +1 = move down
+  const moveProviderOverride = (provider: string, direction: -1 | 1) => {
+    setProviderOverrides((prev) => {
+      const keys = Object.keys(prev);
+      const idx = keys.indexOf(provider);
+      if (idx < 0) return prev;
+      const target = idx + direction;
+      if (target < 0 || target >= keys.length) return prev;
+      // Swap positions
+      [keys[idx], keys[target]] = [keys[target], keys[idx]];
+      // Rebuild object in new order
+      const reordered: Record<string, any> = {};
+      for (const k of keys) {
+        reordered[k] = prev[k];
+      }
+      return reordered;
+    });
+  };
+
+  // Providers still without an override: the options of the "add provider" picker.
+  const remainingProviders = availableProviders.filter((p) => !providerOverrides[p.provider]);
+
   return (
     <Card>
       <div className="flex items-center gap-3 mb-4">
-        <div className="p-2 rounded-lg bg-amber-500/10 text-amber-500">
-          <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
-            tune
-          </span>
-        </div>
-        <h3 className="text-lg font-semibold">{t("comboDefaultsTitle")}</h3>
+        <IconChip>
+          <Icon name="tune" size={20} />
+        </IconChip>
+        <h3 className="ci-heading" data-size="lg">
+          {translateOrFallback(t, "comboDefaultsTitle", "Default Routing & Combo Settings")}
+        </h3>
         <span className="text-xs text-text-muted ml-auto">{t("globalComboConfig")}</span>
+        {status.message && (
+          <span
+            className={`text-xs font-medium ml-2 ${
+              status.type === "success" ? "text-success" : "text-error"
+            }`}
+          >
+            {status.message}
+          </span>
+        )}
       </div>
-      <div className="mb-4 rounded-lg border border-amber-500/20 bg-amber-500/5 p-3">
-        <p className="text-xs font-medium text-amber-700 dark:text-amber-300">
-          {t("comboDefaultsGuideTitle")}
+      <div className="mb-4 rounded-lg border border-info/20 bg-info/5 p-3">
+        <p className="text-xs font-medium text-info">
+          {translateOrFallback(t, "routingAdvancedGuideTitle", "Advanced routing guidance")}
         </p>
+        <p className="text-xs text-text-muted mt-1">
+          {translateOrFallback(
+            t,
+            "routingAdvancedGuideHint1",
+            "This strategy is synced to both new combo defaults and global account fallback routing."
+          )}
+        </p>
+        <p className="text-xs text-text-muted">
+          {translateOrFallback(
+            t,
+            "routingAdvancedGuideHint2",
+            "Use Fill First for predictable account priority, Round Robin plus Sticky Limit for account batches, and P2C for latency resilience."
+          )}
+        </p>
+      </div>
+      <div className="mb-4 rounded-lg border border-warning/20 bg-warning/5 p-3">
+        <p className="text-xs font-medium text-warning">{t("comboDefaultsGuideTitle")}</p>
         <p className="text-xs text-text-muted mt-1">{t("comboDefaultsGuideHint1")}</p>
         <p className="text-xs text-text-muted">{t("comboDefaultsGuideHint2")}</p>
       </div>
@@ -99,104 +383,270 @@ export default function ComboDefaultsTab() {
             <p className="font-medium text-sm">{t("defaultStrategy")}</p>
             <p className="text-xs text-text-muted">{t("defaultStrategyDesc")}</p>
           </div>
-          <div
-            role="tablist"
+          <Select
             aria-label={t("comboStrategyAria")}
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1 p-0.5 rounded-md bg-black/5 dark:bg-white/5"
-          >
-            {strategyOptions.map((s) => (
-              <button
-                key={s.value}
-                role="tab"
-                aria-selected={comboDefaults.strategy === s.value}
-                onClick={() => setComboDefaults((prev) => ({ ...prev, strategy: s.value }))}
-                className={cn(
-                  "px-2 py-1 rounded text-xs font-medium transition-all flex items-center justify-center gap-0.5",
-                  comboDefaults.strategy === s.value
-                    ? "bg-white dark:bg-white/10 text-text-main shadow-sm"
-                    : "text-text-muted hover:text-text-main"
-                )}
-              >
-                <span className="material-symbols-outlined text-[14px]">{s.icon}</span>
-                {s.label}
-              </button>
-            ))}
-          </div>
+            value={comboDefaults.strategy}
+            onChange={(event) => {
+              const value = event.target.value;
+              setComboDefaults((prev) => ({ ...prev, strategy: value }));
+              void syncGlobalRoutingSettings(toGlobalRoutingPatch(value)).catch((error) => {
+                console.error("Failed to sync fallback strategy:", error);
+                showStatus("error", t("errorOccurred"));
+              });
+            }}
+            options={strategyOptions.map((s) => ({ value: s.value, label: s.label }))}
+            className="w-56 shrink-0"
+          />
         </div>
+
+        {comboDefaults.strategy === "round-robin" && (
+          <div className="flex items-center justify-between pt-3 border-t border-border/30">
+            <div>
+              <p className="text-sm font-medium">{t("stickyLimit")}</p>
+              <p className="text-xs text-text-muted">{t("stickyLimitDesc")}</p>
+            </div>
+            <SavedNumberInput
+              aria-label={t("stickyLimit")}
+              min={1}
+              max={1000}
+              value={comboDefaults.stickyRoundRobinLimit || 3}
+              onSave={async (nextLimit) => {
+                setComboDefaults((prev) => ({
+                  ...prev,
+                  stickyRoundRobinLimit: nextLimit,
+                }));
+                try {
+                  await syncGlobalRoutingSettings({ stickyRoundRobinLimit: nextLimit });
+                } catch (error) {
+                  console.error("Failed to sync sticky round robin limit:", error);
+                  showStatus("error", t("errorOccurred"));
+                }
+              }}
+              className="w-20 text-center"
+            />
+          </div>
+        )}
 
         {/* Numeric settings */}
         <div className="grid grid-cols-2 gap-3 pt-3 border-t border-border/50">
           {numericSettings.map(({ key, label, min, max, step }) => (
-            <Input
+            <NumberInput
               key={key}
               label={label}
-              type="number"
               min={min}
               max={max}
               step={step || 1}
-              value={comboDefaults[key] ?? ""}
-              onChange={(e) =>
-                setComboDefaults((prev) => ({ ...prev, [key]: parseInt(e.target.value) || 0 }))
+              value={comboDefaults[key] ?? null}
+              onValueChange={(value) =>
+                setComboDefaults((prev) => ({ ...prev, [key]: value ?? 0 }))
               }
-              className="text-sm"
             />
           ))}
+          <NumberInput
+            label={translateOrFallback(t, "targetTimeout", "Target timeout (seconds)")}
+            min={1}
+            max={86400}
+            step={1}
+            value={msToOptionalSeconds(comboDefaults.targetTimeoutMs)}
+            placeholder={translateOrFallback(t, "inheritRequestTimeout", "Inherit request timeout")}
+            onValueChange={(value) =>
+              setComboDefaults((prev) => ({
+                ...prev,
+                targetTimeoutMs: secondsInputToOptionalMs(value),
+              }))
+            }
+          />
+          <NumberInput
+            label={translateOrFallback(t, "comboTimeout", "Combo timeout (seconds)")}
+            min={1}
+            max={86400}
+            step={1}
+            value={msToOptionalSeconds(comboDefaults.comboTimeoutMs)}
+            placeholder={translateOrFallback(
+              t,
+              "inheritComboSafetyTimeout",
+              "Inherit 10-minute hang-stop"
+            )}
+            onValueChange={(value) =>
+              setComboDefaults((prev) => ({
+                ...prev,
+                comboTimeoutMs: secondsInputToOptionalMs(value),
+              }))
+            }
+          />
+        </div>
+        <p className="text-xs text-text-muted">
+          {translateOrFallback(
+            t,
+            "targetTimeoutHint",
+            "Combo targets inherit the current request timeout by default. Set a lower value here only when you want faster fallback."
+          )}
+        </p>
+        <p className="text-xs text-text-muted">
+          {translateOrFallback(
+            t,
+            "comboTimeoutHint",
+            "Whole-combo wall-clock budget across failover targets. Empty keeps the 10-minute hang-stop. Keep this longer than Target timeout so failover still has time."
+          )}
+        </p>
+
+        <div className="grid grid-cols-1 gap-3 pt-3 border-t border-border/50">
+          <div>
+            <p className="font-medium text-sm">
+              {translateOrFallback(t, "sessionAffinityTitle", "Session affinity")}
+            </p>
+            <p className="text-xs text-text-muted">
+              {translateOrFallback(
+                t,
+                "sessionAffinityDesc",
+                "Keeps one conversation on the same account for this many seconds, for any provider. 0 disables it."
+              )}
+            </p>
+          </div>
+          <NumberInput
+            label={translateOrFallback(t, "sessionAffinityTtl", "Affinity TTL (seconds)")}
+            min={0}
+            max={86400}
+            step={60}
+            value={msToSeconds(sessionAffinityTtlMs)}
+            onValueChange={(value) => setSessionAffinityTtlMs(secondsInputToMs(value, 86400))}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-border/50">
+          <div className="md:col-span-2">
+            <p className="font-medium text-sm">
+              {translateOrFallback(t, "resetAwareQuotaCacheTitle", "Reset-aware quota cache")}
+            </p>
+            <p className="text-xs text-text-muted">
+              {translateOrFallback(
+                t,
+                "resetAwareQuotaCacheDesc",
+                "Caches quota telemetry for reset-aware ordering only. Quota preflight still protects requests. 0/0 keeps live fetching."
+              )}
+            </p>
+          </div>
+          <NumberInput
+            label={translateOrFallback(t, "resetAwareQuotaCacheTtl", "Fresh TTL (seconds)")}
+            min={0}
+            max={300}
+            step={5}
+            value={msToSeconds(comboDefaults.resetAwareQuotaCacheTtlMs)}
+            onValueChange={(value) =>
+              setComboDefaults((prev) => ({
+                ...prev,
+                resetAwareQuotaCacheTtlMs: secondsInputToMs(value, 300),
+              }))
+            }
+          />
+          <NumberInput
+            label={translateOrFallback(t, "resetAwareQuotaCacheMaxStale", "Max stale (seconds)")}
+            min={0}
+            max={3600}
+            step={30}
+            value={msToSeconds(comboDefaults.resetAwareQuotaCacheMaxStaleMs)}
+            onValueChange={(value) =>
+              setComboDefaults((prev) => ({
+                ...prev,
+                resetAwareQuotaCacheMaxStaleMs: secondsInputToMs(value, 3600),
+              }))
+            }
+          />
         </div>
 
         {/* Round-Robin specific */}
         {comboDefaults.strategy === "round-robin" && (
           <div className="grid grid-cols-2 gap-3 pt-3 border-t border-border/50">
-            <Input
+            <NumberInput
               label={t("concurrencyPerModel")}
-              type="number"
               min={1}
               max={20}
-              value={comboDefaults.concurrencyPerModel ?? ""}
+              value={comboDefaults.concurrencyPerModel ?? null}
               placeholder="3"
-              onChange={(e) =>
-                setComboDefaults((prev) => ({
-                  ...prev,
-                  concurrencyPerModel: parseInt(e.target.value) || 0,
-                }))
+              onValueChange={(value) =>
+                setComboDefaults((prev) => ({ ...prev, concurrencyPerModel: value ?? 0 }))
               }
-              className="text-sm"
             />
-            <Input
+            <NumberInput
               label={t("queueTimeout")}
-              type="number"
               min={1000}
               max={120000}
               step={1000}
-              value={comboDefaults.queueTimeoutMs ?? ""}
+              value={comboDefaults.queueTimeoutMs ?? null}
               placeholder="30000"
-              onChange={(e) =>
-                setComboDefaults((prev) => ({
-                  ...prev,
-                  queueTimeoutMs: parseInt(e.target.value) || 0,
-                }))
+              onValueChange={(value) =>
+                setComboDefaults((prev) => ({ ...prev, queueTimeoutMs: value ?? 0 }))
               }
-              className="text-sm"
+            />
+            <NumberInput
+              label={t("queueDepth")}
+              min={0}
+              max={100}
+              value={comboDefaults.queueDepth ?? null}
+              placeholder="20"
+              onValueChange={(value) =>
+                setComboDefaults((prev) => ({ ...prev, queueDepth: value ?? 0 }))
+              }
             />
           </div>
         )}
 
-        {/* Toggles */}
-        <div className="flex flex-col gap-3 pt-3 border-t border-border/50">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="font-medium text-sm">{t("healthCheck")}</p>
-              <p className="text-xs text-text-muted">{t("healthCheckDesc")}</p>
-            </div>
-            <Toggle
-              checked={comboDefaults.healthCheckEnabled !== false}
-              onChange={() =>
+        {comboDefaults.strategy === "context-relay" && (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-3 border-t border-border/50">
+            <NumberInput
+              label={translateOrFallback(t, "contextRelayHandoffThreshold", "Handoff Threshold")}
+              min={0.5}
+              max={0.94}
+              step={0.01}
+              value={comboDefaults.handoffThreshold ?? null}
+              placeholder="0.85"
+              onValueChange={(value) =>
+                setComboDefaults((prev) => ({ ...prev, handoffThreshold: value ?? undefined }))
+              }
+            />
+            <NumberInput
+              label={translateOrFallback(t, "contextRelayMaxMessages", "Max Messages For Summary")}
+              min={5}
+              max={100}
+              value={comboDefaults.maxMessagesForSummary ?? null}
+              placeholder="30"
+              onValueChange={(value) =>
                 setComboDefaults((prev) => ({
                   ...prev,
-                  healthCheckEnabled: !prev.healthCheckEnabled,
+                  maxMessagesForSummary: value ?? undefined,
                 }))
               }
             />
+            <ModelSelectField
+              label={translateOrFallback(t, "contextRelaySummaryModel", "Summary Model")}
+              value={comboDefaults.handoffModel ?? ""}
+              placeholder="codex/gpt-5.6-sol"
+              onChange={(v) =>
+                setComboDefaults((prev) => ({
+                  ...prev,
+                  handoffModel: v,
+                }))
+              }
+              className="text-sm"
+            />
+            <div className="md:col-span-3 rounded-lg border border-info/20 bg-info/5 p-3">
+              <p className="text-xs text-info">
+                {translateOrFallback(
+                  t,
+                  "contextRelayProviderNote",
+                  "Context Relay currently generates handoffs for Codex accounts and uses these values as global defaults for new or unconfigured combos."
+                )}
+              </p>
+            </div>
           </div>
+        )}
+
+        {comboDefaults.strategy === "fusion" && (
+          <FusionDefaultsFields comboDefaults={comboDefaults} setComboDefaults={setComboDefaults} />
+        )}
+
+        {/* Toggles */}
+        <div className="flex flex-col gap-3 pt-3 border-t border-border/50">
           <div className="flex items-center justify-between">
             <div>
               <p className="font-medium text-sm">{t("trackMetrics")}</p>
@@ -204,8 +654,117 @@ export default function ComboDefaultsTab() {
             </div>
             <Toggle
               checked={comboDefaults.trackMetrics !== false}
+              ariaLabel={t("trackMetrics")}
               onChange={() =>
                 setComboDefaults((prev) => ({ ...prev, trackMetrics: !prev.trackMetrics }))
+              }
+            />
+          </div>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-medium text-sm">
+                {translateOrFallback(t, "promptCacheAffinity", "Prompt-cache locality routing")}
+              </p>
+              <p className="text-xs text-text-muted">
+                {translateOrFallback(
+                  t,
+                  "promptCacheAffinityDesc",
+                  "Prefer the same provider account for matching prompt-cache keys while preserving health and quota failover."
+                )}
+              </p>
+            </div>
+            <Toggle
+              checked={promptCacheAffinityEnabled}
+              ariaLabel={translateOrFallback(
+                t,
+                "promptCacheAffinity",
+                "Prompt-cache locality routing"
+              )}
+              onChange={() => setPromptCacheAffinityEnabled((enabled) => !enabled)}
+            />
+          </div>
+          <GeminiPromptCacheToggle
+            mode={geminiPromptCacheMode}
+            saving={saving}
+            onChange={setGeminiPromptCacheMode}
+          />
+          <div className="flex items-center justify-between gap-4">
+            <div>
+              <p className="font-medium text-sm">
+                {translateOrFallback(t, "reasoningTokenBuffer", "Reasoning token buffer")}
+              </p>
+              <p className="text-xs text-text-muted">
+                {translateOrFallback(
+                  t,
+                  "reasoningTokenBufferDesc",
+                  "Allow combo routing to add max_tokens headroom only for known reasoning models when the full buffer fits inside a known output cap."
+                )}
+              </p>
+            </div>
+            <Toggle
+              checked={comboDefaults.reasoningTokenBufferEnabled !== false}
+              ariaLabel={translateOrFallback(t, "reasoningTokenBuffer", "Reasoning token buffer")}
+              onChange={() =>
+                setComboDefaults((prev) => ({
+                  ...prev,
+                  reasoningTokenBufferEnabled: prev.reasoningTokenBufferEnabled === false,
+                }))
+              }
+            />
+          </div>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-medium text-sm">
+                {translateOrFallback(t, "zeroLatencyOptimizations", "Zero-latency optimizations")}
+              </p>
+              <p className="text-xs text-text-muted">
+                {translateOrFallback(
+                  t,
+                  "zeroLatencyOptimizationsDesc",
+                  "Opt in to hedging, predictive TTFT skips, and proactive fallback compression. Leave off to prevent these latency features from racing targets or compressing fallback requests."
+                )}
+              </p>
+            </div>
+            <Toggle
+              checked={comboDefaults.zeroLatencyOptimizationsEnabled === true}
+              ariaLabel={translateOrFallback(
+                t,
+                "zeroLatencyOptimizations",
+                "Zero-latency optimizations"
+              )}
+              onChange={() =>
+                setComboDefaults((prev) => ({
+                  ...prev,
+                  zeroLatencyOptimizationsEnabled: prev.zeroLatencyOptimizationsEnabled !== true,
+                }))
+              }
+            />
+          </div>
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="font-medium text-sm">
+                {translateOrFallback(t, "disableSessionStickiness", "Disable session stickiness")}
+              </p>
+              <p className="text-xs text-text-muted">
+                {translateOrFallback(
+                  t,
+                  "disableSessionStickinessDesc",
+                  "Round-robin and random combos rotate to a different connection on every request instead of pinning a whole conversation to one connection by the first-message hash. Leave off to preserve prompt-cache hits for multi-turn chats. Per-combo overrides take precedence."
+                )}
+              </p>
+            </div>
+            <Toggle
+              checked={comboDefaults.disableSessionStickiness === true}
+              ariaLabel={translateOrFallback(
+                t,
+                "disableSessionStickiness",
+                "Disable session stickiness"
+              )}
+              onChange={() =>
+                setComboDefaults((prev) => ({
+                  ...prev,
+                  disableSessionStickiness: prev.disableSessionStickiness !== true,
+                }))
               }
             />
           </div>
@@ -216,77 +775,85 @@ export default function ComboDefaultsTab() {
           <p className="font-medium text-sm mb-2">{t("providerOverrides")}</p>
           <p className="text-xs text-text-muted mb-3">{t("providerOverridesDesc")}</p>
 
-          {Object.entries(providerOverrides).map(([provider, config]: [string, any]) => (
-            <div
-              key={provider}
-              className="flex items-center gap-2 mb-2 p-2 rounded-lg bg-black/[0.02] dark:bg-white/[0.02]"
-            >
-              <span className="text-xs font-mono font-medium min-w-[80px]">{provider}</span>
-              <Input
-                type="number"
-                min="0"
-                max="5"
-                value={config.maxRetries ?? 1}
-                onChange={(e) =>
-                  setProviderOverrides((prev) => ({
-                    ...prev,
-                    [provider]: { ...prev[provider], maxRetries: parseInt(e.target.value) || 0 },
-                  }))
-                }
-                className="text-xs w-16"
-                aria-label={t("providerMaxRetriesAria", { provider })}
-              />
-              <span className="text-[10px] text-text-muted">{t("retries")}</span>
-              <Input
-                type="number"
-                min="5000"
-                max="300000"
-                step="5000"
-                value={config.timeoutMs ?? 120000}
-                onChange={(e) =>
-                  setProviderOverrides((prev) => ({
-                    ...prev,
-                    [provider]: {
-                      ...prev[provider],
-                      timeoutMs: parseInt(e.target.value) || 120000,
-                    },
-                  }))
-                }
-                className="text-xs w-24"
-                aria-label={t("providerTimeoutAria", { provider })}
-              />
-              <span className="text-[10px] text-text-muted">{t("ms")}</span>
-              <button
-                onClick={() => removeProviderOverride(provider)}
-                className="ml-auto text-red-400 hover:text-red-500 transition-colors"
-                aria-label={t("removeProviderOverrideAria", { provider })}
+          {Object.entries(providerOverrides).map(
+            ([provider, config]: [string, any], index: number) => (
+              <div
+                key={provider}
+                className="flex items-center gap-1.5 mb-2 p-2 rounded-lg bg-bg-subtle"
               >
-                <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
-                  close
-                </span>
-              </button>
-            </div>
-          ))}
+                {/* Reorder arrows (combo-builder pattern) */}
+                <div className="flex flex-col gap-0.5">
+                  <Button
+                    variant="ghost"
+                    size="icon-2xs"
+                    icon="arrow_upward"
+                    onClick={() => moveProviderOverride(provider, -1)}
+                    disabled={index === 0}
+                    title={t("moveUp")}
+                    aria-label={t("moveUp")}
+                  />
+                  <Button
+                    variant="ghost"
+                    size="icon-2xs"
+                    icon="arrow_downward"
+                    onClick={() => moveProviderOverride(provider, 1)}
+                    disabled={index === Object.keys(providerOverrides).length - 1}
+                    title={t("moveDown")}
+                    aria-label={t("moveDown")}
+                  />
+                </div>
+                <span className="text-xs font-mono font-medium min-w-[80px]">{provider}</span>
+                <NumberInput
+                  min={0}
+                  max={5}
+                  value={config.maxRetries ?? 1}
+                  onValueChange={(value) =>
+                    setProviderOverrides((prev) => ({
+                      ...prev,
+                      [provider]: { ...prev[provider], maxRetries: value ?? 0 },
+                    }))
+                  }
+                  size="xs"
+                  className="w-16"
+                  aria-label={t("providerMaxRetriesAria", { provider })}
+                />
+                <span className="text-3xs text-text-muted">{t("retries")}</span>
+                <Button
+                  variant="destructive-ghost"
+                  size="icon-sm"
+                  icon="close"
+                  onClick={() => removeProviderOverride(provider)}
+                  className="ml-auto"
+                  aria-label={t("removeProviderOverrideAria", { provider })}
+                />
+              </div>
+            )
+          )}
 
-          <div className="flex items-center gap-2 mt-2">
-            <Input
-              type="text"
-              placeholder={t("newProviderNamePlaceholder")}
-              value={newOverrideProvider}
-              onChange={(e) => setNewOverrideProvider(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && addProviderOverride()}
-              className="text-xs flex-1"
-              aria-label={t("newProviderNameAria")}
-            />
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={addProviderOverride}
-              disabled={!newOverrideProvider.trim()}
-            >
-              {tc("add")}
-            </Button>
-          </div>
+          {/* "Add provider" picker on the kit SearchableSelect (Radix popover: body portal,
+              collision-aware placement, Escape, outside press, arrow keys with
+              aria-activedescendant). It never holds a value: a choice adds the override row. */}
+          <SearchableSelect
+            className="mt-2"
+            variant="field"
+            value=""
+            onValueChange={addProviderOverride}
+            label={t("selectProviderPlaceholder")}
+            placeholder={t("selectProviderPlaceholder")}
+            searchPlaceholder={t("searchProviderPlaceholder")}
+            emptyMessage={
+              remainingProviders.length === 0 ? t("allProvidersAdded") : t("noProvidersFound")
+            }
+            // The kit lowercases the query with the browser locale and matches it against label +
+            // keywords. The keywords carry the folded name and its dotless-ı spelling, so an
+            // upper-case query still matches in a Turkish-locale browser ("OPENAI" → "openaı").
+            // A query typed with accents no longer matches: the kit has no filter hook.
+            options={remainingProviders.map((p) => ({
+              value: p.provider,
+              label: p.provider,
+              keywords: searchKeywordsFor(p.provider),
+            }))}
+          />
         </div>
 
         {/* Save */}

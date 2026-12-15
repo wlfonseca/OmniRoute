@@ -3,12 +3,57 @@
 import { NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
+import { requireCliToolsAuth } from "@/lib/api/requireCliToolsAuth";
 import { ensureCliConfigWriteAllowed, getCliConfigPaths } from "@/shared/services/cliRuntime";
 import { resolveDataDir } from "@/lib/dataPaths";
-import { codexProfileIdSchema, codexProfileNameSchema } from "@/shared/validation/schemas";
+import { compareTr } from "@/shared/utils/turkishText";
+import {
+  codexContextWindowSchema,
+  codexProfileIdSchema,
+  codexProfileNameSchema,
+} from "@/shared/validation/schemas";
 import { isValidationFailure, validateBody } from "@/shared/validation/helpers";
+import { buildErrorBody } from "@omniroute/open-sse/utils/error";
+import { restartRunningCodexDaemon } from "@/lib/cliTools/codexModelCatalogRuntime";
+import {
+  readCodexContextWindow,
+  setCodexContextWindow,
+  stringifyCodexConfig,
+  tryParseCodexConfig,
+  withCodexConfigWrite,
+  type CodexConfigDocument,
+} from "@/lib/cliTools/codexContextWindow";
+import {
+  syncCodexConfigCatalog,
+  usesOmniRouteCodexCatalog,
+} from "@/lib/cliTools/codexModelCatalogWriter";
 
 const PROFILES_DIR = path.join(resolveDataDir(), "codex-profiles");
+const profileContextWindowSchema = codexProfileIdSchema.extend({
+  contextWindow: codexContextWindowSchema,
+});
+
+function editableProfileModel(doc: CodexConfigDocument | null, codexDir: string): string | null {
+  if (doc?.model_provider !== "omniroute" || typeof doc.model !== "string") return null;
+  if (doc.model_catalog_json && !usesOmniRouteCodexCatalog(doc, codexDir)) return null;
+  return doc.model.trim() || null;
+}
+
+async function restoreProfileConfig(request: Request, configPath: string, configToml: string) {
+  const doc = tryParseCodexConfig(configToml);
+  const codexDir = path.dirname(configPath);
+  if (!doc || !editableProfileModel(doc, codexDir)) {
+    await fs.writeFile(configPath, configToml);
+    return null;
+  }
+
+  const owned = usesOmniRouteCodexCatalog(doc, codexDir);
+  const needsCatalog = owned || readCodexContextWindow(doc) !== null;
+  const catalog = needsCatalog ? await syncCodexConfigCatalog(request, codexDir, doc) : null;
+  if (catalog?.warning && owned) delete doc.model_catalog_json;
+  await fs.writeFile(configPath, catalog ? stringifyCodexConfig(doc) : configToml);
+  return catalog;
+}
 
 /**
  * Resolve a path inside PROFILES_DIR and verify it stays within bounds.
@@ -52,7 +97,10 @@ function extractAuthLabel(authJson) {
 }
 
 // GET - List all saved profiles
-export async function GET() {
+export async function GET(request: Request) {
+  const authError = await requireCliToolsAuth(request);
+  if (authError) return authError;
+
   try {
     await ensureProfilesDir();
 
@@ -65,11 +113,13 @@ export async function GET() {
 
     const profileFiles = entries.filter((e) => e.endsWith(".json"));
     const profiles = [];
+    const codexDir = path.dirname(getCliConfigPaths("codex").config);
 
     for (const file of profileFiles) {
       try {
         const raw = await fs.readFile(path.join(PROFILES_DIR, file), "utf-8");
         const profile = JSON.parse(raw);
+        const config = tryParseCodexConfig(profile.configToml);
         profiles.push({
           id: file.replace(".json", ""),
           name: profile.name,
@@ -77,6 +127,8 @@ export async function GET() {
           createdAt: profile.createdAt,
           hasConfig: !!profile.configToml,
           hasAuth: !!profile.authJson,
+          model: editableProfileModel(config, codexDir),
+          contextWindow: readCodexContextWindow(config),
         });
       } catch {
         // Skip corrupt files
@@ -84,7 +136,7 @@ export async function GET() {
     }
 
     // Sort by name
-    profiles.sort((a, b) => a.name.localeCompare(b.name));
+    profiles.sort((a, b) => compareTr(a.name, b.name));
     return NextResponse.json({ profiles });
   } catch (error) {
     console.log("Error listing codex profiles:", error.message);
@@ -94,6 +146,12 @@ export async function GET() {
 
 // POST - Save current config as a named profile
 export async function POST(request) {
+  const authError = await requireCliToolsAuth(request);
+  if (authError) return authError;
+  return withCodexConfigWrite(() => saveProfile(request));
+}
+
+async function saveProfile(request: Request) {
   let rawBody;
   try {
     rawBody = await request.json();
@@ -164,7 +222,7 @@ export async function POST(request) {
     };
 
     await ensureProfilesDir();
-    const profilePath = path.join(PROFILES_DIR, `${profileId}.json`);
+    const profilePath = safeProfilePath(`${profileId}.json`);
     await fs.writeFile(profilePath, JSON.stringify(profile, null, 2));
 
     return NextResponse.json({
@@ -178,8 +236,58 @@ export async function POST(request) {
   }
 }
 
+// PATCH - Update the saved context window without activating the profile.
+export async function PATCH(request: Request) {
+  const authError = await requireCliToolsAuth(request);
+  if (authError) return authError;
+  return withCodexConfigWrite(() => editProfileContextWindow(request));
+}
+
+async function editProfileContextWindow(request: Request) {
+  const validation = validateBody(
+    profileContextWindowSchema,
+    await request.json().catch(() => null)
+  );
+  if (isValidationFailure(validation)) {
+    return NextResponse.json({ error: validation.error }, { status: 400 });
+  }
+
+  const { profileId, contextWindow } = validation.data;
+  try {
+    const writeGuard = ensureCliConfigWriteAllowed();
+    if (writeGuard) return NextResponse.json({ error: writeGuard }, { status: 403 });
+
+    const profilePath = safeProfilePath(`${profileId}.json`);
+    const profile = JSON.parse(await fs.readFile(profilePath, "utf8"));
+    const doc = tryParseCodexConfig(profile.configToml);
+    const codexDir = path.dirname(getCliConfigPaths("codex").config);
+    if (!doc || !editableProfileModel(doc, codexDir)) {
+      return NextResponse.json(buildErrorBody(400, "Profile has no editable OmniRoute model"), {
+        status: 400,
+      });
+    }
+
+    setCodexContextWindow(doc, contextWindow);
+    profile.configToml = stringifyCodexConfig(doc);
+    await fs.writeFile(profilePath, JSON.stringify(profile, null, 2));
+    return NextResponse.json({ success: true, contextWindow });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException)?.code === "ENOENT") {
+      return NextResponse.json(buildErrorBody(404, "Profile not found"), { status: 404 });
+    }
+    console.log("Error updating Codex profile context window:", error);
+    return NextResponse.json(buildErrorBody(500, "Failed to update profile"), { status: 500 });
+  }
+}
+
 // PUT - Activate a saved profile (restore its config + auth)
 export async function PUT(request) {
+  const authError = await requireCliToolsAuth(request);
+  if (authError) return authError;
+  return withCodexConfigWrite(() => activateProfile(request));
+}
+
+async function activateProfile(request: Request) {
   let rawBody;
   try {
     rawBody = await request.json();
@@ -207,7 +315,7 @@ export async function PUT(request) {
     }
     const { profileId } = validation.data;
 
-    const profilePath = path.join(PROFILES_DIR, `${profileId}.json`);
+    const profilePath = safeProfilePath(`${profileId}.json`);
     let profile;
     try {
       const raw = await fs.readFile(profilePath, "utf-8");
@@ -228,13 +336,19 @@ export async function PUT(request) {
     // Ensure codex dir exists
     await fs.mkdir(path.dirname(paths.config), { recursive: true });
 
-    // Restore files
-    if (profile.configToml) {
-      await fs.writeFile(paths.config, profile.configToml);
-    }
+    const currentConfig = await fs.readFile(paths.config, "utf8").catch(() => null);
+    const previousContext = readCodexContextWindow(tryParseCodexConfig(currentConfig));
+    const catalog = profile.configToml
+      ? await restoreProfileConfig(request, paths.config, profile.configToml)
+      : null;
     if (profile.authJson) {
       await fs.writeFile(paths.auth, profile.authJson);
     }
+
+    const daemonReload =
+      profile.configToml && (catalog || previousContext !== null)
+        ? { daemonRestarted: await restartRunningCodexDaemon(path.dirname(paths.config)) }
+        : {};
 
     return NextResponse.json({
       success: true,
@@ -242,6 +356,8 @@ export async function PUT(request) {
       profileId,
       restoredConfig: !!profile.configToml,
       restoredAuth: !!profile.authJson,
+      ...(catalog?.warning ? { catalogWarning: catalog.warning } : {}),
+      ...daemonReload,
     });
   } catch (error) {
     console.log("Error activating codex profile:", error.message);
@@ -251,6 +367,12 @@ export async function PUT(request) {
 
 // DELETE - Remove a saved profile
 export async function DELETE(request) {
+  const authError = await requireCliToolsAuth(request);
+  if (authError) return authError;
+  return withCodexConfigWrite(() => deleteProfile(request));
+}
+
+async function deleteProfile(request: Request) {
   let rawBody;
   try {
     rawBody = await request.json();
@@ -273,7 +395,7 @@ export async function DELETE(request) {
     }
     const { profileId } = validation.data;
 
-    const profilePath = path.join(PROFILES_DIR, `${profileId}.json`);
+    const profilePath = safeProfilePath(`${profileId}.json`);
     try {
       await fs.unlink(profilePath);
     } catch (err) {

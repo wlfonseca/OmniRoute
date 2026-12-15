@@ -1,6 +1,6 @@
 # Contributing to OmniRoute (ไทย)
 
-🌐 **Languages:** 🇺🇸 [English](../../../CONTRIBUTING.md) · 🇪🇸 [es](../es/CONTRIBUTING.md) · 🇫🇷 [fr](../fr/CONTRIBUTING.md) · 🇩🇪 [de](../de/CONTRIBUTING.md) · 🇮🇹 [it](../it/CONTRIBUTING.md) · 🇷🇺 [ru](../ru/CONTRIBUTING.md) · 🇨🇳 [zh-CN](../zh-CN/CONTRIBUTING.md) · 🇯🇵 [ja](../ja/CONTRIBUTING.md) · 🇰🇷 [ko](../ko/CONTRIBUTING.md) · 🇸🇦 [ar](../ar/CONTRIBUTING.md) · 🇮🇳 [hi](../hi/CONTRIBUTING.md) · 🇮🇳 [in](../in/CONTRIBUTING.md) · 🇹🇭 [th](../th/CONTRIBUTING.md) · 🇻🇳 [vi](../vi/CONTRIBUTING.md) · 🇮🇩 [id](../id/CONTRIBUTING.md) · 🇲🇾 [ms](../ms/CONTRIBUTING.md) · 🇳🇱 [nl](../nl/CONTRIBUTING.md) · 🇵🇱 [pl](../pl/CONTRIBUTING.md) · 🇸🇪 [sv](../sv/CONTRIBUTING.md) · 🇳🇴 [no](../no/CONTRIBUTING.md) · 🇩🇰 [da](../da/CONTRIBUTING.md) · 🇫🇮 [fi](../fi/CONTRIBUTING.md) · 🇵🇹 [pt](../pt/CONTRIBUTING.md) · 🇷🇴 [ro](../ro/CONTRIBUTING.md) · 🇭🇺 [hu](../hu/CONTRIBUTING.md) · 🇧🇬 [bg](../bg/CONTRIBUTING.md) · 🇸🇰 [sk](../sk/CONTRIBUTING.md) · 🇺🇦 [uk-UA](../uk-UA/CONTRIBUTING.md) · 🇮🇱 [he](../he/CONTRIBUTING.md) · 🇵🇭 [phi](../phi/CONTRIBUTING.md) · 🇧🇷 [pt-BR](../pt-BR/CONTRIBUTING.md) · 🇨🇿 [cs](../cs/CONTRIBUTING.md) · 🇹🇷 [tr](../tr/CONTRIBUTING.md)
+🌐 **Languages:** 🇺🇸 [English](../../../CONTRIBUTING.md) · 🇪🇹 [am](../am/CONTRIBUTING.md) · 🇸🇦 [ar](../ar/CONTRIBUTING.md) · 🇦🇿 [az](../az/CONTRIBUTING.md) · 🇧🇬 [bg](../bg/CONTRIBUTING.md) · 🇧🇩 [bn](../bn/CONTRIBUTING.md) · 🇧🇦 [bs](../bs/CONTRIBUTING.md) · 🇨🇿 [cs](../cs/CONTRIBUTING.md) · 🇩🇰 [da](../da/CONTRIBUTING.md) · 🇩🇪 [de](../de/CONTRIBUTING.md) · 🇬🇷 [el](../el/CONTRIBUTING.md) · 🇪🇸 [es](../es/CONTRIBUTING.md) · 🇪🇪 [et](../et/CONTRIBUTING.md) · 🇮🇷 [fa](../fa/CONTRIBUTING.md) · 🇫🇮 [fi](../fi/CONTRIBUTING.md) · 🇫🇷 [fr](../fr/CONTRIBUTING.md) · 🇮🇪 [ga](../ga/CONTRIBUTING.md) · 🇮🇳 [gu](../gu/CONTRIBUTING.md) · 🇳🇬 [ha](../ha/CONTRIBUTING.md) · 🇮🇱 [he](../he/CONTRIBUTING.md) · 🇮🇳 [hi](../hi/CONTRIBUTING.md) · 🇭🇷 [hr](../hr/CONTRIBUTING.md) · 🇭🇺 [hu](../hu/CONTRIBUTING.md) · 🇦🇲 [hy](../hy/CONTRIBUTING.md) · 🇮🇩 [id](../id/CONTRIBUTING.md) · 🇳🇬 [ig](../ig/CONTRIBUTING.md) · 🇮🇹 [it](../it/CONTRIBUTING.md) · 🇯🇵 [ja](../ja/CONTRIBUTING.md) · 🇬🇪 [ka](../ka/CONTRIBUTING.md) · 🇰🇭 [km](../km/CONTRIBUTING.md) · 🇮🇳 [kn](../kn/CONTRIBUTING.md) · 🇰🇷 [ko](../ko/CONTRIBUTING.md) · 🇱🇹 [lt](../lt/CONTRIBUTING.md) · 🇱🇻 [lv](../lv/CONTRIBUTING.md) · 🇮🇳 [ml](../ml/CONTRIBUTING.md) · 🇮🇳 [mr](../mr/CONTRIBUTING.md) · 🇲🇾 [ms](../ms/CONTRIBUTING.md) · 🇲🇹 [mt](../mt/CONTRIBUTING.md) · 🇲🇲 [my](../my/CONTRIBUTING.md) · 🇳🇵 [ne](../ne/CONTRIBUTING.md) · 🇳🇱 [nl](../nl/CONTRIBUTING.md) · 🇳🇴 [no](../no/CONTRIBUTING.md) · 🇮🇳 [or](../or/CONTRIBUTING.md) · 🇮🇳 [pa](../pa/CONTRIBUTING.md) · 🇵🇭 [phi](../phi/CONTRIBUTING.md) · 🇵🇱 [pl](../pl/CONTRIBUTING.md) · 🇵🇹 [pt](../pt/CONTRIBUTING.md) · 🇧🇷 [pt-BR](../pt-BR/CONTRIBUTING.md) · 🇷🇴 [ro](../ro/CONTRIBUTING.md) · 🇷🇺 [ru](../ru/CONTRIBUTING.md) · 🇱🇰 [si](../si/CONTRIBUTING.md) · 🇸🇰 [sk](../sk/CONTRIBUTING.md) · 🇸🇮 [sl](../sl/CONTRIBUTING.md) · 🇷🇸 [sr](../sr/CONTRIBUTING.md) · 🇸🇪 [sv](../sv/CONTRIBUTING.md) · 🇰🇪 [sw](../sw/CONTRIBUTING.md) · 🇮🇳 [ta](../ta/CONTRIBUTING.md) · 🇮🇳 [te](../te/CONTRIBUTING.md) · 🇹🇷 [tr](../tr/CONTRIBUTING.md) · 🇺🇦 [uk-UA](../uk-UA/CONTRIBUTING.md) · 🇵🇰 [ur](../ur/CONTRIBUTING.md) · 🇺🇿 [uz](../uz/CONTRIBUTING.md) · 🇻🇳 [vi](../vi/CONTRIBUTING.md) · 🇳🇬 [yo](../yo/CONTRIBUTING.md) · 🇨🇳 [zh-CN](../zh-CN/CONTRIBUTING.md) · 🇹🇼 [zh-TW](../zh-TW/CONTRIBUTING.md)
 
 ---
 
@@ -8,101 +8,144 @@ Thank you for your interest in contributing! This guide covers everything you ne
 
 ---
 
-## Development Setup
+## การตั้งค่าการพัฒนา
 
-### Prerequisites
+### ข้อกำหนดเบื้องต้น
 
-- **Node.js** >= 18 < 24 (recommended: 22 LTS)
-- **npm** 10+
-- **Git**
+- **Node.js** `>=22.22.2 <23` หรือ `>=24.0.0 <27` (แนะนำ: 24 LTS)
+- **เวลา 22.00 น** 10 +
 
-### Clone & Install
+> **Windows กับโหนด 24:** ใช้แพตช์ 24 LTS ปัจจุบัน (อย่างน้อย 24.20.0) รีลีสก่อนหน้านี้สามารถยกเลิกได้หลังจากการทดสอบสำเร็จเมื่อ `--test-force-exit` ปิดกระบวนการ [การแก้ไข Windows libuv](https://github.com/nodejs/node/pull/61999) ของโหนดช่วยแก้ไขข้อผิดพลาดรันไทม์นี้ เปิดใช้งานการยืนยันการทดสอบและการตรวจสอบทางออกของนักวิ่ง
+
+- **คอมไพล์**
+
+### โคลนและติดตั้ง
 
 ```bash
-git clone https://github.com/diegosouzapw/OmniRoute.git
+git clone https://github.com/cheaper-inference/OmniRoute.git
 cd OmniRoute
-npm install
+npm ci --ignore-scripts
+npm run setup:dev
 ```
 
-### Environment Variables
+ใช้การชำระเงินที่มีแผนผังการพึ่งพาของตัวเองสำหรับการติดตั้ง เพื่อให้ตรงกับเวอร์ชัน npm ของ CI ให้ใช้ pin ใน [config/ci/toolchain.json](config/ci/toolchain.json)
+
+`setup:dev` เตรียมไฟล์ปฏิบัติการ Bun ที่ถูกล็อค ตรวจสอบรันไทม์ดั้งเดิมที่ติดตั้ง ซิงค์ `.env` และติดตั้ง Husky hooks เตรียมไฟล์ปฏิบัติการ OpenCode ก่อนที่จะรันชุดการรวมภายในเครื่อง
 
 ```bash
-# Create your .env from the template
-cp .env.example .env
-
-# Generate required secrets
-echo "JWT_SECRET=$(openssl rand -base64 48)" >> .env
-echo "API_KEY_SECRET=$(openssl rand -hex 32)" >> .env
+node scripts/ci/prepare-install-scripts.mjs --profile opencode-integration
+npm run test:integration
 ```
 
-Key variables for development:
+### ตัวแปรสภาพแวดล้อม
 
-| Variable               | Development Default      | Description           |
-| ---------------------- | ------------------------ | --------------------- |
-| `PORT`                 | `20128`                  | Server port           |
-| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128` | Base URL for frontend |
-| `JWT_SECRET`           | (generate above)         | JWT signing secret    |
-| `INITIAL_PASSWORD`     | `CHANGEME`               | First login password  |
-| `APP_LOG_LEVEL`        | `info`                   | Log verbosity level   |
+เรียกใช้ `npm run env:sync` เพื่อสร้าง `.env` จากเทมเพลตหรือเพิ่มรายการที่ขาดหายไป โดยจะสร้างเกลือ ID ของเครื่องสำหรับสภาพแวดล้อมใหม่และรักษาค่าที่มีอยู่ เซิร์ฟเวอร์จัดเตรียมข้อมูลลับของคีย์ JWT และ API เมื่อเริ่มต้นครั้งแรก
 
-### Dashboard Settings
+ตัวแปรสำคัญสำหรับการพัฒนา:
 
-The dashboard provides UI toggles for features that can also be configured via environment variables:
+| ตัวแปร                 | ค่าเริ่มต้นการพัฒนา      | คำอธิบาย                    |
+| ---------------------- | ------------------------ | --------------------------- |
+| `PORT`                 | `20128`                  | พอร์ตเซิร์ฟเวอร์            |
+| `NEXT_PUBLIC_BASE_URL` | `http://localhost:20128` | ฐาน URL สำหรับส่วนหน้า      |
+| `JWT_SECRET`           | (สร้างขึ้นเมื่อเริ่มต้น) | ความลับในการลงนาม JWT       |
+| `INITIAL_PASSWORD`     | `CHANGEME`               | รหัสผ่านเข้าสู่ระบบครั้งแรก |
+| `APP_LOG_LEVEL`        | `info`                   | บันทึกระดับคำฟุ่มเฟือย      |
 
-| Setting Location    | Toggle             | Description                    |
-| ------------------- | ------------------ | ------------------------------ |
-| Settings → Advanced | Debug Mode         | Enable debug request logs (UI) |
-| Settings → General  | Sidebar Visibility | Show/hide sidebar sections     |
+### การตั้งค่าแดชบอร์ด
 
-These settings are stored in the database and persist across restarts, overriding env var defaults when set.
+แดชบอร์ดมีการสลับ UI สำหรับคุณสมบัติที่สามารถกำหนดค่าผ่านตัวแปรสภาพแวดล้อมได้:
 
-### Running Locally
+| การตั้งค่าตำแหน่ง    | สลับ                  | คำอธิบาย                                 |
+| -------------------- | --------------------- | ---------------------------------------- |
+| การตั้งค่า → ขั้นสูง | โหมดแก้ไขข้อบกพร่อง   | เปิดใช้งานบันทึกคำขอแก้ไขข้อบกพร่อง (UI) |
+| การตั้งค่า → ทั่วไป  | การมองเห็นแถบด้านข้าง | ส่วนของแถบด้าน Show/hide                 |
+
+การตั้งค่าเหล่านี้จะถูกจัดเก็บไว้ในฐานข้อมูลและคงอยู่ตลอดการรีสตาร์ท โดยแทนที่ค่าเริ่มต้นของ env var เมื่อตั้งค่า
+
+### วิ่งในพื้นที่
 
 ```bash
 # Development mode (hot reload)
 npm run dev
 
 # Production build
-npm run build
+npm run build    # next build → .build/next/ then assembleStandalone → dist/
 npm run start
+
+# Fast backend/API-only compile for contributor changes
+npm run build:contributor
+
+# Release build (clean rebuild + HEAD sentinel — required for deploy)
+npm run build:release   # rm -rf .build dist && build + writes dist/BUILD_SHA
 
 # Common port configuration
 PORT=20128 NEXT_PUBLIC_BASE_URL=http://localhost:20128 npm run dev
 ```
 
-Default URLs:
+โครงสร้างผู้สนับสนุนดำเนินการตรวจสอบความถูกต้องแบบคอมไพล์เท่านั้น โดยจะไม่ประกอบการแจกจ่ายแบบสแตนด์อโลนหรือสร้างสินทรัพย์บรรจุภัณฑ์ดั้งเดิมที่เป็นทางเลือก ใช้รุ่นที่ใช้งานจริงปกติเมื่อคุณต้องการตรวจสอบความถูกต้องของชุดรวมที่จัดส่งได้
 
-- **Dashboard**: `http://localhost:20128/dashboard`
+### สร้างเค้าโครงเอาท์พุต
+
+| ไดเรกทอรี | สารบัญ                                                                | ติดตามแล้ว |
+| --------- | --------------------------------------------------------------------- | ---------- |
+| `src/`    | แหล่งที่มาของแอปพลิเคชัน (TypeScript / TSX)                           | ใช่        |
+| `.build/` | ตัวกลาง — `next build` เอาต์พุต (gitignored, `distDir = .build/next`) | เลขที่     |
+| `dist/`   | มัดที่จัดส่งได้ — ประกอบโดย `assembleStandalone` (gitignored)         | เลขที่     |
+
+ไปป์ไลน์การสร้างเป็นการส่งผ่านครั้งเดียว:
+
+```
+npm run build
+  └─ next build → .build/next/standalone  (Next.js output)
+  └─ assembleStandalone()                 (copies standalone + static + public + native assets)
+       └─ output: dist/                   (server.js, .next/static/, public/, node_modules/)
+```
+
+`npm run build:release` ยังทำความสะอาดทั้งสองไดเร็กทอรีก่อนและเขียน `dist/BUILD_SHA` (= `git rev-parse --short HEAD`) เป็นตัวรักษาความสมบูรณ์ในการปรับใช้
+
+`npm run build:contributor` ใช้โปรไฟล์บิลด์แบ็กเอนด์เท่านั้น โดยจะทำการ stub ไฟล์ UI แดชบอร์ดชั่วคราวในขณะที่สร้าง เก็บตัวจัดการเส้นทาง API และกู้คืนไฟล์ต้นฉบับหลังจากสร้าง ใช้ `npm run build` สำหรับการเปลี่ยนแปลงที่ส่งผลต่อแดชบอร์ด UI หรือสำหรับการตรวจสอบความถูกต้องของรีลีสทั้งหมด โปรไฟล์ผู้สนับสนุนไม่สามารถแทนที่รุ่นรุ่นได้
+
+> **หมายเหตุการปรับใช้VPS :** ไดเรกทอรีรูปภาพระยะไกล `/usr/lib/node_modules/omniroute/app/` ไม่มีการเปลี่ยนแปลง ทักษะการปรับใช้จะซิงค์เนื้อหาของ `dist/` ลงไป เฉพาะเส้นทางเอาต์พุตการสร้าง in-repo เท่านั้นที่ถูกย้าย (`app/` → `dist/`)
+
+ค่าเริ่มต้น URLs:
+
+- **แดชบอร์ด** : `http://localhost:20128/dashboard`
 - **API**: `http://localhost:20128/v1`
 
 ---
 
-## Git Workflow
+## เวิร์กโฟลว์ Git
 
-> ⚠️ **NEVER commit directly to `main`.** Always use feature branches.
+> ⚠️ **ห้าม commit ไปยัง `main` โดยตรงโดยเด็ดขาด** ให้ใช้ feature branch เสมอ
+>
+> **ฐานของ PR:** กำหนดเป้าหมายเป็น branch `release/vX.Y.Z` ที่ใช้งานอยู่ (ไม่ใช่ `main`) โปรดดู
+> [`docs/ops/BRANCHING_MODEL.md`](docs/ops/BRANCHING_MODEL.md) สำหรับโมเดล
+> หนึ่ง branch ต่อหนึ่ง release + สร้าง tag เมื่อเผยแพร่
 
 ```bash
-git checkout -b feat/your-feature-name
-# ... make changes ...
+# สร้าง branch จากปลาย branch ของ release ที่ใช้งานอยู่ (ตัวอย่าง: release/v3.8.49)
+git fetch origin
+git checkout -b feat/your-feature-name origin/release/v3.8.49
+# ... ทำการแก้ไข ...
 git commit -m "feat: describe your change"
 git push -u origin feat/your-feature-name
-# Open a Pull Request on GitHub
+# เปิด Pull Request โดยกำหนด base = release/v3.8.49
 ```
 
-### Branch Naming
+### การตั้งชื่อ Branch
 
-| Prefix      | Purpose                   |
-| ----------- | ------------------------- |
-| `feat/`     | New features              |
-| `fix/`      | Bug fixes                 |
-| `refactor/` | Code restructuring        |
-| `docs/`     | Documentation changes     |
-| `test/`     | Test additions/fixes      |
-| `chore/`    | Tooling, CI, dependencies |
+| Prefix      | วัตถุประสงค์                 |
+| ----------- | ---------------------------- |
+| `feat/`     | ฟีเจอร์ใหม่                  |
+| `fix/`      | การแก้ไขบั๊ก                 |
+| `refactor/` | การปรับโครงสร้างโค้ด         |
+| `docs/`     | การเปลี่ยนแปลงเอกสาร         |
+| `test/`     | การเพิ่ม/แก้ไขการทดสอบ       |
+| `chore/`    | เครื่องมือ, CI, dependencies |
 
-### Commit Messages
+### ข้อความ Commit
 
-Follow [Conventional Commits](https://www.conventionalcommits.org/):
+ปฏิบัติตาม [Conventional Commits](https://www.conventionalcommits.org/):
 
 ```
 feat: add circuit breaker for provider calls
@@ -112,18 +155,25 @@ test: add observability unit tests
 refactor(db): consolidate rate limit tables
 ```
 
-Scopes: `db`, `sse`, `oauth`, `dashboard`, `api`, `cli`, `docker`, `ci`, `mcp`, `a2a`, `memory`, `skills`.
+Scopes (v3.8): `db`, `sse`, `oauth`, `dashboard`, `api`, `cli`, `docker`, `ci`, `mcp`, `a2a`, `memory`, `skills`, `cloud-agent`, `guardrails`, `compression`, `auto-combo`, `resilience`, `providers`, `executors`, `translator`, `domain`, `authz`.
 
 ---
 
-## Running Tests
+## การทดสอบการทำงาน
 
 ```bash
 # All tests (unit + vitest + ecosystem + e2e)
 npm run test:all
 
 # Single test file (Node.js native test runner — most tests use this)
-node --import tsx/esm --test tests/unit/your-file.test.mjs
+node --import tsx/esm --test tests/unit/your-file.test.ts
+
+# Only the unit tests impacted by your change (same TIA selector as the CI gate, #8084)
+npm run test:scoped            # changes in the last commit (or the working tree)
+npm run test:scoped:staged     # staged changes only — pairs well with a pre-commit run
+npm run test:scoped:full       # rebuild the import-graph map first (after adding/moving files)
+# Exit 1 + "run the full suite" means a hub file (tsconfig, package.json, …) or an
+# unmapped source changed — the selector fails safe, it never silently skips.
 
 # Vitest (MCP server, autoCombo, cache)
 npm run test:vitest
@@ -137,47 +187,97 @@ npm run test:protocols:e2e
 # Ecosystem compatibility tests
 npm run test:ecosystem
 
-# Coverage (55% min statements/lines/functions; 60% branches)
+# Coverage gate: 60% statements/lines/functions/branches
 npm run test:coverage
 npm run coverage:report
 
 # Lint + format check
 npm run lint
 npm run check
+
+# Gated real-upstream combo smoke (requires VPS access + real provider credits)
+# Hits REAL providers — costs a little. NEVER runs in CI. Skips cleanly without the gate.
+# Needs: ssh root@192.168.0.15 access (sources a read-only DB snapshot from the VPS).
+RUN_COMBO_LIVE=1 npm run test:combo:live
+
+# Phase-3 VPS live smoke — plain Node ESM scripts, hit the live .15 server directly.
+# Requires: ssh root@192.168.0.15 access (combos created/torn down via SSH sqlite).
+# Hits REAL providers (small cost). Creates/deletes only __live_test__* combos. NEVER runs in CI.
+# REQUIRE_API_KEY=false on .15 so no API key needed, but honors COMBO_LIVE_BASE_URL / COMBO_LIVE_API_KEY if set.
+npm run test:combo:live:vps              # 7 HTTP scenarios (priority/round-robin/weighted/cost/fusion/auto + health)
+npm run test:combo:live:vps:failover     # adds a real cross-provider failover scenario (8 total)
 ```
 
-Coverage notes:
+หมายเหตุความคุ้มครอง:
 
-- `npm run test:coverage` measures source coverage for the main unit test suite, excludes `tests/**`, and includes `open-sse/**`
-- `npm run coverage:report` prints the detailed file-by-file report from the latest coverage run
-- `npm run test:coverage:legacy` preserves the older metric for historical comparison
-- See `docs/COVERAGE_PLAN.md` for the phased coverage improvement roadmap
+- `npm run test:coverage` ล้าง `coverage/` ก่อนรัน `c8` โดยวัดการครอบคลุมแหล่งที่มาสำหรับชุดทดสอบหน่วยหลัก ไม่รวม `tests/**` และรวม `open-sse/**`
+- คำขอดึงจะต้องเก็บประตูความคุ้มครองไว้ที่** 60%+** statements/lines/functions/branches
+- หาก PR เปลี่ยนรหัสการผลิตใน `src/`, `open-sse/`, `electron/` หรือ `bin/` จะต้องเพิ่มหรืออัปเดตการทดสอบอัตโนมัติใน PR เดียวกัน
+- `npm run coverage:report` พิมพ์รายงานโดยละเอียดทีละไฟล์จากการครอบคลุมล่าสุด
+- `npm run test:coverage:legacy` จะเก็บเมตริกเก่าไว้เพื่อการเปรียบเทียบในอดีต
+- ดู `docs/ops/COVERAGE_PLAN.md` สำหรับแผนงานการปรับปรุงความครอบคลุมแบบเป็นขั้นตอน
 
-Current test status: **122 unit test files** covering:
+### ข้อกำหนดคำขอดึง
 
-- Provider translators and format conversion
-- Rate limiting, circuit breaker, and resilience
-- Semantic cache, idempotency, progress tracking
-- Database operations and schema (21 DB modules)
-- OAuth flows and authentication
-- API endpoint validation (Zod v4)
-- MCP server tools and scope enforcement
-- Memory and Skills systems
+ก่อนที่จะเปิด PR ให้ใช้ [Contribution Golden Path](docs/ops/CONTRIBUTION_GOLDEN_PATH.md) เพื่อเรียกใช้ลูปที่โฟกัสสำหรับสิ่งที่คุณเปลี่ยนแปลง ชุดยูนิตแบบเต็ม (4 ชาร์ด CI ), Vitest, the** 60%+** ประตูความครอบคลุมและการสร้างการผลิตเป็นความรับผิดชอบของ CI— การรันมันในเครื่องจะไม่เพิ่มสัญญาณใดที่การตรวจสอบ PR จะไม่ให้คุณและบนเครื่องขนาดเล็กก็สามารถทำให้โฮสต์อิ่มตัว (#8084):
+
+- เรียกใช้ไฟล์ทดสอบที่ครอบคลุมการเปลี่ยนแปลงของคุณ: `node --import tsx/esm --test tests/unit/<file>.test.ts`
+- วิ่ง `npm run lint`
+- รวมหรืออัปเดตการทดสอบอัตโนมัติใน PR เดียวกันทุกครั้งที่มีการเปลี่ยนแปลงรหัสการผลิต
+- ในไฟล์ `node:test` ให้วาง `await` ระดับบนสุดทุกตัว (เช่น `await import(...)`) ก่อน `test()` / `describe()` แรก : ภายใต้ `--test-force-exit` การทดสอบที่ลงทะเบียนหลังจากที่ไม่สามารถทำงานอย่างเงียบ ๆ ได้ (#18045; บังคับใช้โดย `npm run check:test-tla-order`)
+- รวมไฟล์ทดสอบที่เปลี่ยนแปลงหรือเพิ่มไว้ในคำอธิบาย PR เมื่อรหัสการผลิตมีการเปลี่ยนแปลง
+- ตรวจสอบผลลัพธ์ SonarQube บน PR เมื่อความลับของโปรเจ็กต์ได้รับการกำหนดค่าใน CI
+
+สถานะการทดสอบปัจจุบัน:** ไฟล์ทดสอบ 122 หน่วย** ครอบคลุม:
+
+- ผู้ให้บริการนักแปลและการแปลงรูปแบบ
+- การจำกัดอัตรา เซอร์กิตเบรกเกอร์ และความยืดหยุ่น
+- แคชความหมาย idempotency การติดตามความคืบหน้า
+- การดำเนินการฐานข้อมูลและสคีมา (21 โมดูล DB )
+- กระแส OAuth และการรับรองความถูกต้อง
+- การตรวจสอบจุดสิ้นสุด API (Zod v4)
+- เครื่องมือเซิร์ฟเวอร์MCP และการบังคับใช้ขอบเขต
+- ระบบความจำและทักษะ
 
 ---
 
-## Code Style
+## รูปแบบโค้ด
 
-- **ESLint** — Run `npm run lint` before committing
-- **Prettier** — Auto-formatted via `lint-staged` on commit (2 spaces, semicolons, double quotes, 100 char width, es5 trailing commas)
-- **TypeScript** — All `src/` code uses `.ts`/`.tsx`; `open-sse/` uses `.ts`/`.js`; document with TSDoc (`@param`, `@returns`, `@throws`)
-- **No `eval()`** — ESLint enforces `no-eval`, `no-implied-eval`, `no-new-func`
-- **Zod validation** — Use Zod v4 schemas for all API input validation
-- **Naming**: Files = camelCase/kebab-case, components = PascalCase, constants = UPPER_SNAKE
+- **ESLint** — รัน `npm run lint` ก่อน commit
+- **Prettier** — จัดรูปแบบอัตโนมัติผ่าน `lint-staged` เมื่อ commit (เยื้อง 2 ช่อง, ใช้ semicolon, ใช้ double quote, ความกว้าง 100 อักขระ, ใช้ trailing comma แบบ es5)
+- **TypeScript** — โค้ดทั้งหมดใน `src/` ใช้ `.ts`/`.tsx`; `open-sse/` ใช้ `.ts`/`.js`; เขียนเอกสารด้วย TSDoc (`@param`, `@returns`, `@throws`)
+- **ห้ามใช้ `eval()`** — ESLint บังคับใช้ `no-eval`, `no-implied-eval`, `no-new-func`
+- **การตรวจสอบความถูกต้องด้วย Zod** — ใช้สคีมา Zod v4 สำหรับการตรวจสอบอินพุต API ทั้งหมด
+- **การตั้งชื่อ**: ไฟล์ = camelCase/kebab-case, คอมโพเนนต์ = PascalCase, ค่าคงที่ = UPPER_SNAKE
+
+### การจัดการข้อผิดพลาด / บล็อก catch ว่าง
+
+ห้ามปล่อย `catch` ไว้โดยไม่มีคำอธิบาย ให้จัดประเภทเป็นหนึ่งในสองกลุ่ม (เพื่อให้กฎเคร่งครัด
+ที่ว่า "ห้ามกลืนข้อผิดพลาดในสตรีม SSE โดยไม่แจ้งให้ทราบ" สามารถนำไปปฏิบัติได้):
+
+- **โดยเจตนา (การทำความสะอาด/การเก็บข้อมูล telemetry แบบพยายามให้ดีที่สุดของเราเอง)** — ความล้มเหลวในจุดนี้เป็นสิ่งที่คาดไว้และ
+  ไม่เป็นอันตราย; เพิ่มความคิดเห็นอธิบายเหตุผลหนึ่งบรรทัดโดยไม่ต้องบันทึก log (การบันทึก log ในทุกคำขอคือ
+  สัญญาณรบกวนที่แนวทางนี้ต้องการหลีกเลี่ยง)
+
+  ```ts
+  } catch {} // การปิด controller ที่ปิดไปแล้วหลังจากไคลเอนต์ตัดการเชื่อมต่อเป็นสิ่งที่คาดไว้
+  ```
+
+- **ควรบันทึก log (โค้ดภายนอก/โค้ดที่ผู้เรียกส่งเข้ามา หรือการกลืนข้อผิดพลาดทำให้โฟลว์การควบคุมเปลี่ยนไป)** — คง
+  `catch` ไว้ (ห้ามปล่อยให้ทำให้สตรีมล้มเหลว) แต่ให้แสดง `console.debug`/`warn` พร้อมบริบทเพื่อให้
+  สามารถตรวจพบความล้มเหลวได้
+
+  ```ts
+  } catch (e) {
+    console.debug("[STREAM] onFailure callback error:", e);
+  }
+  ```
+
+ดูตัวอย่างการนำไปใช้ได้ที่ `open-sse/utils/stream.ts` และ `open-sse/utils/streamHandler.ts`
 
 ---
 
-## Project Structure
+## โครงสร้างโครงการ
 
 ```
 src/                        # TypeScript (.ts / .tsx)
@@ -190,7 +290,7 @@ src/                        # TypeScript (.ts / .tsx)
 │   ├── a2a/                # Agent-to-Agent v0.3 protocol server
 │   ├── acp/                # Agent Communication Protocol registry
 │   ├── compliance/         # Compliance policy engine
-│   ├── db/                 # SQLite database layer (21 modules + 16 migrations)
+│   ├── db/                 # SQLite domain modules + 130 migrations
 │   ├── memory/             # Persistent conversational memory
 │   ├── oauth/              # OAuth providers, services, and utilities
 │   ├── skills/             # Extensible skill framework
@@ -200,16 +300,16 @@ src/                        # TypeScript (.ts / .tsx)
 ├── mitm/                   # MITM proxy (cert, DNS, target routing)
 ├── shared/
 │   ├── components/         # React components (.tsx)
-│   ├── constants/          # Provider definitions (60+), MCP scopes, routing strategies
+│   ├── constants/          # Provider definitions (329), MCP scopes, 22 routing strategies
 │   ├── utils/              # Circuit breaker, sanitizer, auth helpers
 │   └── validation/         # Zod v4 schemas
 └── sse/                    # SSE proxy pipeline
 
 open-sse/                   # @omniroute/open-sse workspace
-├── executors/              # 14 provider-specific request executors
+├── executors/              # 150 executor modules (executor classes + per-provider helpers)
 ├── handlers/               # 11 request handlers (chat, responses, embeddings, images, etc.)
-├── mcp-server/             # MCP server (25 tools, 3 transports, 10 scopes)
-├── services/               # 36+ services (combo, autoCombo, rateLimitManager, etc.)
+├── mcp-server/             # MCP server (110 unique tools, 3 transports, 33 scopes)
+├── services/               # 178 top-level services (combo, autoCombo, rateLimitManager, etc.)
 ├── translator/             # Format translators (OpenAI ↔ Claude ↔ Gemini ↔ Responses ↔ Ollama)
 ├── transformer/            # Responses API transformer
 └── utils/                  # 22 utility modules (stream, TLS, proxy, logging)
@@ -217,83 +317,130 @@ open-sse/                   # @omniroute/open-sse workspace
 electron/                   # Electron desktop app (cross-platform)
 
 tests/
-├── unit/                   # Node.js test runner (122 test files)
+├── unit/                   # Node.js test runner (1,574 test files)
 ├── integration/            # Integration tests
 ├── e2e/                    # Playwright tests
 ├── security/               # Security tests
 ├── translator/             # Translator-specific tests
 └── load/                   # Load tests
 
-docs/                       # Documentation
-├── ARCHITECTURE.md         # System architecture
-├── API_REFERENCE.md        # All endpoints
-├── USER_GUIDE.md           # Provider setup, CLI integration
-├── TROUBLESHOOTING.md      # Common issues
-├── MCP-SERVER.md           # MCP server (25 tools)
-├── A2A-SERVER.md           # A2A agent protocol
-├── AUTO-COMBO.md           # Auto-combo engine
-├── CLI-TOOLS.md            # CLI tools integration
-├── COVERAGE_PLAN.md        # Test coverage improvement plan
-├── openapi.yaml            # OpenAPI specification
-└── adr/                    # Architecture Decision Records
+docs/
+├── adr/                     # Architecture Decision Records
+├── architecture/            # System architecture & resilience
+├── comparison/              # OmniRoute vs alternatives
+├── compression/             # Compression guides & rules
+├── dev/                     # Development guides
+├── diagrams/                # Architecture diagrams
+├── frameworks/              # MCP, A2A, OpenCode, Memory, Skills
+├── guides/                  # User guide, Docker, setup, troubleshooting
+├── i18n/                    # Internationalized README translations
+├── marketing/               # Marketing materials
+├── ops/                     # Deployment, proxy, coverage, releases
+├── providers/               # Provider-specific docs
+├── reference/               # API reference, env vars, CLI tools, free tiers
+├── releases/                # Release notes
+├── routing/                 # Auto-combo engine, reasoning replay
+├── screenshots/             # Dashboard screenshots
+├── security/                # Guardrails, compliance, stealth, tokens
+└── specs/                   # Design specs
 ```
 
 ---
 
-## Adding a New Provider
+## การเพิ่ม Provider ใหม่
 
-### Step 1: Register Provider Constants
+### ขั้นตอนที่ 1: ลงทะเบียนค่าคงที่ของ Provider
 
-Add to `src/shared/constants/providers.ts` — Zod-validated at module load.
+เพิ่มใน `src/shared/constants/providers.ts` — ผ่านการตรวจสอบด้วย Zod เมื่อโหลดโมดูล
 
-### Step 2: Add Executor (if custom logic needed)
+### ขั้นตอนที่ 2: เพิ่ม Executor (หากต้องใช้ตรรกะแบบกำหนดเอง)
 
-Create executor in `open-sse/executors/your-provider.ts` extending the base executor.
+สร้าง executor ใน `open-sse/executors/your-provider.ts` โดยสืบทอดจาก executor พื้นฐาน
 
-### Step 3: Add Translator (if non-OpenAI format)
+### ขั้นตอนที่ 3: เพิ่ม Translator (หากไม่ใช่รูปแบบ OpenAI)
 
-Create request/response translators in `open-sse/translator/`.
+สร้าง translator สำหรับคำขอ/การตอบกลับใน `open-sse/translator/`
 
-### Step 4: Add OAuth Config (if OAuth-based)
+### ขั้นตอนที่ 4: เพิ่มการกำหนดค่า OAuth (หากใช้ OAuth)
 
-Add OAuth credentials in `src/lib/oauth/constants/oauth.ts` and service in `src/lib/oauth/services/`.
+เพิ่มข้อมูลประจำตัว OAuth ใน `src/lib/oauth/constants/oauth.ts` และเพิ่ม service ใน `src/lib/oauth/services/`
 
-### Step 5: Register Models
+หาก Provider ต้นทางเผยแพร่ OAuth `client_id`/secret สาธารณะหรือคีย์ Firebase Web API ภายใน CLI / browser bundle สาธารณะของตน **ห้าม** ฝังค่านั้นเป็น string literal ให้ใช้ `resolvePublicCred()` จาก `open-sse/utils/publicCreds.ts` และเพิ่มรายการไบต์ที่ปกปิดค่าไว้ใน `EMBEDDED_DEFAULTS` เวิร์กโฟลว์ภาคบังคับฉบับเต็มมีอธิบายไว้ใน [`docs/security/PUBLIC_CREDS.md`](./docs/security/PUBLIC_CREDS.md)
 
-Add model definitions in `open-sse/config/providerRegistry.ts`.
+ภายใน handler/executor ข้อความแสดงข้อผิดพลาดที่จะส่งถึงไคลเอนต์ต้องผ่าน `buildErrorBody()` / `sanitizeErrorMessage()` จาก `open-sse/utils/error.ts` — ห้ามใส่ `err.stack` หรือ `err.message` แบบดิบลงในเนื้อหาของ Response ดูรายละเอียดได้ที่ [`docs/security/ERROR_SANITIZATION.md`](./docs/security/ERROR_SANITIZATION.md)
 
-### Step 6: Add Tests
+### ขั้นตอนที่ 5: ลงทะเบียนโมเดล
 
-Write unit tests in `tests/unit/` covering at minimum:
+เพิ่มคำจำกัดความของโมเดลใน `open-sse/config/providerRegistry.ts`
 
-- Provider registration
-- Request/response translation
-- Error handling
+### ขั้นตอนที่ 6: เพิ่มการทดสอบ
 
----
+เขียน unit test ใน `tests/unit/` โดยครอบคลุมอย่างน้อย:
 
-## Pull Request Checklist
-
-- [ ] Tests pass (`npm test`)
-- [ ] Linting passes (`npm run lint`)
-- [ ] Build succeeds (`npm run build`)
-- [ ] TypeScript types added for new public functions and interfaces
-- [ ] No hardcoded secrets or fallback values
-- [ ] All inputs validated with Zod schemas
-- [ ] CHANGELOG updated (if user-facing change)
-- [ ] Documentation updated (if applicable)
+- การลงทะเบียน Provider
+- การแปลงคำขอ/การตอบกลับ
+- การจัดการข้อผิดพลาด
 
 ---
 
-## Releasing
+## แก้ไขแผนฟรีใน 10 นาที
 
-Releases are managed via the `/generate-release` workflow. When a new GitHub Release is created, the package is **automatically published to npm** via GitHub Actions.
+1. เปิดหน้าอย่างเป็นทางการของผู้ให้บริการ คัดลอกประโยคหรือช่อง JSON ที่แสดงการเปลี่ยนแปลง
+2. ค้นหาแถวใน `open-sse/config/freeModelCatalog.data.ts` อัปเดต `monthlyTokens`, `freeType` หรือ IDs ตามความจำเป็น อัปเดตความคิดเห็น `// evidence:` ด้วย URL วันที่ และเครื่องหมายคำพูด ตั้งค่า `FREE_CATALOG_CURATED_AT` เป็นวันที่ที่คุณตรวจสอบแหล่งที่มา
+3. สำหรับแถวที่ยังคงให้สิทธิ์การเข้าถึงฟรี ให้เรียกใช้ตัวช่วยด้วยผู้ให้บริการที่อัปเดตและโมเดล IDs และแหล่งที่มาอย่างเป็นทางการ URL
+
+   ```bash
+   npm run quality:evidence-stub -- --provider '<id>' --model '<id>' --url '<url>' --source-type public-page
+   ```
+
+   เพิ่ม JSON ลงในอาร์เรย์ `evidence` ใน `config/quality/free-catalog-evidence.json` โดยแทนที่รายการใดๆ สำหรับแถวนั้น กรอกทุก `TODO` ด้วยข้อความที่ตัดตอนมาหากมีการร้องขอ ข้อมูลสรุป ข้อจำกัด และชื่อของคุณหรือหมายเลขอ้างอิง GitHub ลบคีย์เก่าของแถวออกจาก `debt` หากมี ลบเรคคอร์ดเก่าสำหรับโมเดล IDs ที่ถูกลบ เปลี่ยนชื่อ หรือทำเครื่องหมาย `discontinued`
+
+4. ใน PR เดียวกัน ให้อัพเดตโพรบของผู้ให้บริการใน `scripts/quality/catalog-drift/manifest.json` อัปเดตวลีหรือการยืนยัน JSON ที่คาดหวัง `excerpt.sha256_16` และ `backs` ตามความเหมาะสม เพิ่มการสอบสวนหากผู้ให้บริการไม่มี ใช้ GET สาธารณะกับเพจหรือ API บนโดเมนของผู้ให้บริการเอง หากแหล่งที่มาของวันนี้ขัดแย้งกับแค็ตตาล็อกและโปรแกรมแก้ไขต้องรอ อย่าเปลี่ยน `backs` เพื่อซ่อนมัน กล่าวเช่นนั้นในประเด็นและในคำอธิบาย PR หากโพรบยังคงตรวจพบการเปลี่ยนแปลงเดิมหลังจากปิดปัญหาโดยเสร็จสมบูรณ์แล้ว ตัวตรวจจับจะแสดงความคิดเห็นว่าโพรบยังคงเห็นข้อมูลพื้นฐานเก่า
+5. ดำเนินการตรวจสอบทั้งสองรายการ
+
+   ```bash
+   npm run check:free-catalog-evidence
+   node --import tsx/esm --test tests/unit/catalog-drift-live-manifest.test.ts
+   ```
+
+6. เปิด PR และเพิ่ม `Closes #<issue>` ในคำอธิบาย
+
+[รายงานการเปลี่ยนแปลงแผนบริการฟรี](https://github.com/cheaper-inference/OmniRoute/issues/new?template=free_tier_change.yml) เมื่อเปิดใช้งานการเขียนปัญหา ตัวตรวจจับรายวันจะเปิดประเด็น `catalog-drift` ที่ใครๆ สามารถรับได้
 
 ---
 
-## Getting Help
+## รายการตรวจสอบ Pull Request
 
-- **Architecture**: See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-- **API Reference**: See [`docs/API_REFERENCE.md`](docs/API_REFERENCE.md)
-- **Issues**: [github.com/diegosouzapw/OmniRoute/issues](https://github.com/diegosouzapw/OmniRoute/issues)
-- **ADRs**: See `docs/adr/` for architectural decision records
+- [ ] การทดสอบผ่าน (`npm test`)
+- [ ] การตรวจสอบ Lint ผ่าน (`npm run lint`)
+- [ ] การ Build สำเร็จ (`npm run build`)
+- [ ] เพิ่ม TypeScript types สำหรับ public functions และ interfaces ใหม่แล้ว
+- [ ] ไม่มี secrets หรือ fallback values ที่ hardcode ไว้
+- [ ] ฝัง public upstream credentials ผ่าน `resolvePublicCred()` (ดู [`docs/security/PUBLIC_CREDS.md`](./docs/security/PUBLIC_CREDS.md)) และไม่ใช้ literals โดยเด็ดขาด
+- [ ] Error responses ส่งผ่าน `buildErrorBody()` / `sanitizeErrorMessage()` — ไม่มี raw stack traces ใน response bodies (ดู [`docs/security/ERROR_SANITIZATION.md`](./docs/security/ERROR_SANITIZATION.md))
+- [ ] Shell commands (`exec` / `spawn`) ส่ง runtime values ผ่าน `env` ไม่ใช่ผ่าน string interpolation
+- [ ] ตรวจสอบ inputs ทั้งหมดด้วย Zod schemas
+- [ ] เพิ่ม **fragment** ของ Changelog ภายใต้ `changelog.d/{features|fixes|maintenance}/<PR>-<slug>.md` สำหรับการเปลี่ยนแปลงที่ส่งผลต่อผู้ใช้ (ดู [`changelog.d/README.md`](./changelog.d/README.md)) — **ห้าม** แก้ไข `CHANGELOG.md` โดยตรง; fragments จะถูกรวบรวมเมื่อเผยแพร่ release และจะไม่เกิด conflict ระหว่าง PRs
+- [ ] อัปเดตเอกสารแล้ว (หากเกี่ยวข้อง)
+- [ ] ไม่มี CodeQL / Secret-Scanning alerts ใหม่ หรือแต่ละรายการถูก dismiss พร้อมเหตุผลทางเทคนิคที่อ้างอิงเอกสาร `docs/security/` ที่เกี่ยวข้อง
+- [ ] Routes ที่ spawn child processes (`/api/mcp/`, `/api/cli-tools/runtime/`) ถูกจัดประเภทเป็น `isLocalOnlyPath()` ใน `src/server/authz/routeGuard.ts` — ดู [กฎบังคับ #15](docs/security/ROUTE_GUARD_TIERS.md)
+- [ ] ไม่มี trailers `Co-authored-by` ของ AI/bot ใน commit messages (กฎบังคับ #16) — human collaborators ที่นำผลงานมาใช้จะได้รับเครดิตด้วย trailers มาตรฐาน `Co-authored-by: Name <email>`
+
+---
+
+## การเผยแพร่
+
+การเผยแพร่ได้รับการจัดการผ่านเวิร์กโฟลว์ `/generate-release` เมื่อมีการสร้าง GitHub Release ใหม่ แพ็กเกจจะถูก **เผยแพร่ไปยัง npm โดยอัตโนมัติ** ผ่าน GitHub Actions
+
+สำหรับการปรับใช้บน VPS ให้ใช้ `npm run build:release` (ไม่ใช่ `npm run build`) — คำสั่งนี้จะดำเนินการบิลด์ใหม่ทั้งหมดตั้งแต่ต้น รวบรวมบันเดิลไว้ใน `dist/` และเขียนไฟล์ sentinel `dist/BUILD_SHA`
+จากนั้นใช้สกิล `/deploy-vps-*-cc` ซึ่งจะใช้ rsync เพื่อซิงค์ `dist/` ไปยังไดเรกทอรี `app/` บนเซิร์ฟเวอร์ระยะไกล
+
+---
+
+## การขอความช่วยเหลือ
+
+- **สถาปัตยกรรม** : ดู [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md)
+- **อ้างอิง API** : ดู [`docs/reference/API_REFERENCE.md`](docs/reference/API_REFERENCE.md)
+- **เอกสารความปลอดภัย** : [`docs/security/CLI_TOKEN.md`](docs/security/CLI_TOKEN.md), [`docs/security/ROUTE_GUARD_TIERS.md`](docs/security/ROUTE_GUARD_TIERS.md), [`docs/security/ERROR_SANITIZATION.md`](docs/security/ERROR_SANITIZATION.md), [`docs/security/PUBLIC_CREDS.md`](docs/security/PUBLIC_CREDS.md)
+- **เอกสารปฏิบัติการ** : [`docs/ops/SQLITE_RUNTIME.md`](docs/ops/SQLITE_RUNTIME.md)
+- **ปัญหา** : [github.com/cheaper-inference/OmniRoute/issues](https://github.com/cheaper-inference/OmniRoute/issues)

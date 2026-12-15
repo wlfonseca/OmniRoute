@@ -1,2258 +1,2283 @@
-# 🚀 OmniRoute — The Free AI Gateway (Tiếng Việt)
+# README (Tiếng Việt)
 
-🌐 **Languages:** 🇺🇸 [English](../../../README.md) · 🇪🇸 [es](../es/README.md) · 🇫🇷 [fr](../fr/README.md) · 🇩🇪 [de](../de/README.md) · 🇮🇹 [it](../it/README.md) · 🇷🇺 [ru](../ru/README.md) · 🇨🇳 [zh-CN](../zh-CN/README.md) · 🇯🇵 [ja](../ja/README.md) · 🇰🇷 [ko](../ko/README.md) · 🇸🇦 [ar](../ar/README.md) · 🇮🇳 [hi](../hi/README.md) · 🇮🇳 [in](../in/README.md) · 🇹🇭 [th](../th/README.md) · 🇻🇳 [vi](../vi/README.md) · 🇮🇩 [id](../id/README.md) · 🇲🇾 [ms](../ms/README.md) · 🇳🇱 [nl](../nl/README.md) · 🇵🇱 [pl](../pl/README.md) · 🇸🇪 [sv](../sv/README.md) · 🇳🇴 [no](../no/README.md) · 🇩🇰 [da](../da/README.md) · 🇫🇮 [fi](../fi/README.md) · 🇵🇹 [pt](../pt/README.md) · 🇷🇴 [ro](../ro/README.md) · 🇭🇺 [hu](../hu/README.md) · 🇧🇬 [bg](../bg/README.md) · 🇸🇰 [sk](../sk/README.md) · 🇺🇦 [uk-UA](../uk-UA/README.md) · 🇮🇱 [he](../he/README.md) · 🇵🇭 [phi](../phi/README.md) · 🇧🇷 [pt-BR](../pt-BR/README.md) · 🇨🇿 [cs](../cs/README.md) · 🇹🇷 [tr](../tr/README.md)
-
----
-
-### Never stop coding. Smart routing to **FREE & low-cost AI models** with automatic fallback.
-
-_Your universal API proxy — one endpoint, 60+ providers, zero downtime. Now with **MCP Server (25 tools)**, **A2A Protocol**, **Memory/Skills Systems** & **Electron Desktop App**._
-
-**Chat Completions • Embeddings • Image Generation • Video • Music • Audio • Reranking • **Web Search** • MCP Server • A2A Protocol • 100% TypeScript**
+🌐 **Languages:** 🇺🇸 [English](../../../README.md) · 🇪🇹 [am](../am/README.md) · 🇸🇦 [ar](../ar/README.md) · 🇦🇿 [az](../az/README.md) · 🇧🇬 [bg](../bg/README.md) · 🇧🇩 [bn](../bn/README.md) · 🇧🇦 [bs](../bs/README.md) · 🇨🇿 [cs](../cs/README.md) · 🇩🇰 [da](../da/README.md) · 🇩🇪 [de](../de/README.md) · 🇬🇷 [el](../el/README.md) · 🇪🇸 [es](../es/README.md) · 🇪🇪 [et](../et/README.md) · 🇮🇷 [fa](../fa/README.md) · 🇫🇮 [fi](../fi/README.md) · 🇫🇷 [fr](../fr/README.md) · 🇮🇪 [ga](../ga/README.md) · 🇮🇳 [gu](../gu/README.md) · 🇳🇬 [ha](../ha/README.md) · 🇮🇱 [he](../he/README.md) · 🇮🇳 [hi](../hi/README.md) · 🇭🇷 [hr](../hr/README.md) · 🇭🇺 [hu](../hu/README.md) · 🇦🇲 [hy](../hy/README.md) · 🇮🇩 [id](../id/README.md) · 🇳🇬 [ig](../ig/README.md) · 🇮🇹 [it](../it/README.md) · 🇯🇵 [ja](../ja/README.md) · 🇬🇪 [ka](../ka/README.md) · 🇰🇭 [km](../km/README.md) · 🇮🇳 [kn](../kn/README.md) · 🇰🇷 [ko](../ko/README.md) · 🇱🇹 [lt](../lt/README.md) · 🇱🇻 [lv](../lv/README.md) · 🇮🇳 [ml](../ml/README.md) · 🇮🇳 [mr](../mr/README.md) · 🇲🇾 [ms](../ms/README.md) · 🇲🇹 [mt](../mt/README.md) · 🇲🇲 [my](../my/README.md) · 🇳🇵 [ne](../ne/README.md) · 🇳🇱 [nl](../nl/README.md) · 🇳🇴 [no](../no/README.md) · 🇮🇳 [or](../or/README.md) · 🇮🇳 [pa](../pa/README.md) · 🇵🇭 [phi](../phi/README.md) · 🇵🇱 [pl](../pl/README.md) · 🇵🇹 [pt](../pt/README.md) · 🇧🇷 [pt-BR](../pt-BR/README.md) · 🇷🇴 [ro](../ro/README.md) · 🇷🇺 [ru](../ru/README.md) · 🇱🇰 [si](../si/README.md) · 🇸🇰 [sk](../sk/README.md) · 🇸🇮 [sl](../sl/README.md) · 🇷🇸 [sr](../sr/README.md) · 🇸🇪 [sv](../sv/README.md) · 🇰🇪 [sw](../sw/README.md) · 🇮🇳 [ta](../ta/README.md) · 🇮🇳 [te](../te/README.md) · 🇹🇭 [th](../th/README.md) · 🇹🇷 [tr](../tr/README.md) · 🇺🇦 [uk-UA](../uk-UA/README.md) · 🇵🇰 [ur](../ur/README.md) · 🇺🇿 [uz](../uz/README.md) · 🇳🇬 [yo](../yo/README.md) · 🇨🇳 [zh-CN](../zh-CN/README.md) · 🇹🇼 [zh-TW](../zh-TW/README.md)
 
 ---
 
 <div align="center">
 
-[![npm version](https://img.shields.io/npm/v/omniroute?color=cb3837&logo=npm)](https://www.npmjs.com/package/omniroute)
-[![npm downloads](https://img.shields.io/npm/dm/omniroute?color=cb3837&logo=npm&label=npm%20downloads)](https://www.npmjs.com/package/omniroute)
-[![Docker Hub](https://img.shields.io/docker/v/diegosouzapw/omniroute?label=Docker%20Hub&logo=docker&color=2496ED)](https://hub.docker.com/r/diegosouzapw/omniroute)
-[![Docker Pulls](https://img.shields.io/docker/pulls/diegosouzapw/omniroute?logo=docker&color=2496ED&label=docker%20pulls)](https://hub.docker.com/r/diegosouzapw/omniroute)
-[![License](https://img.shields.io/github/license/diegosouzapw/OmniRoute)](https://github.com/diegosouzapw/OmniRoute/blob/main/LICENSE)
-[![Website](https://img.shields.io/badge/Website-omniroute.online-blue?logo=google-chrome&logoColor=white)](https://omniroute.online)
-[![WhatsApp](https://img.shields.io/badge/WhatsApp-Community-25D366?logo=whatsapp&logoColor=white)](https://chat.whatsapp.com/JI7cDQ1GyaiDHhVBpLxf8b?mode=gi_t)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshots/MainOmniRoute-dark.png">
+  <img src="./docs/screenshots/MainOmniRoute.png" alt="Bảng điều khiển OmniRoute" width="820"/>
+</picture>
 
-[🌐 Website](https://omniroute.online) • [🚀 Quick Start](#-quick-start) • [💡 Features](#-key-features) • [📖 Docs](#-documentation) • [💰 Pricing](#-pricing-at-a-glance) • [💬 WhatsApp](https://chat.whatsapp.com/JI7cDQ1GyaiDHhVBpLxf8b?mode=gi_t)
+<br/>
+<br/>
+
+# OmniRoute — Cổng AI Miễn phí
+
+**Được tạo bởi [Diego Souza](https://github.com/diegosouzapw)**
+
+<img src="./docs/diagrams/readme-hero.svg" width="100%" alt="OmniRoute — Không bao giờ ngừng lập trình. Mọi công cụ AI → 412 nhà cung cấp — hơn 130 nhà cung cấp có ưu đãi miễn phí — thông qua một endpoint duy nhất. Claude Code, Codex, Cursor, Cline, Copilot & Antigravity kết nối với Claude / GPT / Gemini MIỄN PHÍ cùng cơ chế tự động chuyển dự phòng. Tính năng nén xếp tầng RTK + Caveman tiết kiệm 15–95% token (~89% trung bình) — không bao giờ chạm giới hạn. 412 nhà cung cấp AI · hơn 130 nhà cung cấp có ưu đãi miễn phí · 22 chiến lược định tuyến · bắt đầu với $0. ~11,7B token miễn phí mỗi tháng khi cộng mọi dòng trong danh mục, bao gồm cả ưu đãi đã kết thúc; ~111M mỗi tháng khi tính mỗi hạn mức dùng chung một lần."/>
 
 </div>
 
-🌐 **Available in:** 🇺🇸 [English](README.md) | 🇧🇷 [Português (Brasil)](docs/i18n/pt-BR/README.md) | 🇪🇸 [Español](docs/i18n/es/README.md) | 🇫🇷 [Français](docs/i18n/fr/README.md) | 🇮🇹 [Italiano](docs/i18n/it/README.md) | 🇷🇺 [Русский](docs/i18n/ru/README.md) | 🇨🇳 [中文 (简体)](docs/i18n/zh-CN/README.md) | 🇩🇪 [Deutsch](docs/i18n/de/README.md) | 🇮🇳 [हिन्दी](docs/i18n/in/README.md) | 🇹🇭 [ไทย](docs/i18n/th/README.md) | 🇺🇦 [Українська](docs/i18n/uk-UA/README.md) | 🇸🇦 [العربية](docs/i18n/ar/README.md) | 🇯🇵 [日本語](docs/i18n/ja/README.md) | 🇻🇳 [Tiếng Việt](docs/i18n/vi/README.md) | 🇧🇬 [Български](docs/i18n/bg/README.md) | 🇩🇰 [Dansk](docs/i18n/da/README.md) | 🇫🇮 [Suomi](docs/i18n/fi/README.md) | 🇮🇱 [עברית](docs/i18n/he/README.md) | 🇭🇺 [Magyar](docs/i18n/hu/README.md) | 🇮🇩 [Bahasa Indonesia](docs/i18n/id/README.md) | 🇰🇷 [한국어](docs/i18n/ko/README.md) | 🇲🇾 [Bahasa Melayu](docs/i18n/ms/README.md) | 🇳🇱 [Nederlands](docs/i18n/nl/README.md) | 🇳🇴 [Norsk](docs/i18n/no/README.md) | 🇵🇹 [Português (Portugal)](docs/i18n/pt/README.md) | 🇷🇴 [Română](docs/i18n/ro/README.md) | 🇵🇱 [Polski](docs/i18n/pl/README.md) | 🇸🇰 [Slovenčina](docs/i18n/sk/README.md) | 🇸🇪 [Svenska](docs/i18n/sv/README.md) | 🇵🇭 [Filipino](docs/i18n/phi/README.md) | 🇨🇿 [Čeština](docs/i18n/cs/README.md)
-
----
-
-## 🖼️ Main Dashboard
-
+<a id="free-tokens"></a>
 <div align="center">
-  <img src="./docs/screenshots/MainOmniRoute.png" alt="OmniRoute Dashboard" width="800"/>
+
+## ~11,7B\* Token Miễn phí / Tháng Trên Các Gói Miễn phí Của Bên Thứ ba
+
 </div>
 
----
+> **Mọi thứ ở đây đều miễn phí. Không có tường phí.**<br/>
+> ★ [Thích dự án? Hãy đánh sao cho chúng tôi trên GitHub](https://github.com/cheaper-inference/OmniRoute)
 
-## 📸 Dashboard Preview
+Các danh mục khác thu phí từ 19 USD mỗi năm đến 49 USD cho quyền truy cập trọn đời vào dữ liệu trực tiếp. Ở đây mọi thứ đều miễn phí. <sub>Giá được kiểm tra vào 2026-11-18.</sub>
 
-<details>
-<summary><b>Click to see dashboard screenshots</b></summary>
-
-| Page           | Screenshot                                        |
-| -------------- | ------------------------------------------------- |
-| **Providers**  | ![Providers](docs/screenshots/01-providers.png)   |
-| **Combos**     | ![Combos](docs/screenshots/02-combos.png)         |
-| **Analytics**  | ![Analytics](docs/screenshots/03-analytics.png)   |
-| **Health**     | ![Health](docs/screenshots/04-health.png)         |
-| **Translator** | ![Translator](docs/screenshots/05-translator.png) |
-| **Settings**   | ![Settings](docs/screenshots/06-settings.png)     |
-| **CLI Tools**  | ![CLI Tools](docs/screenshots/07-cli-tools.png)   |
-| **Usage Logs** | ![Usage](docs/screenshots/08-usage.png)           |
-| **Endpoints**  | ![Endpoints](docs/screenshots/09-endpoint.png)    |
-
-</details>
-
----
-
-### 🤖 Free AI Provider for your favorite coding agents
-
-_Connect any AI-powered IDE or CLI tool through OmniRoute — free API gateway for unlimited coding._
-
-  <table>
-    <tr>
-      <td align="center" width="110">
-        <a href="https://github.com/openclaw/openclaw">
-          <img src="./public/providers/openclaw.png" alt="OpenClaw" width="48"/><br/>
-          <b>OpenClaw</b>
-        </a><br/>
-        <sub>⭐ 205K</sub>
-      </td>
-      <td align="center" width="110">
-        <a href="https://github.com/HKUDS/nanobot">
-          <img src="./public/providers/nanobot.png" alt="NanoBot" width="48"/><br/>
-          <b>NanoBot</b>
-        </a><br/>
-        <sub>⭐ 20.9K</sub>
-      </td>
-      <td align="center" width="110">
-        <a href="https://github.com/sipeed/picoclaw">
-          <img src="./public/providers/picoclaw.jpg" alt="PicoClaw" width="48"/><br/>
-          <b>PicoClaw</b>
-        </a><br/>
-        <sub>⭐ 14.6K</sub>
-      </td>
-      <td align="center" width="110">
-        <a href="https://github.com/zeroclaw-labs/zeroclaw">
-          <img src="./public/providers/zeroclaw.png" alt="ZeroClaw" width="48"/><br/>
-          <b>ZeroClaw</b>
-        </a><br/>
-        <sub>⭐ 9.9K</sub>
-      </td>
-      <td align="center" width="110">
-        <a href="https://github.com/nearai/ironclaw">
-          <img src="./public/providers/ironclaw.png" alt="IronClaw" width="48"/><br/>
-          <b>IronClaw</b>
-        </a><br/>
-        <sub>⭐ 2.1K</sub>
-      </td>
-    </tr>
-    <tr>
-      <td align="center" width="110">
-        <a href="https://github.com/anomalyco/opencode">
-          <img src="./public/providers/opencode.svg" alt="OpenCode" width="48"/><br/>
-          <b>OpenCode</b>
-        </a><br/>
-        <sub>⭐ 106K</sub>
-      </td>
-      <td align="center" width="110">
-        <a href="https://github.com/openai/codex">
-          <img src="./public/providers/codex.png" alt="Codex CLI" width="48"/><br/>
-          <b>Codex CLI</b>
-        </a><br/>
-        <sub>⭐ 60.8K</sub>
-      </td>
-      <td align="center" width="110">
-        <a href="https://github.com/anthropics/claude-code">
-          <img src="./public/providers/claude.png" alt="Claude Code" width="48"/><br/>
-          <b>Claude Code</b>
-        </a><br/>
-        <sub>⭐ 67.3K</sub>
-      </td>
-      <td align="center" width="110">
-        <a href="https://github.com/google-gemini/gemini-cli">
-          <img src="./public/providers/gemini-cli.png" alt="Gemini CLI" width="48"/><br/>
-          <b>Gemini CLI</b>
-        </a><br/>
-        <sub>⭐ 94.7K</sub>
-      </td>
-      <td align="center" width="110">
-        <a href="https://github.com/Kilo-Org/kilocode">
-          <img src="./public/providers/kilocode.png" alt="Kilo Code" width="48"/><br/>
-          <b>Kilo Code</b>
-        </a><br/>
-        <sub>⭐ 15.5K</sub>
-      </td>
-    </tr>
-  </table>
-
-<sub>📡 All agents connect via <code>http://localhost:20128/v1</code> or <code>http://cloud.omniroute.online/v1</code> — one config, unlimited models and quota</sub>
-
----
-
-## 🤔 Why OmniRoute?
-
-**Stop wasting money and hitting limits:**
-
-- <img src="https://img.shields.io/badge/✗-e74c3c?style=flat-square" height="16"/> Subscription quota expires unused every month
-- <img src="https://img.shields.io/badge/✗-e74c3c?style=flat-square" height="16"/> Rate limits stop you mid-coding
-- <img src="https://img.shields.io/badge/✗-e74c3c?style=flat-square" height="16"/> Expensive APIs ($20-50/month per provider)
-- <img src="https://img.shields.io/badge/✗-e74c3c?style=flat-square" height="16"/> Manual switching between providers
-
-**OmniRoute solves this:**
-
-- ✅ **Maximize subscriptions** - Track quota, use every bit before reset
-- ✅ **Auto fallback** - Subscription → API Key → Cheap → Free, zero downtime
-- ✅ **Multi-account** - Round-robin between accounts per provider
-- ✅ **Universal** - Works with Claude Code, Codex, Gemini CLI, Cursor, Cline, OpenClaw, any CLI tool
-
----
-
-## 📧 Support
-
-> 💬 **Join our community!** [WhatsApp Group](https://chat.whatsapp.com/JI7cDQ1GyaiDHhVBpLxf8b?mode=gi_t) — Get help, share tips, and stay updated.
-
-- **Website**: [omniroute.online](https://omniroute.online)
-- **GitHub**: [github.com/diegosouzapw/OmniRoute](https://github.com/diegosouzapw/OmniRoute)
-- **Issues**: [github.com/diegosouzapw/OmniRoute/issues](https://github.com/diegosouzapw/OmniRoute/issues)
-- **WhatsApp**: [Community Group](https://chat.whatsapp.com/JI7cDQ1GyaiDHhVBpLxf8b?mode=gi_t)
-- **Contributing**: See [CONTRIBUTING.md](CONTRIBUTING.md), open a PR, or pick a `good first issue`
-- **Original Project**: [9router by decolua](https://github.com/decolua/9router)
-
-### 🐛 Reporting a Bug?
-
-When opening an issue, please run the system-info command and attach the generated file:
-
-```bash
-npm run system-info
-```
-
-This generates a `system-info.txt` with your Node.js version, OmniRoute version, OS details, installed CLI tools (qoder, gemini, claude, codex, antigravity, droid, etc.), Docker/PM2 status, and system packages — everything we need to reproduce your issue quickly. Attach the file directly to your GitHub issue.
-
----
-
-## 🔄 How It Works
-
-```
-┌─────────────┐
-│  Your CLI   │  (Claude Code, Codex, Gemini CLI, OpenClaw, Cursor, Cline...)
-│   Tool      │
-└──────┬──────┘
-       │ http://localhost:20128/v1
-       ↓
-┌─────────────────────────────────────────┐
-│           OmniRoute (Smart Router)        │
-│  • Format translation (OpenAI ↔ Claude) │
-│  • Quota tracking + Embeddings + Images │
-│  • Auto token refresh                   │
-└──────┬──────────────────────────────────┘
-       │
-       ├─→ [Tier 1: SUBSCRIPTION] Claude Code, Codex, Gemini CLI
-       │   ↓ quota exhausted
-       ├─→ [Tier 2: API KEY] DeepSeek, Groq, xAI, Mistral, NVIDIA NIM, etc.
-       │   ↓ budget limit
-       ├─→ [Tier 3: CHEAP] GLM ($0.6/1M), MiniMax ($0.2/1M)
-       │   ↓ budget limit
-       └─→ [Tier 4: FREE] Qoder, Qwen, Kiro (unlimited)
-
-Result: Never stop coding, minimal cost
-```
-
----
-
-## 🎯 What OmniRoute Solves — 30 Real Pain Points & Use Cases
-
-> **Every developer using AI tools faces these problems daily.** OmniRoute was built to solve them all — from cost overruns to regional blocks, from broken OAuth flows to protocol operations and enterprise observability.
-
-<details>
-<summary><b>💸 1. "I pay for an expensive subscription but still get interrupted by limits"</b></summary>
-
-Developers pay $20–200/month for Claude Pro, Codex Pro, or GitHub Copilot. Even paying, quota has a ceiling — 5h of usage, weekly limits, or per-minute rate limits. Mid-coding session, the provider stops responding and the developer loses flow and productivity.
-
-**How OmniRoute solves it:**
-
-- **Smart 4-Tier Fallback** — If subscription quota runs out, automatically redirects to API Key → Cheap → Free with zero manual intervention
-- **Provider Limits Tracking** — Cached quota snapshots refresh on a server-side schedule (default `PROVIDER_LIMITS_SYNC_INTERVAL_MINUTES=70`) with manual refresh available in the UI
-- **Multi-Account Support** — Multiple accounts per provider with auto round-robin — when one runs out, switches to the next
-- **Custom Combos** — Customizable fallback chains with 9 balancing strategies (priority, weighted, fill-first, round-robin, P2C, random, least-used, cost-optimized, strict-random)
-- **Codex Business Quotas** — Business/Team workspace quota monitoring directly in the dashboard
-
-</details>
-
-<details>
-<summary><b>🔌 2. "I need to use multiple providers but each has a different API"</b></summary>
-
-OpenAI uses one format, Claude (Anthropic) uses another, Gemini yet another. If a dev wants to test models from different providers or fallback between them, they need to reconfigure SDKs, change endpoints, deal with incompatible formats. Custom providers (FriendLI, NIM) have non-standard model endpoints.
-
-**How OmniRoute solves it:**
-
-- **Unified Endpoint** — A single `http://localhost:20128/v1` serves as proxy for all 60+ providers
-- **Format Translation** — Automatic and transparent: OpenAI ↔ Claude ↔ Gemini ↔ Responses API
-- **Response Sanitization** — Strips non-standard fields (`x_groq`, `usage_breakdown`, `service_tier`) that break OpenAI SDK v1.83+
-- **Role Normalization** — Converts `developer` → `system` for non-OpenAI providers; `system` → `user` for GLM/ERNIE
-- **Think Tag Extraction** — Extracts `<think>` blocks from models like DeepSeek R1 into standardized `reasoning_content`
-- **Structured Output for Gemini** — `json_schema` → `responseMimeType`/`responseSchema` automatic conversion
-- **`stream` defaults to `false`** — Aligns with OpenAI spec, avoiding unexpected SSE in Python/Rust/Go SDKs
-
-</details>
-
-<details>
-<summary><b>🌐 3. "My AI provider blocks my region/country"</b></summary>
-
-Providers like OpenAI/Codex block access from certain geographic regions. Users get errors like `unsupported_country_region_territory` during OAuth and API connections. This is especially frustrating for developers from developing countries.
-
-**How OmniRoute solves it:**
-
-- **3-Level Proxy Config** — Configurable proxy at 3 levels: global (all traffic), per-provider (one provider only), and per-connection/key
-- **Color-Coded Proxy Badges** — Visual indicators: 🟢 global proxy, 🟡 provider proxy, 🔵 connection proxy, always showing the IP
-- **OAuth Token Exchange Through Proxy** — OAuth flow also goes through the proxy, solving `unsupported_country_region_territory`
-- **Connection Tests via Proxy** — Connection tests use the configured proxy (no more direct bypass)
-- **SOCKS5 Support** — Full SOCKS5 proxy support for outbound routing
-- **TLS Fingerprint Spoofing** — Browser-like TLS fingerprint via `wreq-js` to bypass bot detection
-- **🔏 CLI Fingerprint Matching** — Reorders headers and body fields to match native CLI binary signatures, drastically reducing account flagging risk. The proxy IP is preserved — you get both stealth **and** IP masking simultaneously
-
-</details>
-
-<details>
-<summary><b>🆓 4. "I want to use AI for coding but I have no money"</b></summary>
-
-Not everyone can pay $20–200/month for AI subscriptions. Students, devs from emerging countries, hobbyists, and freelancers need access to quality models at zero cost.
-
-**How OmniRoute solves it:**
-
-- **Free Tier Providers Built-in** — Native support for 100% free providers: Qoder (5 unlimited models via OAuth: kimi-k2-thinking, qwen3-coder-plus, deepseek-r1, minimax-m2, kimi-k2), Qwen (4 unlimited models: qwen3-coder-plus, qwen3-coder-flash, qwen3-coder-next, vision-model), Kiro (Claude + AWS Builder ID for free), Gemini CLI (180K tokens/month free)
-- **Ollama Cloud** — Cloud-hosted Ollama models at `api.ollama.com` with free "Light usage" tier; use `ollamacloud/<model>` prefix
-- **Free-Only Combos** — Chain `gc/gemini-3-flash → if/kimi-k2-thinking → qw/qwen3-coder-plus` = $0/month with zero downtime
-- **NVIDIA NIM Free Access** — ~40 RPM dev-forever free access to 70+ models at build.nvidia.com (transitioning from credits to pure rate limits)
-- **Cost Optimized Strategy** — Routing strategy that automatically chooses the cheapest available provider
-
-</details>
-
-<details>
-<summary><b>🔒 5. "I need to protect my AI gateway from unauthorized access"</b></summary>
-
-When exposing an AI gateway to the network (LAN, VPS, Docker), anyone with the address can consume the developer's tokens/quota. Without protection, APIs are vulnerable to misuse, prompt injection, and abuse.
-
-**How OmniRoute solves it:**
-
-- **API Key Management** — Generation, rotation, and scoping per provider with a dedicated `/dashboard/api-manager` page
-- **Model-Level Permissions** — Restrict API keys to specific models (`openai/*`, wildcard patterns), with Allow All/Restrict toggle
-- **API Endpoint Protection** — Require a key for `/v1/models` and block specific providers from the listing
-- **Auth Guard + CSRF Protection** — All dashboard routes protected with `withAuth` middleware + CSRF tokens
-- **Rate Limiter** — Per-IP rate limiting with configurable windows
-- **IP Filtering** — Allowlist/blocklist for access control
-- **Prompt Injection Guard** — Sanitization against malicious prompt patterns
-- **AES-256-GCM Encryption** — Credentials encrypted at rest
-
-</details>
-
-<details>
-<summary><b>🛑 6. "My provider went down and I lost my coding flow"</b></summary>
-
-AI providers can become unstable, return 5xx errors, or hit temporary rate limits. If a dev depends on a single provider, they're interrupted. Without circuit breakers, repeated retries can crash the application.
-
-**How OmniRoute solves it:**
-
-- **Circuit Breaker per-model** — Auto-open/close with configurable thresholds and cooldown (Closed/Open/Half-Open), scoped per-model to avoid cascading blocks
-- **Exponential Backoff** — Progressive retry delays
-- **Anti-Thundering Herd** — Mutex + semaphore protection against concurrent retry storms
-- **Combo Fallback Chains** — If the primary provider fails, automatically falls through the chain with no intervention
-- **Combo Circuit Breaker** — Auto-disables failing providers within a combo chain
-- **Health Dashboard** — Uptime monitoring, circuit breaker states, lockouts, cache stats, p50/p95/p99 latency
-
-</details>
-
-<details>
-<summary><b>🔧 7. "Configuring each AI tool is tedious and repetitive"</b></summary>
-
-Developers use Cursor, Claude Code, Codex CLI, OpenClaw, Gemini CLI, Kilo Code... Each tool needs a different config (API endpoint, key, model). Reconfiguring when switching providers or models is a waste of time.
-
-**How OmniRoute solves it:**
-
-- **CLI Tools Dashboard** — Dedicated page with one-click setup for Claude Code, Codex CLI, OpenClaw, Kilo Code, Antigravity, Cline
-- **GitHub Copilot Config Generator** — Generates `chatLanguageModels.json` for VS Code with bulk model selection
-- **Onboarding Wizard** — Guided 4-step setup for first-time users
-- **One endpoint, all models** — Configure `http://localhost:20128/v1` once, access 60+ providers
-
-</details>
-
-<details>
-<summary><b>🔑 8. "Managing OAuth tokens from multiple providers is hell"</b></summary>
-
-Claude Code, Codex, Gemini CLI, Copilot — all use OAuth 2.0 with expiring tokens. Developers need to re-authenticate constantly, deal with `client_secret is missing`, `redirect_uri_mismatch`, and failures on remote servers. OAuth on LAN/VPS is particularly problematic.
-
-**How OmniRoute solves it:**
-
-- **Auto Token Refresh** — OAuth tokens refresh in background before expiration
-- **OAuth 2.0 (PKCE) Built-in** — Automatic flow for Claude Code, Codex, Gemini CLI, Copilot, Kiro, Qwen, Qoder
-- **Multi-Account OAuth** — Multiple accounts per provider via JWT/ID token extraction
-- **OAuth LAN/Remote Fix** — Private IP detection for `redirect_uri` + manual URL mode for remote servers
-- **OAuth Behind Nginx** — Uses `window.location.origin` for reverse proxy compatibility
-- **Remote OAuth Guide** — Step-by-step guide for Google Cloud credentials on VPS/Docker
-
-</details>
-
-<details>
-<summary><b>📊 9. "I don't know how much I'm spending or where"</b></summary>
-
-Developers use multiple paid providers but have no unified view of spending. Each provider has its own billing dashboard, but there's no consolidated view. Unexpected costs can pile up.
-
-**How OmniRoute solves it:**
-
-- **Cost Analytics Dashboard** — Per-token cost tracking and budget management per provider
-- **Budget Limits per Tier** — Spending ceiling per tier that triggers automatic fallback
-- **Per-Model Pricing Configuration** — Configurable prices per model
-- **Usage Statistics Per API Key** — Request count and last-used timestamp per key
-- **Analytics Dashboard** — Stat cards, model usage chart, provider table with success rates and latency
-
-</details>
-
-<details>
-<summary><b>🐛 10. "I can't diagnose errors and problems in AI calls"</b></summary>
-
-When a call fails, the dev doesn't know if it was a rate limit, expired token, wrong format, or provider error. Fragmented logs across different terminals. Without observability, debugging is trial-and-error.
-
-**How OmniRoute solves it:**
-
-- **Unified Logs Dashboard** — 4 tabs: Request Logs, Proxy Logs, Audit Logs, Console
-- **Console Log Viewer** — Real-time terminal-style viewer with color-coded levels, auto-scroll, search, filter
-- **SQLite Proxy Logs** — Persistent logs that survive server restarts
-- **Translator Playground** — 4 debugging modes: Playground (format translation), Chat Tester (round-trip), Test Bench (batch), Live Monitor (real-time)
-- **Request Telemetry** — p50/p95/p99 latency + X-Request-Id tracing
-- **File-Based Logging with Rotation** — App logs rotate by size, retention days, and archive count; call log artifacts rotate by retention days and file count
-- **System Info Report** — `npm run system-info` generates `system-info.txt` with your full environment (Node version, OmniRoute version, OS, CLI tools, Docker/PM2 status). Attach it when reporting issues for instant triage.
-
-</details>
-
-<details>
-<summary><b>🏗️ 11. "Deploying and maintaining the gateway is complex"</b></summary>
-
-Installing, configuring, and maintaining an AI proxy across different environments (local, VPS, Docker, cloud) is labor-intensive. Problems like hardcoded paths, `EACCES` on directories, port conflicts, and cross-platform builds add friction.
-
-**How OmniRoute solves it:**
-
-- **npm global install** — `npm install -g omniroute && omniroute` — done
-- **Docker Multi-Platform** — AMD64 + ARM64 native (Apple Silicon, AWS Graviton, Raspberry Pi)
-- **Docker Compose Profiles** — `base` (no CLI tools) and `cli` (with Claude Code, Codex, OpenClaw)
-- **Electron Desktop App** — Native app for Windows/macOS/Linux with system tray, auto-start, offline mode
-- **Split-Port Mode** — API and Dashboard on separate ports for advanced scenarios (reverse proxy, container networking)
-- **Cloud Sync** — Config synchronization across devices via Cloudflare Workers
-- **DB Backups** — Automatic backup, restore, export and import of all settings, with `DISABLE_SQLITE_AUTO_BACKUP` for externally managed backups
-
-</details>
-
-<details>
-<summary><b>🌍 12. "The interface is English-only and my team doesn't speak English"</b></summary>
-
-Teams in non-English-speaking countries, especially in Latin America, Asia, and Europe, struggle with English-only interfaces. Language barriers reduce adoption and increase configuration errors.
-
-**How OmniRoute solves it:**
-
-- **Dashboard i18n — 30 Languages** — All 500+ keys translated including Arabic, Bulgarian, Danish, German, Spanish, Finnish, French, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Dutch, Norwegian, Polish, Portuguese (PT/BR), Romanian, Russian, Slovak, Swedish, Thai, Ukrainian, Vietnamese, Chinese, Filipino, English
-- **RTL Support** — Right-to-left support for Arabic and Hebrew
-- **Multi-Language READMEs** — 30 complete documentation translations
-- **Language Selector** — Globe icon in header for real-time switching
-
-</details>
-
-<details>
-<summary><b>🔄 13. "I need more than chat — I need embeddings, images, audio"</b></summary>
-
-AI isn't just chat completion. Devs need to generate images, transcribe audio, create embeddings for RAG, rerank documents, and moderate content. Each API has a different endpoint and format.
-
-**How OmniRoute solves it:**
-
-- **Embeddings** — `/v1/embeddings` with 6 providers and 9+ models
-- **Image Generation** — `/v1/images/generations` with 10 providers and 20+ models (OpenAI, xAI, Together, Fireworks, Nebius, Hyperbolic, NanoBanana, Antigravity, SD WebUI, ComfyUI)
-- **Text-to-Video** — `/v1/videos/generations` — ComfyUI (AnimateDiff, SVD) and SD WebUI
-- **Text-to-Music** — `/v1/music/generations` — ComfyUI (Stable Audio Open, MusicGen)
-- **Audio Transcription** — `/v1/audio/transcriptions` — Whisper + Nvidia NIM, HuggingFace, Qwen3
-- **Text-to-Speech** — `/v1/audio/speech` — ElevenLabs, Nvidia NIM, HuggingFace, Coqui, Tortoise, Qwen3, **Inworld**, **Cartesia**, **PlayHT**, + existing providers
-- **Moderations** — `/v1/moderations` — Content safety checks
-- **Reranking** — `/v1/rerank` — Document relevance reranking
-- **Responses API** — Full `/v1/responses` support for Codex
-
-</details>
-
-<details>
-<summary><b>🧪 14. "I have no way to test and compare quality across models"</b></summary>
-
-Developers want to know which model is best for their use case — code, translation, reasoning — but comparing manually is slow. No integrated eval tools exist.
-
-**How OmniRoute solves it:**
-
-- **LLM Evaluations** — Golden set testing with 10 pre-loaded cases covering greetings, math, geography, code generation, JSON compliance, translation, markdown, safety refusal
-- **4 Match Strategies** — `exact`, `contains`, `regex`, `custom` (JS function)
-- **Translator Playground Test Bench** — Batch testing with multiple inputs and expected outputs, cross-provider comparison
-- **Chat Tester** — Full round-trip with visual response rendering
-- **Live Monitor** — Real-time stream of all requests flowing through the proxy
-
-</details>
-
-<details>
-<summary><b>📈 15. "I need to scale without losing performance"</b></summary>
-
-As request volume grows, without caching the same questions generate duplicate costs. Without idempotency, duplicate requests waste processing. Per-provider rate limits must be respected.
-
-**How OmniRoute solves it:**
-
-- **Semantic Cache** — Two-tier cache (signature + semantic) reduces cost and latency
-- **Request Idempotency** — 5s deduplication window for identical requests
-- **Rate Limit Detection** — Per-provider RPM, min gap, and max concurrent tracking
-- **Editable Rate Limits** — Configurable defaults in Settings → Resilience with persistence
-- **API Key Validation Cache** — 3-tier cache for production performance
-- **Health Dashboard with Telemetry** — p50/p95/p99 latency, cache stats, uptime
-
-</details>
-
-<details>
-<summary><b>🤖 16. "I want to control model behavior globally"</b></summary>
-
-Developers who want all responses in a specific language, with a specific tone, or want to limit reasoning tokens. Configuring this in every tool/request is impractical.
-
-**How OmniRoute solves it:**
-
-- **System Prompt Injection** — Global prompt applied to all requests
-- **Thinking Budget Validation** — Reasoning token allocation control per request (passthrough, auto, custom, adaptive)
-- **9 Routing Strategies** — Global strategies that determine how requests are distributed
-- **Wildcard Router** — `provider/*` patterns route dynamically to any provider
-- **Combo Enable/Disable Toggle** — Toggle combos directly from the dashboard
-- **Provider Toggle** — Enable/disable all connections for a provider with one click
-- **Blocked Providers** — Exclude specific providers from `/v1/models` listing
-
-</details>
-
-<details>
-<summary><b>🧰 17. "I need MCP tools as first-class product capabilities"</b></summary>
-
-Many AI gateways expose MCP only as a hidden implementation detail. Teams need a visible, manageable operation layer.
-
-**How OmniRoute solves it:**
-
-- MCP appears in the dashboard navigation and endpoint protocol tab
-- Dedicated MCP management page with process, tools, scopes, and audit
-- Built-in quick-start for `omniroute --mcp` and client onboarding
-
-</details>
-
-<details>
-<summary><b>🧠 18. "I need A2A orchestration with sync + stream task paths"</b></summary>
-
-Agent workflows need both direct replies and long-running streamed execution with lifecycle control.
-
-**How OmniRoute solves it:**
-
-- A2A JSON-RPC endpoint (`POST /a2a`) with `message/send` and `message/stream`
-- SSE streaming with terminal state propagation
-- Task lifecycle APIs for `tasks/get` and `tasks/cancel`
-
-</details>
-
-<details>
-<summary><b>🛰️ 19. "I need real MCP process health, not guessed status"</b></summary>
-
-Operational teams need to know if MCP is actually alive, not just whether an API is reachable.
-
-**How OmniRoute solves it:**
-
-- Runtime heartbeat file with PID, timestamps, transport, tool count, and scope mode
-- MCP status API combining heartbeat + recent activity
-- UI status cards for process/uptime/heartbeat freshness
-
-</details>
-
-<details>
-<summary><b>📋 20. "I need auditable MCP tool execution"</b></summary>
-
-When tools mutate config or trigger ops actions, teams need forensic traceability.
-
-**How OmniRoute solves it:**
-
-- SQLite-backed audit logging for MCP tool calls
-- Filters by tool, success/failure, API key, and pagination
-- Dashboard audit table + stats endpoints for automation
-
-</details>
-
-<details>
-<summary><b>🔐 21. "I need scoped MCP permissions per integration"</b></summary>
-
-Different clients should have least-privilege access to tool categories.
-
-**How OmniRoute solves it:**
-
-- 10 granular MCP scopes for controlled tool access
-- Scope enforcement and visibility in MCP management UI
-- Safe default posture for operational tooling
-
-</details>
-
-<details>
-<summary><b>⚙️ 22. "I need operational controls without redeploying"</b></summary>
-
-Teams need quick runtime changes during incidents or cost events.
-
-**How OmniRoute solves it:**
-
-- Switch combo activation directly from MCP dashboard
-- Apply resilience profiles from pre-defined policy packs
-- Reset circuit breaker state from the same operations panel
-
-</details>
-
-<details>
-<summary><b>🔄 23. "I need live A2A task lifecycle visibility and cancellation"</b></summary>
-
-Without lifecycle visibility, task incidents become hard to triage.
-
-**How OmniRoute solves it:**
-
-- Task listing/filtering by state/skill with pagination
-- Drill-down on task metadata, events, and artifacts
-- Task cancellation endpoint and UI action with confirmation
-
-</details>
-
-<details>
-<summary><b>🌊 24. "I need active stream metrics for A2A load"</b></summary>
-
-Streaming workflows require operational insight into concurrency and live connections.
-
-**How OmniRoute solves it:**
-
-- Active stream counters integrated into A2A status
-- Last task timestamp and per-state counts
-- A2A dashboard cards for real-time ops monitoring
-
-</details>
-
-<details>
-<summary><b>🪪 25. "I need standard agent discovery for clients"</b></summary>
-
-External clients and orchestrators need machine-readable metadata for onboarding.
-
-**How OmniRoute solves it:**
-
-- Agent Card exposed at `/.well-known/agent.json`
-- Capabilities and skills shown in management UI
-- A2A status API includes discovery metadata for automation
-
-</details>
-
-<details>
-<summary><b>🧭 26. "I need protocol discoverability in the product UX"</b></summary>
-
-If users cannot discover protocol surfaces, adoption and support quality drop.
-
-**How OmniRoute solves it:**
-
-- Consolidated **Endpoints** page with tabs for Proxy, MCP, A2A, and API Endpoints
-- Inline service status toggles (Online/Offline) for MCP and A2A
-- Links from overview to dedicated management tabs
-
-</details>
-
-<details>
-<summary><b>🧪 27. "I need end-to-end protocol validation with real clients"</b></summary>
-
-Mock tests are not enough to validate protocol compatibility before release.
-
-**How OmniRoute solves it:**
-
-- E2E suite that boots app and uses real MCP SDK client transport
-- A2A client tests for discovery, send, stream, get, and cancel flows
-- Cross-check assertions against MCP audit and A2A tasks APIs
-
-</details>
-
-<details>
-<summary><b>📡 28. "I need unified observability across all interfaces"</b></summary>
-
-Splitting observability by protocol creates blind spots and longer MTTR.
-
-**How OmniRoute solves it:**
-
-- Unified dashboards/logs/analytics in one product
-- Health + audit + request telemetry across OpenAI, MCP, and A2A layers
-- Operational APIs for status and automation
-
-</details>
-
-<details>
-<summary><b>💼 29. "I need one runtime for proxy + tools + agent orchestration"</b></summary>
-
-Running many separate services increases operational cost and failure modes.
-
-**How OmniRoute solves it:**
-
-- OpenAI-compatible proxy, MCP server, and A2A server in one stack
-- Shared auth, resilience, data store, and observability
-- Consistent policy model across all interaction surfaces
-
-</details>
-
-<details>
-<summary><b>🚀 30. "I need to ship agentic workflows without glue-code sprawl"</b></summary>
-
-Teams lose velocity when stitching multiple ad-hoc services and scripts.
-
-**How OmniRoute solves it:**
-
-- Unified endpoint strategy for clients and agents
-- Built-in protocol management UIs and smoke validation paths
-- Production-ready foundations (security, logging, resilience, backup)
-
-</details>
-
-### Example Playbooks (Integrated Use Cases)
-
-**Playbook A: Maximize paid subscription + cheap backup**
-
-```txt
-Combo: "maximize-claude"
-  1. cc/claude-opus-4-6
-  2. glm/glm-4.7
-  3. if/kimi-k2-thinking
-
-Monthly cost: $20 + small backup spend
-Outcome: higher quality, near-zero interruption
-```
-
-**Playbook B: Zero-cost coding stack**
-
-```txt
-Combo: "free-forever"
-  1. gc/gemini-3-flash
-  2. if/kimi-k2-thinking
-  3. qw/qwen3-coder-plus
-
-Monthly cost: $0
-Outcome: stable free coding workflow
-```
-
-**Playbook C: 24/7 always-on fallback chain**
-
-```txt
-Combo: "always-on"
-  1. cc/claude-opus-4-6
-  2. cx/gpt-5.2-codex
-  3. glm/glm-4.7
-  4. minimax/MiniMax-M2.1
-  5. if/kimi-k2-thinking
-
-Outcome: deep fallback depth for deadline-critical workloads
-```
-
-**Playbook D: Agent ops with MCP + A2A**
-
-```txt
-1) Start MCP transport (`omniroute --mcp`) for tool-driven operations
-2) Run A2A tasks via `message/send` and `message/stream`
-3) Observe via /dashboard/endpoint (MCP and A2A tabs)
-4) Toggle services via inline status controls
-```
-
----
-
-## 🆓 Start Free — Zero Configuration Cost
-
-> Setup AI coding in minutes at **$0/month**. Connect these free accounts and use the built-in **Free Stack** combo.
-
-| Step | Action                                             | Providers Unlocked                                                 |
-| ---- | -------------------------------------------------- | ------------------------------------------------------------------ |
-| 1    | Connect **Kiro** (AWS Builder ID OAuth)            | Claude Sonnet 4.5, Haiku 4.5 — **unlimited**                       |
-| 2    | Connect **Qoder** (Google OAuth)                   | kimi-k2-thinking, qwen3-coder-plus, deepseek-r1... — **unlimited** |
-| 3    | Connect **Qwen** (Device Code)                     | qwen3-coder-plus, qwen3-coder-flash... — **unlimited**             |
-| 4    | Connect **Gemini CLI** (Google OAuth)              | gemini-3-flash, gemini-2.5-pro — **180K/mo free**                  |
-| 5    | `/dashboard/combos` → **Free Stack ($0)** template | Round-robin all free providers automatically                       |
-
-**Point any IDE/CLI to:** `http://localhost:20128/v1` · API Key: `any-string` · Done.
-
-> **Optional extra coverage (also free):** Groq API key (30 RPM free), NVIDIA NIM (40 RPM free, 70+ models), Cerebras (1M tok/day), LongCat API key (50M tokens/day!), Cloudflare Workers AI (10K Neurons/day, 50+ models).
-
-## Bắt đầu nhanh
-
-### 1) Install and run
-
-```bash
-npm install -g omniroute
-omniroute
-```
-
-> **pnpm users:** Run `pnpm approve-builds -g` after install to enable native build scripts required by `better-sqlite3` and `@swc/core`:
+> **Sử dụng tài khoản nhà cung cấp của riêng bạn.** Đây là các gói miễn phí của bên thứ ba, không phải khoản cấp token từ OmniRoute. Hãy đăng ký, lấy thông tin xác thực ở nơi nhà cung cấp yêu cầu và kết nối những nhà cung cấp bạn có thể sử dụng. Mỗi nhà cung cấp tự đặt giới hạn, khả năng cung cấp và điều khoản riêng.
 >
-> ```bash
-> pnpm install -g omniroute
-> pnpm approve-builds -g   # Select all packages → approve
-> omniroute
-> ```
+> Việc tự xếp chồng các gói miễn phí đồng nghĩa với hàng chục SDK, hàng chục giới hạn tốc độ và không có cách rõ ràng để biết bạn còn lại bao nhiêu. OmniRoute duy trì 296 dòng danh mục có quyền truy cập miễn phí và tính toán con số thực từ 26 pool có hạn mức được công bố, trong đó mỗi pool dùng chung chỉ được tính một lần. Các hạn mức chỉ mở sau khi kiểm tra danh tính theo khu vực (hiện tại là ModelScope) được hiển thị riêng, +~7M sau xác minh danh tính theo khu vực và không bao giờ được cộng vào con số thực. Phần còn lại được hiển thị trên bảng điều khiển (`/dashboard/free-tiers`).
 
-Dashboard opens at `http://localhost:20128` and API base URL is `http://localhost:20128/v1`.
+<img src="./docs/diagrams/free-tier-budget.svg" width="100%" alt="Thẻ ngân sách gói miễn phí của OmniRoute. ~11,7B token miễn phí mỗi tháng khi cộng mọi dòng trong danh mục, bao gồm cả ưu đãi đã kết thúc; ~111M mỗi tháng khi tính mỗi hạn mức dùng chung một lần. 26 pool có hạn mức được công bố và 296 dòng danh mục có quyền truy cập miễn phí thông qua một endpoint duy nhất, danh mục được kiểm tra vào 2026-12-04. Thanh biểu thị nguồn hình thành con số thực, mỗi phân đoạn tương ứng với một pool. Tín dụng đăng ký và các nhà cung cấp miễn phí không có giới hạn token được liệt kê riêng và không bao giờ được cộng vào con số này. Token đã sử dụng và còn lại được cập nhật trực tiếp trên /dashboard/free-tiers."/>
 
-| Command                 | Description                                                 |
-| ----------------------- | ----------------------------------------------------------- |
-| `omniroute`             | Start server (`PORT=20128`, API and dashboard on same port) |
-| `omniroute --port 3000` | Set canonical/API port to 3000                              |
-| `omniroute --mcp`       | Start MCP server (stdio transport)                          |
-| `omniroute --no-open`   | Don't auto-open browser                                     |
-| `omniroute --help`      | Show help                                                   |
+<sub>\* Tổng của mọi dòng trong danh mục, bao gồm cả ưu đãi đã kết thúc, theo cách các danh mục gói miễn phí tính toán. Khi tính mỗi hạn mức dùng chung một lần, một tài khoản cho mỗi nhà cung cấp hiện đạt khoảng ~111M mỗi tháng. [Cách chúng tôi tính →](docs/reference/FREE_TIERS.md#how-we-count)</sub>
 
-Optional split-port mode:
+> Tóm tắt dạng hoạt ảnh của trang `/dashboard/free-tiers` trực tiếp. Cách tính từng con số: **[docs/reference/FREE_TIERS.md#how-we-count](docs/reference/FREE_TIERS.md#how-we-count)**.
+>
+> <sub>Danh mục được kiểm tra lần cuối vào 2026-12-04. Các con số có thể tăng hoặc giảm. Một nhà cung cấp kết thúc gói miễn phí và con số thực giảm xuống. Một nhà cung cấp mới xuất hiện và con số tăng lên. Chúng tôi công bố kết quả mà danh mục tính toán được, không bao giờ làm tròn lên theo kịch bản tốt nhất.</sub>
+
+<br/>
+
+<div align="center">
+
+### Tham gia cộng đồng
+
+**👋 Theo dõi người duy trì dự án — nhận thông tin về nhà cung cấp mới, bản phát hành & mẹo sớm nhất:**
+
+[![Theo dõi Diego trên LinkedIn](https://img.shields.io/badge/Follow_Diego_on-LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white&color=e5ac82&labelColor=20211c)](https://www.linkedin.com/in/diegosouzapw/)
+[![Theo dõi @diegosouzapw trên GitHub](https://img.shields.io/github/followers/diegosouzapw?style=for-the-badge&logo=github&logoColor=white&label=Follow%20on%20GitHub&color=e5ac82&labelColor=20211c)](https://github.com/diegosouzapw)
+
+[![Discord](https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white&color=e5ac82&labelColor=20211c)](https://discord.gg/U47eFqAXCn)
+[![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white&color=e5ac82&labelColor=20211c)](https://t.me/omnirouteOficial)
+[![WhatsApp Toàn cầu](https://img.shields.io/badge/WhatsApp_Global-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&color=e5ac82&labelColor=20211c)](https://chat.whatsapp.com/FvuCbrpZmQ6I85n2vW5QIC?s=cl&p=a&mlu=4)
+[![WhatsApp Brasil](https://img.shields.io/badge/WhatsApp_Brasil-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&color=e5ac82&labelColor=20211c)](https://chat.whatsapp.com/KWgatljAjmbELQory59Oti?s=cl&p=a&mlu=4)
+[![Trang web](https://img.shields.io/badge/Website-omniroute.online-blue?logo=google-chrome&logoColor=white&color=e5ac82&labelColor=20211c)](https://omniroute.online)
+
+**Câu hỏi, mẹo về nhà cung cấp, lộ trình & hỗ trợ → [Discord](https://discord.gg/U47eFqAXCn) · [Telegram](https://t.me/omnirouteOficial) · WhatsApp [🌍 Toàn cầu](https://chat.whatsapp.com/FvuCbrpZmQ6I85n2vW5QIC?s=cl&p=a&mlu=4) / [🇧🇷 Brasil](https://chat.whatsapp.com/KWgatljAjmbELQory59Oti?s=cl&p=a&mlu=4) / [📢 Kênh chính thức](https://whatsapp.com/channel/0029VbDwC7A3wtb5PN6a5t2R) / [Cổng thông tin](https://portal.sthub.com.br/communities/groups/st-hub/channels/Omniroute-World-8kRjmK)**
+
+[![Ngôi sao](https://img.shields.io/github/stars/cheaper-inference/OmniRoute?style=flat&logo=github&logoColor=white&label=Stars&color=e5ac82&labelColor=20211c)](https://github.com/cheaper-inference/OmniRoute)
+<a href="https://trendshift.io/repositories/23589" target="_blank"><img src="https://trendshift.io/api/badge/repositories/23589" alt="cheaper-inference%2FOmniRoute | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
+[![Xếp hạng lịch sử ngôi sao](https://api.star-history.com/badge?repo=cheaper-inference/OmniRoute&theme=dark)](https://www.star-history.com/cheaper-inference/omniroute)
+[![olud.ai](https://olud.ai/badge.php?tool=diegosouzapw-omniroute)](https://olud.ai/project/diegosouzapw-omniroute.html)
+[![Xếp hạng GitHub](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwww.omniroute.online%2Fdata%2Franking-badges.json&query=%24.values.globalRank&label=GitHub%20rank&logo=github&logoColor=white&color=e5ac82&labelColor=20211c)](https://www.omniroute.online/community/#ranking)
+[![Cổng LLM mã nguồn mở](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwww.omniroute.online%2Fdata%2Franking-badges.json&query=%24.values.nichePosition&label=Open-source%20LLM%20gateways&color=e5ac82&labelColor=20211c)](https://www.omniroute.online/community/#ranking)
+
+<a href="https://www.omniroute.online/community/#ranking"><img src="https://www.omniroute.online/data/ranking-card.svg" width="100%" alt="Xếp hạng ngôi sao OmniRoute: năm cổng LLM mã nguồn mở hàng đầu theo số lượng ngôi sao GitHub, trong đó chỉ có OmniRoute được nêu tên. Được cập nhật hằng ngày từ API GitHub."/></a>
+
+</div>
+
+<br/>
+
+## Gateway Không Ngừng Phát Triển
+
+<img src="./docs/diagrams/readme-lts-rail.svg" width="100%" alt="Lộ trình phát hành OmniRoute. Cửa sổ chuẩn bị: v3.8.50 đến v3.8.53 (registry, phân rã, chế độ không đầu) và v3.8.54 (hạ tầng phát hành, bản phát hành chuẩn bị cuối cùng). Cửa sổ xác thực, chỉ các bản sửa lỗi, tài liệu, bản dịch và cập nhật nhà cung cấp: v3.8.55 kiểm thử đặc tả và ranh giới, v3.8.56 canary và đường cơ sở hiệu năng, v3.8.57 rà soát bảo mật và tuân thủ, v3.8.58 chạy thử việc cắt bản 3.9.0, v3.8.59 đóng băng cuối cùng và GO/NO-GO. Sau đó là v3.9.0 LTS: dòng stable/v3, với v4 bắt đầu trên develop. Không có v3.8.60."/>
+
+<table>
+  <tr>
+    <td align="center" width="25%"><b>412</b><br/><sub>nhà cung cấp</sub></td>
+    <td align="center" width="25%"><b>1,614</b><br/><sub>ID mô hình trò chuyện duy nhất</sub></td>
+    <td align="center" width="25%"><b>130+</b><br/><sub>nhà cung cấp được gắn cờ có ưu đãi miễn phí</sub></td>
+    <td align="center" width="25%"><b>22</b><br/><sub>chiến lược định tuyến công khai</sub></td>
+  </tr>
+  <tr>
+    <td colspan="4" align="center"><sub>Số lượng trò chuyện được đo trong v3.8.55 (ngày 5 tháng 12 năm 2026): 1,614 ID trên 3,335 cặp nhà cung cấp/mô hình. Nhãn ưu đãi miễn phí tuân theo đợt kiểm tra danh mục bên dưới.</sub></td>
+  </tr>
+</table>
+
+Tổng số nhà cung cấp và mô hình cho v3.8.55 đến v3.8.59 được đo tại thời điểm mỗi bản phát hành được tạo. Không có mục tiêu nào.
+
+<p align="center"><b><a href="ROADMAP.md">Lộ trình</a></b> · <a href="docs/ops/RELEASE_STRATEGY.md">Chiến lược phát hành</a> · <a href="docs/ops/LTS_GO_NO_GO.md">Danh sách kiểm tra GO/NO-GO của LTS</a> · <a href="SECURITY.md#lts-support-window-v39x">Cửa sổ hỗ trợ LTS</a></p>
+
+<br/>
+
+## Có sẵn
+
+<div align="center">
+
+[![phiên bản npm](https://img.shields.io/npm/v/omniroute?logo=npm&color=e5ac82&labelColor=20211c)](https://www.npmjs.com/package/omniroute)
+[![lượt tải npm mỗi tháng](https://img.shields.io/npm/dm/omniroute?label=npm%2Fmonth&logo=npm&color=e5ac82&labelColor=20211c)](https://www.npmjs.com/package/omniroute)
+[![bản phát hành mới nhất](https://img.shields.io/github/v/release/cheaper-inference/OmniRoute?label=latest%20release&logo=github&color=e5ac82&labelColor=20211c)](https://github.com/cheaper-inference/OmniRoute/releases/latest)
+[![Docker Hub](https://img.shields.io/docker/v/cheaperinference/omniroute?label=Docker%20Hub&logo=docker&color=e5ac82&labelColor=20211c)](https://hub.docker.com/r/cheaperinference/omniroute)
+[![lượt kéo Docker](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcheaper-inference%2FOmniRoute%2FHEAD%2Fdocs%2Fbadges%2Fdocker-pulls.json&color=e5ac82&labelColor=20211c)](https://hub.docker.com/r/cheaperinference/omniroute)
+[![lượt tải tài sản phát hành](https://img.shields.io/github/downloads/cheaper-inference/OmniRoute/total?style=flat&label=release%20asset%20downloads&logo=github&color=e5ac82&labelColor=20211c)](https://github.com/cheaper-inference/OmniRoute/releases)
+[![Giấy phép: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square&color=e5ac82&labelColor=20211c)](LICENSE)
+
+</div>
+
+Mỗi phần của README này được nhóm theo việc bạn muốn thực hiện.
+
+| Mục tiêu                    | Các phần                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Bắt đầu**                 | [Cài đặt, kết nối nhà cung cấp rồi định tuyến qua một endpoint](#install-connect-a-provider-then-route-through-one-endpoint) · [Bắt đầu nhanh](#quick-start) · [Các phương thức cài đặt khác](#more-install-methods--docker-source-pnpm-arch) · [Ngân sách token gói miễn phí](#free-tokens) · [Ngôn ngữ](#languages)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| **Tìm hiểu**                | [Lời hứa](#the-promise) · [Tại sao OmniRoute?](#why-omniroute) · [Điều gì làm OmniRoute khác biệt](#what-sets-omniroute-apart) · [Cổng kết nối không ngừng phát triển](#the-gateway-keeps-growing) · [Có gì mới](#whats-new)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **Định tuyến**              | [Các tổ hợp](#combos-the-flagship) · [`auto` không cần cấu hình](#zero-config-just-use-auto) · [22 chiến lược định tuyến](#routing-strategies) · [Các lớp khả năng chống chịu](#resilience-is-built-in-3-independent-layers) · [OmniRoute Radar](#omniroute-radar)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| **Nhà cung cấp và công cụ** | [Nhà cung cấp AI](#ai-providers) · [Mọi phòng thí nghiệm lớn · qua một endpoint](#every-major-lab--through-one-endpoint) · [Miễn phí mỗi ngày hoặc mỗi tháng](#free-every-day-or-month) · [Bản dùng thử và tín dụng đăng ký](#trial-and-signup-credits) · [CLI và tác nhân lập trình tương thích](#compatible-clis--coding-agents)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| **Chạy ứng dụng**           | [OmniRoute chạy ở đâu](#where-omniroute-runs) · [OmniCopilot cho VS Code](#omnicopilot-omniroute-inside-vs-codes-native-copilot-chat) · [OmniRouteTray cho macOS](#omniroutetray-omniroute-in-the-macos-menu-bar) · [Riêng tư và ưu tiên chạy cục bộ](#private--local-first)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| **CLI và giao thức**        | [CLI, MCP và A2A đầy đủ](#full-cli-mcp-and-a2a) · [CLI](#a-real-cli-not-just-start) · [Chế độ từ xa](#remote-mode-the-cli-on-your-laptop-omniroute-on-a-server) · [Kết nối một agent](#connect-an-agent)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| **Tiết kiệm token**         | [Tổng quan về tính năng nén](#save-1595-tokens--automatically) · [Cách hoạt động](#how-it-works--pipeline-architecture--savings-math) · [Stack 13 engine](#engine-stack) · [Kiểu đầu ra và quyền kiểm soát theo từng yêu cầu](#beyond-the-engines--output-styles-the-adaptive-dial--per-request-control)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| **Trải nghiệm**             | [OmniRoute trong thực tế](#omniroute-in-action) · [Video hướng dẫn](#video-guides)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| **Tham khảo**               | [Stack công nghệ](#tech-stack) · [Tài liệu](#documentation) · [Người dùng mới](#if-you-are-new-to-omniroute) · [Nhà vận hành](#if-you-are-deploying-or-operating-a-server) · [Tài liệu định tuyến](#if-you-want-to-control-how-requests-are-routed) · [Chi phí và hạn ngạch](#if-you-want-to-track-spend-and-quota) · [Hướng dẫn nhà cung cấp](#if-you-are-connecting-a-specific-provider) · [Token và ngữ cảnh](#if-you-want-to-save-tokens-or-add-context) · [Công cụ lập trình và CLI](#if-you-use-a-coding-tool-or-the-omniroute-cli) · [API](#if-you-are-building-against-the-api) · [Tiện ích mở rộng và lưu lượng](#if-you-want-to-extend-omniroute-or-watch-its-traffic) · [Proxy upstream](#if-you-route-upstream-traffic-through-proxies) · [Đánh giá bảo mật](#if-you-are-reviewing-security) · [Mã nguồn](#if-you-want-to-understand-the-code) · [Đóng góp](#if-you-want-to-contribute) · [Ghi chú tài sản](#if-you-are-looking-for-asset-notes) |
+| **Cộng đồng**               | [Cộng đồng và trợ giúp](#community--help) · [Tham gia cộng đồng](#join-the-community) · [Những người đóng góp hàng đầu](#top-contributors) · [Theo pull request đã được hợp nhất](#external-contributors-by-merged-pull-requests) · [Theo commit được GitHub ghi nhận](#github-attributed-commits) · [Tất cả người đóng góp](#1200-contributors) · [Cách đóng góp](#how-to-contribute) · [Phát hành phiên bản mới](#releasing-a-new-version) · [Lượt gắn sao](#stars) · [StarMapper](#starmapper)                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| **Hỗ trợ và ghi công**      | [Hỗ trợ OmniRoute](#support-omniroute) · [Nhà tài trợ](#sponsors) · [Những người bạn mã nguồn mở](#supported-by-our-open-source-friends) · [Giấy phép](#license)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| **Lời cảm ơn**              | [Tổng quan](#acknowledgments) · [Nguồn gốc và gateway](#lineage--gateway) · [Công cụ nén](#context--token-compression--engines) · [Định dạng compact và công cụ nhận biết mã](#compact-formats-token-research--code-aware-tooling) · [Bộ nhớ và RAG](#memory--rag) · [Kiểm tra lưu lượng và MITM](#traffic-inspection-mitm--transparent-proxy) · [Dữ liệu mô hình, khả năng quan sát và giao diện người dùng](#model-data-observability--ui) · [Bảo mật](#security) · [Công cụ bổ trợ](#complementary-tools)                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+
+<a id="languages"></a>
+
+<div align="center">
+  <b>🌐 Bằng 67 ngôn ngữ</b>
+  <br/><br/>
+  <a href="README.md"><img src="docs/assets/flags/us.svg" width="30" alt="Tiếng Anh (en)" title="Tiếng Anh (en)"></a>
+  <a href="docs/i18n/pt-BR/README.md"><img src="docs/assets/flags/br.svg" width="30" alt="Tiếng Bồ Đào Nha — Brasil (pt-BR)" title="Tiếng Bồ Đào Nha — Brasil (pt-BR)"></a>
+  <a href="docs/i18n/pt/README.md"><img src="docs/assets/flags/pt.svg" width="30" alt="Tiếng Bồ Đào Nha (pt)" title="Tiếng Bồ Đào Nha (pt)"></a>
+  <a href="docs/i18n/es/README.md"><img src="docs/assets/flags/es.svg" width="30" alt="Tiếng Tây Ban Nha (es)" title="Tiếng Tây Ban Nha (es)"></a>
+  <a href="docs/i18n/fr/README.md"><img src="docs/assets/flags/fr.svg" width="30" alt="Tiếng Pháp (fr)" title="Tiếng Pháp (fr)"></a>
+  <a href="docs/i18n/it/README.md"><img src="docs/assets/flags/it.svg" width="30" alt="Tiếng Ý (it)" title="Tiếng Ý (it)"></a>
+  <a href="docs/i18n/de/README.md"><img src="docs/assets/flags/de.svg" width="30" alt="Tiếng Đức (de)" title="Tiếng Đức (de)"></a>
+  <a href="docs/i18n/nl/README.md"><img src="docs/assets/flags/nl.svg" width="30" alt="Tiếng Hà Lan (nl)" title="Tiếng Hà Lan (nl)"></a>
+  <a href="docs/i18n/ru/README.md"><img src="docs/assets/flags/ru.svg" width="30" alt="Tiếng Nga (ru)" title="Tiếng Nga (ru)"></a>
+  <a href="docs/i18n/uk-UA/README.md"><img src="docs/assets/flags/ua.svg" width="30" alt="Tiếng Ukraina (uk-UA)" title="Tiếng Ukraina (uk-UA)"></a>
+  <a href="docs/i18n/pl/README.md"><img src="docs/assets/flags/pl.svg" width="30" alt="Tiếng Ba Lan (pl)" title="Tiếng Ba Lan (pl)"></a>
+  <a href="docs/i18n/cs/README.md"><img src="docs/assets/flags/cz.svg" width="30" alt="Tiếng Séc (cs)" title="Tiếng Séc (cs)"></a>
+  <a href="docs/i18n/sk/README.md"><img src="docs/assets/flags/sk.svg" width="30" alt="Tiếng Slovak (sk)" title="Tiếng Slovak (sk)"></a>
+  <a href="docs/i18n/ro/README.md"><img src="docs/assets/flags/ro.svg" width="30" alt="Tiếng Romania (ro)" title="Tiếng Romania (ro)"></a>
+  <a href="docs/i18n/hu/README.md"><img src="docs/assets/flags/hu.svg" width="30" alt="Tiếng Hungary (hu)" title="Tiếng Hungary (hu)"></a>
+  <a href="docs/i18n/bg/README.md"><img src="docs/assets/flags/bg.svg" width="30" alt="Tiếng Bulgaria (bg)" title="Tiếng Bulgaria (bg)"></a>
+  <a href="docs/i18n/da/README.md"><img src="docs/assets/flags/dk.svg" width="30" alt="Tiếng Đan Mạch (da)" title="Tiếng Đan Mạch (da)"></a>
+  <a href="docs/i18n/fi/README.md"><img src="docs/assets/flags/fi.svg" width="30" alt="Tiếng Phần Lan (fi)" title="Tiếng Phần Lan (fi)"></a>
+  <a href="docs/i18n/no/README.md"><img src="docs/assets/flags/no.svg" width="30" alt="Tiếng Na Uy (no)" title="Tiếng Na Uy (no)"></a>
+  <a href="docs/i18n/sv/README.md"><img src="docs/assets/flags/se.svg" width="30" alt="Tiếng Thụy Điển (sv)" title="Tiếng Thụy Điển (sv)"></a>
+  <a href="docs/i18n/zh-CN/README.md"><img src="docs/assets/flags/cn.svg" width="30" alt="Tiếng Trung — Giản thể (zh-CN)" title="Tiếng Trung — Giản thể (zh-CN)"></a>
+  <a href="docs/i18n/zh-TW/README.md"><img src="docs/assets/flags/tw.svg" width="30" alt="Tiếng Trung — Phồn thể (zh-TW)" title="Tiếng Trung — Phồn thể (zh-TW)"></a>
+  <a href="docs/i18n/ja/README.md"><img src="docs/assets/flags/jp.svg" width="30" alt="Tiếng Nhật (ja)" title="Tiếng Nhật (ja)"></a>
+  <a href="docs/i18n/ko/README.md"><img src="docs/assets/flags/kr.svg" width="30" alt="Tiếng Hàn (ko)" title="Tiếng Hàn (ko)"></a>
+  <a href="docs/i18n/th/README.md"><img src="docs/assets/flags/th.svg" width="30" alt="Tiếng Thái (th)" title="Tiếng Thái (th)"></a>
+  <a href="docs/i18n/vi/README.md"><img src="docs/assets/flags/vn.svg" width="30" alt="Tiếng Việt (vi)" title="Tiếng Việt (vi)"></a>
+  <a href="docs/i18n/id/README.md"><img src="docs/assets/flags/id.svg" width="30" alt="Tiếng Indonesia (id)" title="Tiếng Indonesia (id)"></a>
+  <a href="docs/i18n/ms/README.md"><img src="docs/assets/flags/my.svg" width="30" alt="Tiếng Mã Lai (ms)" title="Tiếng Mã Lai (ms)"></a>
+  <a href="docs/i18n/phi/README.md"><img src="docs/assets/flags/ph.svg" width="30" alt="Tiếng Filipino (phi)" title="Tiếng Filipino (phi)"></a>
+  <a href="docs/i18n/hi/README.md"><img src="docs/assets/flags/in.svg" width="30" alt="Tiếng Hindi (hi)" title="Tiếng Hindi (hi)"></a>
+  <a href="docs/i18n/gu/README.md"><img src="docs/assets/flags/in.svg" width="30" alt="Tiếng Gujarati (gu)" title="Tiếng Gujarati (gu)"></a>
+  <a href="docs/i18n/mr/README.md"><img src="docs/assets/flags/in.svg" width="30" alt="Tiếng Marathi (mr)" title="Tiếng Marathi (mr)"></a>
+  <a href="docs/i18n/ta/README.md"><img src="docs/assets/flags/in.svg" width="30" alt="Tiếng Tamil (ta)" title="Tiếng Tamil (ta)"></a>
+  <a href="docs/i18n/te/README.md"><img src="docs/assets/flags/in.svg" width="30" alt="Tiếng Telugu (te)" title="Tiếng Telugu (te)"></a>
+  <a href="docs/i18n/bn/README.md"><img src="docs/assets/flags/bd.svg" width="30" alt="Tiếng Bengal (bn)" title="Tiếng Bengal (bn)"></a>
+  <a href="docs/i18n/ur/README.md"><img src="docs/assets/flags/pk.svg" width="30" alt="Tiếng Urdu (ur)" title="Tiếng Urdu (ur)"></a>
+  <a href="docs/i18n/fa/README.md"><img src="docs/assets/flags/ir.svg" width="30" alt="Tiếng Ba Tư (fa)" title="Tiếng Ba Tư (fa)"></a>
+  <a href="docs/i18n/ar/README.md"><img src="docs/assets/flags/sa.svg" width="30" alt="Tiếng Ả Rập (ar)" title="Tiếng Ả Rập (ar)"></a>
+  <a href="docs/i18n/he/README.md"><img src="docs/assets/flags/il.svg" width="30" alt="Tiếng Hebrew (he)" title="Tiếng Hebrew (he)"></a>
+  <a href="docs/i18n/tr/README.md"><img src="docs/assets/flags/tr.svg" width="30" alt="Tiếng Thổ Nhĩ Kỳ (tr)" title="Tiếng Thổ Nhĩ Kỳ (tr)"></a>
+  <a href="docs/i18n/az/README.md"><img src="docs/assets/flags/az.svg" width="30" alt="Tiếng Azerbaijan (az)" title="Tiếng Azerbaijan (az)"></a>
+  <a href="docs/i18n/sw/README.md"><img src="docs/assets/flags/tz.svg" width="30" alt="Tiếng Swahili (sw)" title="Tiếng Swahili (sw)"></a>
+  <a href="docs/i18n/el/README.md"><img src="docs/assets/flags/gr.svg" width="30" alt="Tiếng Hy Lạp (el)" title="Tiếng Hy Lạp (el)"></a>
+  <a href="docs/i18n/hr/README.md"><img src="docs/assets/flags/hr.svg" width="30" alt="Tiếng Croatia (hr)" title="Tiếng Croatia (hr)"></a>
+  <a href="docs/i18n/sr/README.md"><img src="docs/assets/flags/rs.svg" width="30" alt="Tiếng Serbia (sr)" title="Tiếng Serbia (sr)"></a>
+  <a href="docs/i18n/lt/README.md"><img src="docs/assets/flags/lt.svg" width="30" alt="Tiếng Litva (lt)" title="Tiếng Litva (lt)"></a>
+  <a href="docs/i18n/et/README.md"><img src="docs/assets/flags/ee.svg" width="30" alt="Tiếng Estonia (et)" title="Tiếng Estonia (et)"></a>
+  <a href="docs/i18n/lv/README.md"><img src="docs/assets/flags/lv.svg" width="30" alt="Tiếng Latvia (lv)" title="Tiếng Latvia (lv)"></a>
+  <a href="docs/i18n/sl/README.md"><img src="docs/assets/flags/si.svg" width="30" alt="Tiếng Slovenia (sl)" title="Tiếng Slovenia (sl)"></a>
+  <a href="docs/i18n/mt/README.md"><img src="docs/assets/flags/mt.svg" width="30" alt="Tiếng Malta (mt)" title="Tiếng Malta (mt)"></a>
+  <a href="docs/i18n/ga/README.md"><img src="docs/assets/flags/ie.svg" width="30" alt="Tiếng Ireland (ga)" title="Tiếng Ireland (ga)"></a>
+  <a href="docs/i18n/kn/README.md"><img src="docs/assets/flags/in.svg" width="30" alt="Tiếng Kannada (kn)" title="Tiếng Kannada (kn)"></a>
+  <a href="docs/i18n/ml/README.md"><img src="docs/assets/flags/in.svg" width="30" alt="Tiếng Malayalam (ml)" title="Tiếng Malayalam (ml)"></a>
+  <a href="docs/i18n/or/README.md"><img src="docs/assets/flags/in.svg" width="30" alt="Tiếng Odia (or)" title="Tiếng Odia (or)"></a>
+  <a href="docs/i18n/pa/README.md"><img src="docs/assets/flags/in.svg" width="30" alt="Tiếng Punjab (pa)" title="Tiếng Punjab (pa)"></a>
+  <a href="docs/i18n/ne/README.md"><img src="docs/assets/flags/np.svg" width="30" alt="Tiếng Nepal (ne)" title="Tiếng Nepal (ne)"></a>
+  <a href="docs/i18n/si/README.md"><img src="docs/assets/flags/lk.svg" width="30" alt="Tiếng Sinhala (si)" title="Tiếng Sinhala (si)"></a>
+  <a href="docs/i18n/my/README.md"><img src="docs/assets/flags/mm.svg" width="30" alt="Tiếng Myanmar (my)" title="Tiếng Myanmar (my)"></a>
+  <a href="docs/i18n/km/README.md"><img src="docs/assets/flags/kh.svg" width="30" alt="Tiếng Khmer (km)" title="Tiếng Khmer (km)"></a>
+  <a href="docs/i18n/ha/README.md"><img src="docs/assets/flags/ng.svg" width="30" alt="Tiếng Hausa (ha)" title="Tiếng Hausa (ha)"></a>
+  <a href="docs/i18n/yo/README.md"><img src="docs/assets/flags/ng.svg" width="30" alt="Tiếng Yoruba (yo)" title="Tiếng Yoruba (yo)"></a>
+  <a href="docs/i18n/ig/README.md"><img src="docs/assets/flags/ng.svg" width="30" alt="Tiếng Igbo (ig)" title="Tiếng Igbo (ig)"></a>
+  <a href="docs/i18n/am/README.md"><img src="docs/assets/flags/et.svg" width="30" alt="Tiếng Amharic (am)" title="Tiếng Amharic (am)"></a>
+  <a href="docs/i18n/uz/README.md"><img src="docs/assets/flags/uz.svg" width="30" alt="Tiếng Uzbek (uz)" title="Tiếng Uzbek (uz)"></a>
+  <a href="docs/i18n/ka/README.md"><img src="docs/assets/flags/ge.svg" width="30" alt="Tiếng Gruzia (ka)" title="Tiếng Gruzia (ka)"></a>
+  <a href="docs/i18n/hy/README.md"><img src="docs/assets/flags/am.svg" width="30" alt="Tiếng Armenia (hy)" title="Tiếng Armenia (hy)"></a>
+  <a href="docs/i18n/bs/README.md"><img src="docs/assets/flags/ba.svg" width="30" alt="Tiếng Bosnia (bs)" title="Tiếng Bosnia (bs)"></a>
+</div>
+
+<br/>
+<br/>
+
+<a id="first-run"></a>
+
+## Cài đặt, kết nối nhà cung cấp, sau đó định tuyến qua một endpoint
+
+<img src="./docs/diagrams/works-zero-config.svg" width="100%" alt="Bốn bước để sử dụng OmniRoute. Cài đặt bằng npm install -g omniroute, chạy omniroute, kết nối một nhà cung cấp và tạo API key trong bảng điều khiển, sau đó gọi http://localhost:20128/v1 với model auto."/>
 
 ```bash
-PORT=20128 DASHBOARD_PORT=20129 omniroute
-# API:       http://localhost:20128/v1
-# Dashboard: http://localhost:20129
+# Sau khi kết nối một nhà cung cấp, hãy tạo key OmniRoute của bạn trong Bảng điều khiển → API Keys:
+curl http://localhost:20128/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_OMNIROUTE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"auto","messages":[{"role":"user","content":"Hello!"}]}'
 ```
 
-### Long-Running Streaming Timeouts
+<sub>`auto` cần một route đủ điều kiện. Một bản cài đặt mới có thể không có target đủ điều kiện nào không cần key, và một nhà cung cấp không cần key có thể từ chối các client bên thứ ba. Các nhà cung cấp được đánh dấu `tos: avoid`, bao gồm Kiro, mặc định bị loại khỏi việc định tuyến tự động; việc kết nối tài khoản không ghi đè cài đặt đó. Hãy xem [Hướng dẫn về các gói miễn phí](docs/getting-started/FREE-TIERS-GUIDE.md) trước khi chọn nhà cung cấp.</sub>
 
-For most deployments, you only need:
+<sub>Các script khởi động nhanh có thể sao chép-dán cho **Python, Node.js, PHP và cURL**: [`examples/quickstart/`](examples/quickstart/). Phiên bản hướng dẫn từng bước: [Bắt đầu nhanh](#quick-start).</sub>
 
-| Variable                 | Default                       | Purpose                                                                                                                     |
-| ------------------------ | ----------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| `REQUEST_TIMEOUT_MS`     | `600000`                      | Shared baseline for upstream fetch, hidden Undici timeouts, TLS fingerprint requests, and API bridge request/proxy timeouts |
-| `STREAM_IDLE_TIMEOUT_MS` | inherits `REQUEST_TIMEOUT_MS` | Maximum gap between streaming chunks before OmniRoute aborts the SSE stream                                                 |
+<br/>
 
-Backward compatibility is preserved: existing `FETCH_TIMEOUT_MS`, `API_BRIDGE_PROXY_TIMEOUT_MS`, and other per-layer timeout vars still work and override the shared baseline.
+<br/>
 
-Advanced overrides are available if you need finer control:
+# Lời hứa
 
-| Variable                                 | Default                                    | Purpose                                                              |
-| ---------------------------------------- | ------------------------------------------ | -------------------------------------------------------------------- |
-| `FETCH_TIMEOUT_MS`                       | inherits `REQUEST_TIMEOUT_MS`              | Total upstream request timeout used by the main fetch abort signal   |
-| `FETCH_HEADERS_TIMEOUT_MS`               | inherits `FETCH_TIMEOUT_MS`                | Undici time limit for receiving upstream response headers            |
-| `FETCH_BODY_TIMEOUT_MS`                  | inherits `FETCH_TIMEOUT_MS`                | Undici time limit between upstream body chunks (`0` disables it)     |
-| `FETCH_CONNECT_TIMEOUT_MS`               | `30000`                                    | Undici TCP connect timeout                                           |
-| `FETCH_KEEPALIVE_TIMEOUT_MS`             | `4000`                                     | Undici idle keep-alive socket timeout                                |
-| `TLS_CLIENT_TIMEOUT_MS`                  | inherits `FETCH_TIMEOUT_MS`                | Timeout for TLS fingerprint requests made through `wreq-js`          |
-| `API_BRIDGE_PROXY_TIMEOUT_MS`            | inherits `REQUEST_TIMEOUT_MS` or `30000`   | Timeout for `/v1` proxy forwarding from API port to dashboard port   |
-| `API_BRIDGE_SERVER_REQUEST_TIMEOUT_MS`   | `max(API_BRIDGE_PROXY_TIMEOUT_MS, 300000)` | Incoming request timeout on the API bridge server                    |
-| `API_BRIDGE_SERVER_HEADERS_TIMEOUT_MS`   | `60000`                                    | Incoming header timeout on the API bridge server                     |
-| `API_BRIDGE_SERVER_KEEPALIVE_TIMEOUT_MS` | `5000`                                     | Keep-alive timeout on the API bridge server                          |
-| `API_BRIDGE_SERVER_SOCKET_TIMEOUT_MS`    | `0`                                        | Socket inactivity timeout on the API bridge server (`0` disables it) |
+<img src="./docs/diagrams/promise-pillars.svg" width="100%" alt="Lời hứa — Một endpoint và 412 nhà cung cấp. Cơ chế dự phòng tự động giúp việc định tuyến tiếp tục khi vẫn còn một target khả dụng khác. Sáu trụ cột: dự phòng linh hoạt trên 412 nhà cung cấp · tiết kiệm tối đa 95% token trên các workload đủ điều kiện · bắt đầu với $0 cùng hơn 130 nhà cung cấp có ưu đãi miễn phí và 40 nhà cung cấp miễn phí vĩnh viễn định kỳ/không cần key · 39 tích hợp CLI/agent thông qua một cấu hình · khả năng tương thích với OpenAI, Claude, Gemini và Responses API tại /v1 · các tính năng kiểm soát production bao gồm circuit breaker, TLS stealth, 110 công cụ MCP, A2A, bộ nhớ, guardrail, eval và hơn 65.000 khai báo kiểm thử tĩnh trên hơn 9.500 tệp kiểm thử được theo dõi."/>
 
-If you run OmniRoute behind Nginx, Caddy, Cloudflare, or another reverse proxy, make sure the proxy
-timeouts are also higher than your OmniRoute stream/fetch timeouts.
+<br/>
+<br/>
 
-### 2) Connect providers and create your API key
+# Tại sao chọn OmniRoute?
 
-1. Open Dashboard → `Providers` and connect at least one provider (OAuth or API key).
-2. Open Dashboard → `Endpoints` and create an API key.
-3. (Optional) Open Dashboard → `Combos` and set your fallback chain.
+<img src="./docs/diagrams/why-pain-fix.svg" width="100%" alt="Tại sao chọn OmniRoute — không còn phải xoay xở với 10 bảng điều khiển, API key đã chết và các hóa đơn bất ngờ. Mười vấn đề thường gặp hằng ngày và cách khắc phục: hạn ngạch hết hạn khi chưa dùng → tối đa hóa các gói đăng ký; giới hạn tốc độ giữa lúc lập trình → dự phòng tự động 4 tầng (Gói đăng ký → API → Giá rẻ → Miễn phí); đầu ra công cụ tiêu tốn token → nén RTK + Caveman (15–95%); API đắt đỏ → định tuyến tối ưu chi phí, ưu tiên thử các mức giá token đầu vào thấp hơn trước; mỗi công cụ có một thiết lập riêng → một endpoint, một bảng điều khiển; AI bị chặn → proxy 3 cấp + TLS stealth; key đã chết → khả năng chống chịu 3 lớp (circuit breaker, thời gian chờ key, khóa model); cả nhóm dùng chung một gói đăng ký → các pool key với hạn ngạch chia sẻ công bằng; prompt đi qua cloud của người khác → ưu tiên cục bộ với key được mã hóa bằng AES-256-GCM; không thấy được chi tiêu → phân tích trực tiếp (mức sử dụng, hạn ngạch, khoản tiết kiệm, độ trễ p95)."/>
 
-### 3) Point your coding tool to OmniRoute
+<div align="center">
+
+<img src="./docs/diagrams/tier-cascade.svg" width="100%" alt="Luồng yêu cầu OmniRoute: IDE hoặc CLI của bạn (Claude Code, Cursor, Cline…) gọi một endpoint cục bộ (http://localhost:20128/v1); OmniRoute Smart Router (nén RTK + Caveman, 22 chiến lược định tuyến, circuit breaker, TLS stealth, MCP, A2A, guardrail) có thể chuyển dự phòng qua 4 tầng nhà cung cấp khi vẫn còn target đủ điều kiện và khả dụng — Tầng 1 Gói đăng ký, Tầng 2 API Key, Tầng 3 Giá rẻ và Tầng 4 Miễn phí."/>
+
+</div>
+
+<br/>
+
+<div align="center">
+
+## Được hỗ trợ bởi những Người bạn Mã nguồn mở của chúng tôi
+
+</div>
+
+<p align="center">
+  <a href="https://platform.kimi.ai?track_id=track-8197581fdd7d4139a0f562e4a03c3798&aff=omniroute">
+    <img src="public/sponsors/kimi-k3-banner.png" width="100%" alt="Kimi K3 — Trí tuệ tiên phong mở · 2.8T tham số · ngữ cảnh 1M token"/>
+  </a>
+</p>
+
+> **Bạn muốn tham gia với tư cách Người bạn Mã nguồn mở?** Đây là những công ty ủng hộ mã nguồn mở và giúp OmniRoute tiếp tục phát triển — và chúng tôi công khai cách sử dụng từng token mà họ hỗ trợ. Hãy liên hệ: [diegosouza.pw@outlook.com](mailto:diegosouza.pw@outlook.com)
+
+<table>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://platform.kimi.ai?track_id=track-8197581fdd7d4139a0f562e4a03c3798&aff=omniroute">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="public/providers/kimi-logomark-dark.svg">
+          <img src="public/providers/kimi-logomark-light.svg" width="64" alt="Kimi (Moonshot AI)"/>
+        </picture>
+      </a>
+      <br/><b>Kimi</b><br/><sub>Moonshot AI</sub><br/><br/>
+      <img src="https://img.shields.io/badge/Founding_Friend-1783FF?style=flat-square" alt="Người bạn Mã nguồn mở sáng lập"/>
+    </td>
+    <td>
+      Xin cảm ơn <b>Kimi (Moonshot AI)</b>, Người bạn Mã nguồn mở sáng lập của chúng tôi, vì đã ủng hộ dự án này! Kimi là phòng thí nghiệm AI đứng sau các dòng mô hình K2 và K3 có trọng số mở — <b>Kimi K3</b> cung cấp cửa sổ ngữ cảnh 1M token, khả năng nhìn ảnh gốc và năng lực lập trình cấp độ tiên phong với mức giá chỉ bằng một phần nhỏ so với các mô hình đóng, đồng thời hoạt động ngay với Claude Code, Codex và mọi công cụ lập trình mà OmniRoute hỗ trợ.
+      <br/><br/>
+      <b>Sự hỗ trợ của Kimi giúp ích cho:</b> Tín dụng API của Kimi hỗ trợ quy trình phát hành được AI xác thực của OmniRoute — giai đoạn <i>xác thực việc hợp nhất do Kimi K3 hỗ trợ</i>, trong đó mọi pull request đều được kiểm tra trước khi phát hành — cũng như việc phát triển tính năng hằng ngày. OmniRoute cung cấp hỗ trợ Kimi chính thức trên cả hai phương thức: <a href="https://platform.kimi.ai?track_id=track-8197581fdd7d4139a0f562e4a03c3798&aff=omniroute">Kimi API</a> trực tiếp (<code>kimi-k3</code>) và <a href="https://www.kimi.ai/code?aff=omniroute">gói lập trình Kimi Code</a> (OAuth và API key). OmniRoute cũng là dự án mã nguồn mở đầu tiên của Brazil tham gia chương trình hỗ trợ của Kimi. <a href="https://platform.kimi.ai?track_id=track-8197581fdd7d4139a0f562e4a03c3798&aff=omniroute"><b>Nhận API key Kimi với thêm 15% tín dụng →</b></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="150">
+      <a href="https://cheaperinference.com/?utm_source=omniroute">
+        <img src="./public/providers/cli-generic.svg" width="64" alt="Cheaper Inference"/>
+      </a>
+      <br/><b>Cheaper Inference</b><br/><sub>cheaperinference.com</sub><br/><br/>
+      <img src="https://img.shields.io/badge/Open_Source_Friend-31f889?style=flat-square&labelColor=04170d" alt="Người bạn Mã nguồn mở"/>
+    </td>
+    <td>
+      Xin cảm ơn <b>Cheaper Inference</b>, một Người bạn Mã nguồn mở của OmniRoute, vì đã ủng hộ dự án này! Cheaper Inference là một cổng kết nối được xếp hạng theo chi phí, bán lại 42 mô hình tiên phong — Claude, GPT-5.x, Gemini, Kimi K3, GLM, DeepSeek, Grok và MiniMax — thông qua một endpoint tương thích với OpenAI, định tuyến mỗi yêu cầu đến nhà cung cấp đủ điều kiện có chi phí thấp nhất mà không bao giờ tính phí cao hơn giá niêm yết của nhà phát triển mô hình.
+      <br/><br/>
+      <b>Hỗ trợ chính thức trong OmniRoute:</b> Chat Completions, endpoint <code>/v1/responses</code> gốc, khả năng nhìn ảnh, gọi công cụ và 3 mô hình tạo ảnh (<code>grok-imagine</code>, <code>nano-banana-pro</code>, <code>nano-banana-2</code>, có thể truy cập dưới dạng <code>cheaperinference/&lt;model&gt;</code>). <a href="https://cheaperinference.com/?utm_source=omniroute"><b>Nhận API key →</b></a>
+    </td>
+  </tr>
+</table>
+
+<sub>Các liên kết có gắn thẻ <code>aff=omniroute</code> là liên kết đối tác. Chúng hỗ trợ kinh phí cho dự án mà bạn không phải trả thêm chi phí.</sub>
+
+<br/>
+
+<details open>
+<summary><sub><b>🎟️ Khuyến mãi liên kết</b> — mã ưu đãi đăng ký miễn phí từ các nhà cung cấp không tài trợ cho chúng tôi (nhấp để mở rộng)</sub></summary>
+
+<sub><i>Phần này chỉ dành cho mã giới thiệu/mã ưu đãi. Các quan hệ hợp tác được tài trợ nằm trong mục <b>🤝 Được hỗ trợ bởi những Người bạn Mã nguồn mở của chúng tôi</b> ở trên. OmniRoute không có hoạt động tài trợ hay quan hệ hợp tác nào với các nhà cung cấp được liệt kê tại đây — đây là các mã ưu đãi công khai mà bất kỳ ai cũng có thể sử dụng.</i></sub>
+
+<table>
+  <tr>
+    <td align="center" width="120">
+      <a href="https://agentrouter.org/register?aff=70LM">
+        <img src="./public/providers/cli-generic.svg" width="32" alt="AgentRouter"/>
+      </a>
+      <br/><sub><b>AgentRouter</b></sub><br/><sub>agentrouter.org</sub>
+    </td>
+    <td>
+      <sub><b><a href="https://agentrouter.org/register?aff=70LM">AgentRouter</a></b> — Liên kết giới thiệu (trang chính thức: <a href="https://agentrouter.org">agentrouter.org</a>) · <b>tín dụng điểm danh hằng ngày $25</b>, và đăng ký bằng mã mời sẽ nhận thêm $50 (kiểm tra ngày 2026-11-28; máy chủ miễn phí, dự kiến độ trễ cao hơn — phù hợp nhất để thử nghiệm, không dành cho môi trường production). Được OmniRoute hỗ trợ chính thức từ <b>v3.8.50</b>: Chat Completions, định dạng giao tiếp tương thích với Anthropic và đường dẫn tương thích với OpenAI. Danh sách mô hình công khai hiện hiển thị <code>gpt-6.1-sol</code> và <code>gpt-5.6-sol</code>. <b><a href="https://agentrouter.org/register?aff=70LM">Đăng ký →</a></b></sub>
+      <br/><br/>
+      <sub>⚠️ <i>Liên kết liên kết — OmniRoute không có hoạt động tài trợ hay quan hệ hợp tác nào với nhà cung cấp này.</i></sub>
+    </td>
+  </tr>
+</table>
+
+<sub>Biết nhà cung cấp nào khác có mã ưu đãi đăng ký miễn phí hào phóng và mang lại lợi ích cho người dùng OmniRoute? Hãy mở một issue và chúng tôi sẽ thêm vào đây.</sub>
+
+</details>
+
+<br/>
+
+## Combo: tính năng chủ lực
+
+1. **Bắt đầu với `auto`.** Thiết lập model trong client tương thích với OpenAI của bạn. OmniRoute xây dựng một combo ảo từ các provider đã kết nối và chấm điểm các ứng viên theo thời gian thực.
+2. **Lưu một combo để kiểm soát nhiều hơn.** Chọn tên, danh sách target và chiến lược, sau đó dùng tên đó làm model. Chiến lược xác định target nào được thử trước và cách thử các target còn lại.
+
+Một combo tự động định tuyến qua các model. Khi hết quota, provider gặp lỗi hoặc model bị khóa, combo sẽ thử target tiếp theo đủ điều kiện và đang hoạt động bình thường.
+
+### Không cần cấu hình: chỉ cần dùng `auto`
+
+```bash
+curl http://localhost:20128/v1/chat/completions \
+  -H "Authorization: Bearer <your-omniroute-key>" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "auto", "messages": [{"role": "user", "content": "Hello"}]}'
+```
+
+Các biến thể điều chỉnh trọng số. Định tuyến theo provider hoạt động tốt gần đây nhất sẽ tiếp tục dùng provider thành công gần nhất cho đến khi provider đó gặp lỗi, sau đó chấm điểm lại. `auto/fast` và `auto/cheap` thể hiện mức ưu tiên mà không đảm bảo model nhanh nhất hoặc rẻ nhất.
+
+| Model ID            | Hành vi                                                                                                                                                                                                                                                                                                                                       |
+| :------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `auto`              | Trọng số mặc định cân bằng.                                                                                                                                                                                                                                                                                                                   |
+| `auto/fast`         | Ưu tiên độ trễ thấp và tình trạng hoạt động của provider.                                                                                                                                                                                                                                                                                     |
+| `auto/cheap`        | Ưu tiên mức giá thấp hơn trong danh mục.                                                                                                                                                                                                                                                                                                      |
+| `auto/coding`       | Trọng số ưu tiên chất lượng cho việc sinh mã.                                                                                                                                                                                                                                                                                                 |
+| `auto/smart`        | Trọng số ưu tiên chất lượng với 10% khám phá (mặc định 5%).                                                                                                                                                                                                                                                                                   |
+| `auto/lkgp`         | Định tuyến rõ ràng đến provider hoạt động tốt gần đây nhất, với cùng trọng số như `auto`.                                                                                                                                                                                                                                                     |
+| `auto/subscription` | Chỉ sử dụng quota gói đăng ký đã được xác minh trực tiếp. Trả về HTTP 503 khi không có quota khả dụng và tránh chuyển sang phương án dự phòng tính phí.                                                                                                                                                                                       |
+| `auto/thrifty`      | Gói đăng ký → không cần key → miễn phí → rẻ → cao cấp. Có thể sử dụng các model tính phí và quay lại gói đăng ký khi quota và thời gian chờ cho phép.                                                                                                                                                                                         |
+| `auto/offline`      | Ưu tiên dung lượng quota và giới hạn tốc độ còn lại. Các request vẫn được gửi đến provider của bạn.                                                                                                                                                                                                                                           |
+| `auto/chaos`        | Một model cho mỗi provider chạy song song, tối đa năm model theo mặc định hoặc mười model khi được cấu hình. Mỗi model thực hiện một lần gọi upstream. Trả về câu trả lời được xếp hạng cao nhất hoặc câu trả lời cuối cùng thành công trong nhóm nếu model đứng đầu gặp lỗi. Dùng `fusion` để tổng hợp các câu trả lời bằng một bộ đánh giá. |
+
+Các ví dụ về danh mục và tier tùy chọn gồm `auto/coding:fast`, `auto/coding:free`, `auto/reasoning:pro` và `auto/vision`. Nếu không có ứng viên đã kết nối nào phù hợp, request sẽ trả về HTTP 503 và pool vẫn được giữ ở phạm vi hẹp. [Hướng dẫn Auto-Combo](./docs/routing/AUTO-COMBO.md) · [Định tuyến ưu tiên gói đăng ký](./docs/routing/SUBSCRIPTION_LADDER.md)
+
+<a id="routing-strategies"></a>
+
+### Hoặc tự xây dựng: 22 chiến lược định tuyến
+
+```bash
+omniroute combo create my-pool --strategy fill-first \
+  --models "provider-a/model-1,provider-b/model-2"
+```
+
+CLI hỗ trợ 15 trong số 22 chiến lược. Dashboard và API combos hỗ trợ cả 22 chiến lược.
+
+| Strategy            | Behavior                                                                                                                                                                                                                                 |
+| :------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `auto`              | Xếp hạng các ứng viên trực tiếp bằng bộ chấm điểm Auto-Combo 16 yếu tố.                                                                                                                                                                  |
+| `cache-optimized`   | Ưu tiên tài khoản có khả năng lưu tiền tố prompt trong bộ nhớ đệm.                                                                                                                                                                       |
+| `context-optimized` | Thử cửa sổ ngữ cảnh lớn nhất đã biết trước.                                                                                                                                                                                              |
+| `context-relay`     | Giữ nguyên thứ tự của bạn và truyền bản tóm tắt cuộc hội thoại khi chuyển đổi tài khoản.                                                                                                                                                 |
+| `cost-optimized`    | Sắp xếp theo giá token đầu vào trong danh mục, các giá trị chưa biết xếp cuối. Chi phí yêu cầu cuối cùng có thể khác.                                                                                                                    |
+| `expiry-first`      | Sử dụng hạn ngạch có khả năng hết hạn trước, ưu tiên phần hạn ngạch còn lại cao nhất tính theo mỗi giờ cho đến khi đặt lại.                                                                                                              |
+| `fill-first`        | Tiếp tục dùng mục tiêu khả dụng đầu tiên cho đến khi mục tiêu đó hết hạn ngạch hoặc gặp lỗi, sau đó chuyển sang mục tiêu tiếp theo.                                                                                                      |
+| `fusion`            | Truy vấn một nhóm song song và yêu cầu một bộ phán xét tổng hợp thành một câu trả lời.                                                                                                                                                   |
+| `headroom`          | Chọn dung lượng còn trống nhiều nhất trong các cửa sổ 5 giờ và hàng tuần.                                                                                                                                                                |
+| `jev`               | TypeSafe Jev chọn các mục nào trong danh sách đã xếp hạng của bạn sẽ chạy. Bật `COMBO_JEV_STRATEGY_ENABLED` để gửi một đoạn trích cho mỗi yêu cầu và sử dụng các lệnh gọi TypeSafe có tính phí. Khi tắt, thứ tự của bạn sẽ được áp dụng. |
+| `least-used`        | Chọn mục tiêu có ít yêu cầu được ghi nhận nhất trong combo này.                                                                                                                                                                          |
+| `lkgp`              | Thử nhà cung cấp thành công gần nhất trước; nếu không, giữ nguyên thứ tự của bạn.                                                                                                                                                        |
+| `p2c`               | Lấy mẫu hai mục tiêu và chọn dựa trên tỷ lệ thành công và độ trễ.                                                                                                                                                                        |
+| `pipeline`          | Truyền đầu ra của từng bước vào mục tiêu tiếp theo theo trình tự và chỉ trả về câu trả lời cuối cùng.                                                                                                                                    |
+| `priority`          | Thử các mục tiêu theo thứ tự của bạn. Tính cố định của phiên sẽ giữ nguyên thứ tự đó.                                                                                                                                                    |
+| `quota-weighted`    | Bỏ qua các tài khoản đã hết hạn ngạch và phân bổ dựa trên hạn ngạch còn lại cùng tải đang xử lý.                                                                                                                                         |
+| `random`            | Xáo trộn cho mỗi yêu cầu. Mục tiêu đầu tiên giống nhau có thể được lặp lại.                                                                                                                                                              |
+| `reset-aware`       | Chấm điểm hạn ngạch còn lại và thời gian đến lúc đặt lại trong các cửa sổ phiên và hàng tuần.                                                                                                                                            |
+| `reset-window`      | Thử tài khoản có cửa sổ hạn ngạch được đặt lại sớm nhất.                                                                                                                                                                                 |
+| `round-robin`       | Luân phiên theo thứ tự, mặc định ba lần thành công cho mỗi mục tiêu.                                                                                                                                                                     |
+| `strict-random`     | Rút từ một bộ bài đã xáo trộn để mỗi mục tiêu dẫn đầu một lần trước khi lặp lại.                                                                                                                                                         |
+| `weighted`          | Chọn mục tiêu đầu tiên theo trọng số và giữ các mục tiêu còn lại làm phương án dự phòng. Phân bổ mang tính thống kê. Sử dụng `round-robin` để luân phiên nghiêm ngặt.                                                                    |
+
+Các chiến lược hạn ngạch sử dụng dữ liệu trực tiếp khi nhà cung cấp báo cáo dữ liệu đó, bao gồm các cửa sổ đăng ký 5 giờ và hàng tuần. `fusion` và `pipeline` thực hiện nhiều lệnh gọi đến hệ thống upstream cho mỗi yêu cầu.
+
+Bộ chấm điểm 16 yếu tố sử dụng hạn ngạch, tình trạng, chi phí, độ trễ, mức độ phù hợp với tác vụ, tính ổn định, mức độ ưu tiên của tier, mức độ tương thích với tier, mức độ khớp về tính cụ thể, mức độ tương thích với ngữ cảnh, mức độ tương thích với bộ nhớ đệm, tính khả dụng của phiên, mức độ tương thích với cửa sổ đặt lại, mật độ kết nối, chất lượng và độ tin cậy. Trọng số thay đổi theo từng hồ sơ. Mức độ tương thích với bộ nhớ đệm, mức độ tương thích với cửa sổ đặt lại và độ tin cậy có trọng số bằng không theo mặc định. [Các yếu tố chấm điểm](./docs/routing/AUTO-COMBO.md#how-it-works-persisted-auto-combos)
+
+<img src="./docs/diagrams/strategies-grid.svg" width="100%" alt="Lưới động hiển thị cách tất cả 22 chiến lược định tuyến combo công khai của OmniRoute chọn, sắp xếp hoặc liên kết các mục tiêu."/>
+
+Trong một combo đã lưu với `strategy: "auto"`, `config.routerStrategy` sẽ chọn `rules`, `score`, `cost` (`eco`), `latency` (`fast`), `sla-aware` (`sla`), `lkgp`, `nadir` hoặc `decision`. [Các chiến lược router tự động](./docs/routing/AUTO-COMBO.md#auto-router-strategies)
+
+<img src="./docs/diagrams/auto-router-strategies.svg" width="100%" alt="Tám chiến lược router tự động cùng các lựa chọn mẫu và bí danh được nhóm lại. Nadir và decision chuyển về rules khi các bộ quyết định tương ứng không khả dụng."/>
+
+### Khả năng phục hồi được tích hợp sẵn: 3 lớp độc lập
+
+Các lỗi được xử lý ở ba phạm vi, vì vậy một model lỗi không làm gián đoạn tài khoản của nó, và một tài khoản lỗi không làm gián đoạn nhà cung cấp của nó.
+
+<img src="./docs/diagrams/resilience-layers.svg" width="100%" alt="Khả năng phục hồi của OmniRoute: 3 lớp tự phục hồi độc lập, mỗi lớp phù hợp với một loại lỗi. Lớp 1, bộ ngắt mạch của nhà cung cấp (toàn bộ nhà cung cấp): chỉ kích hoạt với 408/500/502/503/504, mở sau 8 lỗi đối với nhà cung cấp OAuth hoặc 12 lỗi đối với nhà cung cấp dùng khóa API, đặt lại sau 60 giây hoặc 30 giây để chuyển sang một lần thăm dò HALF-OPEN, khôi phục trì hoãn; khi ở trạng thái OPEN, combo định tuyến lại sang nhà cung cấp tiếp theo. Lớp 2, thời gian hạ nhiệt kết nối (một khóa hoặc tài khoản): cơ sở là 5 giây đối với OAuth hoặc 3 giây đối với khóa API, backoff lũy thừa với cơ chế bảo vệ chống bầy đàn truy cập đồng thời, thành công sẽ xóa trạng thái lỗi; một khóa đang hạ nhiệt sẽ bị bỏ qua trong khi các khóa cùng nhóm vẫn tiếp tục phục vụ. Lớp 3, khóa model (một model): lỗi 429, 404 hoặc từ chối quyền truy cập theo từng model chỉ khóa model đó, không bao giờ khóa toàn bộ kết nối. Các trạng thái kết thúc (bị cấm, hết hạn, hết tín dụng) sẽ chờ người vận hành; chúng không phải là thời gian hạ nhiệt."/>
+
+#### Nếu toàn bộ nhà cung cấp ngừng hoạt động
+
+**Bộ ngắt mạch của nhà cung cấp** sẽ mở sau 8 lỗi (OAuth) hoặc 12 lỗi (khóa API) với trạng thái 408, 500, 502, 503 hoặc 504. Các combo sẽ bỏ qua nhà cung cấp đó trong khi bộ ngắt đang mở. Sau 60 giây hoặc 30 giây, một yêu cầu thăm dò sẽ quyết định liệu bộ ngắt có đóng lại hay không.
+
+#### Nếu một khóa hoặc tài khoản bị giới hạn tốc độ
+
+**Thời gian hạ nhiệt kết nối** chỉ tạm ngừng kết nối đó, với backoff lũy thừa bắt đầu từ 5 giây (OAuth) hoặc 3 giây (khóa API). Các khóa khác của cùng nhà cung cấp vẫn tiếp tục phục vụ.
+
+#### Nếu một model bị từ chối
+
+**Khóa model** chỉ chặn model đó trên kết nối tương ứng sau lỗi 429, 404 hoặc từ chối quyền truy cập theo từng model. Các model khác trên cùng kết nối vẫn tiếp tục phục vụ.
+
+Các kết nối bị cấm, hết hạn và hết tín dụng là trạng thái kết thúc, không phải thời gian hạ nhiệt: chúng sẽ chờ bạn khắc phục.
+
+<sub>[Công cụ Auto-Combo](docs/routing/AUTO-COMBO.md) · [Hướng dẫn về khả năng phục hồi](docs/architecture/RESILIENCE_GUIDE.md)</sub>
+
+<br/>
+
+## Điều gì làm OmniRoute khác biệt
+
+<img src="./docs/diagrams/comparison-table.svg" width="100%" alt="Điều gì làm OmniRoute khác biệt — ảnh chụp nhanh các tính năng có ngày tháng so với 9router, OpenRouter, CLIProxyAPI và LiteLLM trên 13 khả năng. OmniRoute: 412 nhà cung cấp, hơn 130 nhà cung cấp có ưu đãi miễn phí, 22 chiến lược định tuyến, tính năng nén token với 13 engine, máy chủ MCP tích hợp sẵn với 110 công cụ, giao thức tác tử A2A, bộ nhớ liên tục, các biện pháp bảo vệ, tác tử đám mây, tính năng ẩn dấu vân tay TLS, Desktop/Termux/PWA và giao diện người dùng với 67 ngôn ngữ i18n. OmniRoute được cấp phép MIT và có thể tự lưu trữ. Khả năng và số lượng của các đối thủ cạnh tranh có thể thay đổi; xem phương pháp luận được liên kết."/>
+
+<sub>📊 Phương pháp luận đầy đủ &amp; chi tiết từng tính năng so với 9router, OpenRouter, CLIProxyAPI &amp; LiteLLM → [`docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md`](docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md)</sub>
+
+<br/>
+
+<a id="-support-omniroute"></a>
+<a id="support"></a>
+
+## Hỗ trợ OmniRoute
+
+OmniRoute được cấp phép MIT và được duy trì công khai. Nếu dự án giúp bạn tiết kiệm thời gian hoặc chi phí, đây là những cách bạn có thể giúp duy trì tính độc lập của dự án. Việc tài trợ không bao giờ ảnh hưởng đến định tuyến: tài trợ chỉ mang lại khả năng hiển thị, không ảnh hưởng đến thứ hạng.
+
+<table>
+  <tr><th align="left">Phương thức</th><th align="left">Phù hợp nhất cho</th><th align="left">Liên kết</th></tr>
+  <tr><td nowrap><b>Đánh dấu sao cho repo</b></td><td>Miễn phí và giúp tăng khả năng hiển thị</td><td><a href="https://github.com/cheaper-inference/OmniRoute">Đánh dấu sao cho OmniRoute</a></td></tr>
+  <tr><td nowrap><b>GitHub Sponsors</b></td><td>Một lần hoặc hàng tháng. Không mất phí nền tảng khi tài trợ từ tài khoản cá nhân</td><td><a href="https://github.com/sponsors/diegosouzapw">github.com/sponsors/diegosouzapw</a></td></tr>
+  <tr><td nowrap><b>Ko-fi</b></td><td>Tiền boa một lần nhanh chóng, người tặng không cần đăng ký</td><td><a href="https://ko-fi.com/diegosouzapw">ko-fi.com/diegosouzapw</a></td></tr>
+  <tr><td nowrap><b>Buy Me a Coffee</b></td><td>Một cử chỉ nhỏ, không trang trọng</td><td><a href="https://www.buymeacoffee.com/diegosouzapw">buymeacoffee.com/diegosouzapw</a></td></tr>
+  <tr><td nowrap><b>Liberapay</b></td><td>Định kỳ, do một tổ chức phi lợi nhuận vận hành</td><td><a href="https://liberapay.com/diegosouzapw">liberapay.com/diegosouzapw</a></td></tr>
+  <tr><td nowrap><b>Open Collective</b><br/><sub>công ty, hóa đơn</sub></td><td>Sắp mở: nền tảng tập thể đang chờ đơn vị quản lý tài chính phê duyệt và hiện chưa tiếp nhận đóng góp</td><td><a href="https://opencollective.com/omniroute">opencollective.com/omniroute</a></td></tr>
+  <tr><td nowrap><b>PIX</b> (Brazil)</td><td>Ngay lập tức, không phí</td><td>Mã khóa và mã QR bên dưới</td></tr>
+  <tr><td nowrap><b>Crypto</b></td><td>BTC, ETH, USDT-TRC20, USDC-Solana (Monero sắp có)</td><td>Các địa chỉ bên dưới</td></tr>
+</table>
+
+### Tài trợ với tư cách công ty
+
+Các công ty có thể tài trợ ngay hôm nay từ tài khoản tổ chức GitHub thông qua GitHub Sponsors, nền tảng này cung cấp hình thức thanh toán theo hóa đơn cho các tổ chức. [Trang Open Collective](https://opencollective.com/omniroute) được thiết lập cho các công ty cần hóa đơn và hoạt động kế toán công khai, nhưng chỉ mở sau khi được một đơn vị quản lý tài chính phê duyệt. Việc xử lý thuế sẽ phụ thuộc vào đơn vị đó và quốc gia của bạn. OmniRoute không cam kết rằng khoản đóng góp sẽ được khấu trừ thuế.
+
+### PIX (Brazil)
+
+<img src="docs/assets/pix-qr.png" width="140" align="right" alt="Mã QR PIX của OmniRoute"/>
+
+Mã khóa (ngẫu nhiên): `5d865059-bc44-483a-962d-43ceb80126eb`
+
+Pix sao chép và dán:
+
+```
+00020101021126580014br.gov.bcb.pix01365d865059-bc44-483a-962d-43ceb80126eb5204000053039865802BR5922OMNIROUTE CONTRIBUICAO6006BRASIL62070503***630475DD
+```
+
+<br clear="right"/>
+
+### Crypto
+
+<table>
+  <tr><th align="left">Coin</th><th align="left">Mạng</th><th align="left"><img width="2000" height="0" alt=""> Địa chỉ</th></tr>
+  <tr><td nowrap><b>BTC</b></td><td nowrap>Bitcoin (SegWit)</td><td><code>bc1qh00smz004sy85wyl28v77tenkt3ckl6eaep7fd</code></td></tr>
+  <tr><td nowrap><b>ETH</b></td><td nowrap>Ethereum (ERC20)</td><td><code>0x64Cf6B68A6Ff34288e89172950a2d00102337a84</code></td></tr>
+  <tr><td nowrap><b>USDT</b></td><td nowrap>Tron (TRC20)</td><td><code>TKAF41JpuQrHbKTnsQa9svJE2T192Hvsc2</code></td></tr>
+  <tr><td nowrap><b>USDC</b></td><td nowrap>Solana</td><td><code>2emNNZzVVWQc3FQ2wk9M6qXUQmW8AKdjjL174fXR28Tu</code></td></tr>
+  <tr><td nowrap><b>XMR</b></td><td nowrap>Monero</td><td>Địa chỉ sẽ có sớm</td></tr>
+</table>
+
+> [!IMPORTANT]
+> Chỉ gửi mỗi loại coin trên đúng mạng được hiển thị. Chuyển tiền trên sai mạng có thể khiến mất tiền.
+
+Bạn phát hiện lỗi hoặc có phản hồi? Hãy mở một [Thảo luận](https://github.com/cheaper-inference/OmniRoute/discussions).
+
+<br/>
+
+<p><strong>Ghi chú dành cho nhà phát triển:</strong> Dự án có thể tạo một tệp cục bộ <code>.env</code> trong quá trình npm install/postinstall để thuận tiện cho nhà phát triển. Tệp này được cố ý bỏ qua thông qua <code>.gitignore</code> và tuyệt đối không được commit. Nếu tệp này vô tình được commit, hãy thay đổi mọi bí mật bị lộ và xóa tệp khỏi lịch sử. Xem <a href="docs/DEVELOPER-ENVIRONMENT.md">docs/DEVELOPER-ENVIRONMENT.md</a> để biết hướng dẫn quản lý các tệp môi trường cục bộ và bí mật.</p>
+
+## OmniRoute Radar
+
+Radar là bản sao trực tiếp, có chữ ký của danh mục gói miễn phí ở trên và miễn phí cho tất cả mọi người. Không có tường phí và không có thời gian chờ. Radar hoạt động theo cơ chế tự nguyện và chỉ cho phép GET. Ứng dụng khách OmniRoute không gửi gì đến Radar: không lời nhắc, lưu lượng truy cập, cấu hình nhà cung cấp hay dữ liệu đo từ xa về mức sử dụng.
+
+Các con số ở trên lấy từ danh mục đi kèm với bản phát hành này. Radar có thể hiển thị dữ liệu mới hơn giữa các bản phát hành. Các ưu đãi và chương trình khuyến mãi miễn phí mới được bổ sung mỗi tuần. Hãy theo dõi con số thực tế tăng lên trên Radar.
+
+**[OmniRoute Radar →](docs/frameworks/RADAR.md)**
+
+<br/>
+
+## Có gì mới
+
+<a id="v3854"></a>
+
+### v3.8.54 (2026-11-17)
+
+Bản phát hành mới nhất. [Ghi chú phát hành](https://github.com/cheaper-inference/OmniRoute/releases/tag/v3.8.54).
+
+- **Định tuyến tài khoản.** Đánh dấu các tài khoản combo Auto là Ưu tiên, Bình thường, Dự phòng hoặc Loại trừ. Bật chuyển đổi dự phòng sang tài khoản cùng nhóm khi tài khoản ưu tiên phản hồi chậm. [Auto-Combo](docs/routing/AUTO-COMBO.md#account-preferences-for-saved-auto-combos) · [PR #19259](https://github.com/cheaper-inference/OmniRoute/pull/19259)
+- **Chiến lược combo mới.** `expiry-first` ưu tiên hạn ngạch sắp hết hạn. `jev` sử dụng System One để chọn mục tiêu và các phương án dự phòng cho mục tiêu đó. [Auto-Combo](docs/routing/AUTO-COMBO.md)
+- **Combo theo endpoint.** Đặt các mục tiêu và chiến lược riêng cho chat, tìm kiếm và truy xuất, embeddings, rerank, hình ảnh, video, nhạc, OCR và âm thanh. [PR #18731](https://github.com/cheaper-inference/OmniRoute/pull/18731)
+- **Pipeline tác vụ tự chủ.** Các vòng công cụ lặp lại với kết quả không thay đổi hoặc các lần thất bại liên tiếp sẽ chuyển quyền điều khiển về cho bộ lập kế hoạch. [PR #19318](https://github.com/cheaper-inference/OmniRoute/pull/19318)
+- **Điều khiển khóa API.** Lưu các chính sách có thể tái sử dụng mà không chứa thông tin bí mật và đặt giới hạn chi tiêu luân phiên trong năm giờ cho từng khóa. [Mẫu khóa](docs/guides/KEY-TEMPLATES.md) · [PR #18362](https://github.com/cheaper-inference/OmniRoute/pull/18362)
+- **Đăng nhập nhà cung cấp.** Sử dụng Đăng nhập bằng ChatGPT cho Responses API công khai hoặc đăng nhập vào Microsoft 365 Copilot bằng tài khoản cơ quan hoặc trường học. [PR #15201](https://github.com/cheaper-inference/OmniRoute/pull/15201) · [Microsoft 365 Copilot](docs/providers/COPILOT-M365.md)
+- **Nhà cung cấp mới.** Replicate bổ sung chat, cùng các trình kết nối mới cho Cerebrium, Hetzner Inference và Grokified. [PR #19206](https://github.com/cheaper-inference/OmniRoute/pull/19206)
+
+<a id="v3853"></a>
+
+### v3.8.53 (2026-11-06)
+
+Bảng điều khiển được thiết kế lại, trung tâm chi phí nhóm, Entra ID cho quyền truy cập API, đăng nhập bảng điều khiển bằng xác thực hai yếu tố và các manifest Kubernetes. [Ghi chú phát hành](https://github.com/cheaper-inference/OmniRoute/releases/tag/v3.8.53).
+
+<a id="v3852"></a>
+
+### v3.8.52 (2026-10-19)
+
+Chế độ headless, bộ lọc khám phá model, ghim model theo từng khóa, bộ định tuyến Nadir và sidecar nén LLMLingua. [Ghi chú phát hành](https://github.com/cheaper-inference/OmniRoute/releases/tag/v3.8.52).
+
+<a id="v3851"></a>
+
+### v3.8.51 (2026-09-30)
+
+Định tuyến ưu tiên gói đăng ký, chiến lược `quota-weighted`, bảng điều khiển điều phối, hỗ trợ ngôn ngữ mở rộng và plugin OpenCode v2. [Ghi chú phát hành](https://github.com/cheaper-inference/OmniRoute/releases/tag/v3.8.51).
+
+<a id="v3850"></a>
+
+### v3.8.50 (2026-08-26)
+
+Modality Bridge, danh mục Radar tự nguyện, ủy quyền đội máy OmniConductor và hỗ trợ kết nối ứng dụng máy tính với một máy chủ đang chạy. [Ghi chú phát hành](https://github.com/cheaper-inference/OmniRoute/releases/tag/v3.8.50).
+
+Xem [CHANGELOG.md](CHANGELOG.md) để biết tất cả thay đổi và [ROADMAP.md](ROADMAP.md) để biết các công việc đã lên kế hoạch.
+
+<br/>
+
+## CLI & tác nhân lập trình tương thích
+
+Danh mục dashboard liệt kê **39 tích hợp** (28 công cụ lập trình và 11 tác nhân). Tệp kê khai CLI bổ sung Gemini CLI, khởi chạy bằng `omniroute run`, cùng bốn công cụ mà hệ thống chỉ có thể phát hiện. Trong số đó, **8** công cụ khởi chạy bằng `omniroute run`, **12** công cụ có thể được thiết lập bằng `omniroute configure`, và **16** công cụ có lệnh `setup-*` riêng. Hãy chọn cách phù hợp với nhu cầu của bạn.
+
+### Nếu bạn muốn khởi chạy một công cụ bằng một lệnh
+
+`omniroute run` khởi động công cụ với URL và khóa của OmniRoute trong môi trường của công cụ. Không có dữ liệu nào được ghi vào đĩa.
+
+<table>
+  <tr>
+    <td align="center" width="96"><a href="https://github.com/anthropics/claude-code"><img src="./public/providers/claude.svg" width="40" height="40" alt="Claude Code"/><br/><sub><b>Claude Code</b></sub></a></td>
+    <td align="center" width="96"><a href="https://github.com/openai/codex"><img src="./public/providers/codex.svg" width="40" height="40" alt="Codex CLI"/><br/><sub><b>Codex CLI</b></sub></a></td>
+    <td align="center" width="96"><img src="./public/providers/gemini.svg" width="40" height="40" alt="Gemini CLI"/><br/><sub><b>Gemini CLI</b></sub></td>
+    <td align="center" width="96"><a href="https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/qwen-color.svg" width="40" height="40" alt="Qwen Code"/><br/><sub><b>Qwen Code</b></sub></a></td>
+    <td align="center" width="96"><a href="https://github.com/anomalyco/opencode"><img src="./docs/assets/cli-icons/opencode-tile.svg" width="40" height="40" alt="OpenCode"/><br/><sub><b>OpenCode</b></sub></a></td>
+    <td align="center" width="96"><a href="https://aider.chat/docs/config/options.html"><img src="./docs/assets/cli-icons/aider-tile.svg" width="40" height="40" alt="Aider"/><br/><sub><b>Aider</b></sub></a></td>
+    <td align="center" width="96"><a href="https://block.github.io/goose/"><picture><source media="(prefers-color-scheme:dark)" srcset="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-png@1.91.0/dark/goose.png"/><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/goose.svg" width="40" height="40" alt="Goose"/></picture><br/><sub><b>Goose</b></sub></a></td>
+    <td align="center" width="96"><a href="https://github.com/whycorporation/whycodes"><img src="./docs/assets/cli-icons/whycodes-tile.svg" width="40" height="40" alt="WhyCodes"/><br/><sub><b>WhyCodes</b></sub></a></td>
+  </tr>
+</table>
+
+```bash
+omniroute run claude   --model openai/gpt-5.4          # Claude Code
+omniroute run codex    --model glm/glm-5.2             # Codex CLI
+omniroute run aider    --model glm/glm-5.2 -- --message "reply OK"
+omniroute run goose    --model glm/glm-5.2
+omniroute run opencode --model glm/glm-5.2 -- run "reply OK"
+omniroute run qwen     --model glm/glm-5.2 -- -p "reply OK"
+omniroute run gemini   --model glm/glm-5.2 -- --skip-trust -p "reply OK"
+omniroute setup-whycodes && omniroute run whycodes --model glm/glm-5.2
+
+# Hoặc chọn nhà cung cấp và mô hình một cách tương tác, rồi ghi cấu hình riêng của công cụ:
+omniroute configure codex   # cũng có: claude opencode qwen aider goose gemini whycodes cline continue kilo 5dive
+```
+
+Mọi lệnh đều tuân theo ngữ cảnh từ xa đang hoạt động (`omniroute connect <host>`). `--dry-run` in ra chính xác các biến môi trường và đối số mà không chạy bất kỳ thao tác nào, còn `--api-key-env NAME` giữ khóa khỏi lịch sử shell của bạn. Qwen Code và Gemini CLI chạy trong một thư mục home tạm thời, thư mục này sẽ bị xóa khi thoát. WhyCodes chỉ đọc nhà cung cấp từ `config.toml`, vì vậy hãy chạy `setup-whycodes` một lần trước `run whycodes`. → [Tích hợp CLI](docs/guides/CLI-INTEGRATIONS.md)
+
+### Nếu bạn muốn OmniRoute ghi cấu hình của công cụ
+
+`omniroute configure <tool>` cho phép bạn chọn nhà cung cấp và mô hình, sau đó ghi tệp cấu hình riêng của công cụ. Tám mục tiêu khởi chạy đều hỗ trợ lệnh này, cùng với bốn công cụ bên dưới. Bốn công cụ khác thay vào đó có lệnh `setup-*` riêng.
+
+<table>
+  <tr>
+    <td align="center" width="96"><a href="https://docs.cline.bot/"><picture><source media="(prefers-color-scheme:dark)" srcset="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-png@1.91.0/dark/cline.png"/><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/cline.svg" width="40" height="40" alt="Cline"/></picture><br/><sub><b>Cline</b></sub></a></td>
+    <td align="center" width="96"><a href="https://docs.continue.dev/"><img src="./public/providers/continue.svg" width="40" height="40" alt="Continue"/><br/><sub><b>Continue</b></sub></a></td>
+    <td align="center" width="96"><a href="https://github.com/Kilo-Org/kilocode"><img src="./docs/assets/cli-icons/kilo-tile.svg" width="40" height="40" alt="Kilo Code"/><br/><sub><b>Kilo Code</b></sub></a></td>
+    <td align="center" width="96"><a href="https://5dive.ai"><img src="./docs/assets/cli-icons/5dive-tile.svg" width="40" height="40" alt="5dive"/><br/><sub><b>5dive</b></sub></a></td>
+    <td align="center" width="96"><a href="https://docs.cursor.com/settings/models"><img src="./public/providers/cursor.svg" width="40" height="40" alt="Cursor"/><br/><sub><b>Cursor</b></sub></a></td>
+    <td align="center" width="96"><a href="https://docs.roocode.com/"><img src="./docs/assets/cli-icons/roocode-themed.svg" width="40" height="40" alt="Roo Code"/><br/><sub><b>Roo Code</b></sub></a></td>
+    <td align="center" width="96"><a href="https://github.com/charmbracelet/crush"><img src="./docs/assets/cli-icons/crush-tile.svg" width="40" height="40" alt="Crush"/><br/><sub><b>Crush</b></sub></a></td>
+    <td align="center" width="96"><a href="https://zed.dev/docs/ai/llm-providers#openai-api-compatible"><img src="./public/providers/zed-hosted.svg" width="40" height="40" alt="Zed"/><br/><sub><b>Zed</b></sub></a></td>
+  </tr>
+</table>
+
+| <img width="2000" height="0" alt=""> Công cụ                                                 | Lệnh                           | Nội dung được ghi                       |
+| -------------------------------------------------------------------------------------------- | ------------------------------ | --------------------------------------- |
+| [Claude Code](https://github.com/anthropics/claude-code)                                     | `omniroute configure claude`   | ~/.claude/settings.json                 |
+| [Codex CLI](https://github.com/openai/codex)                                                 | `omniroute configure codex`    | ~/.codex/config.toml                    |
+| Gemini CLI                                                                                   | `omniroute configure gemini`   | ~/.gemini/settings.json                 |
+| [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/) | `omniroute configure qwen`     | ~/.qwen/settings.json                   |
+| [OpenCode](https://github.com/anomalyco/opencode)                                            | `omniroute configure opencode` | ~/.config/opencode/opencode.json        |
+| [Aider](https://aider.chat/docs/config/options.html)                                         | `omniroute configure aider`    | ~/.aider.conf.yml                       |
+| [Goose](https://block.github.io/goose/)                                                      | `omniroute configure goose`    | ~/.config/goose/config.yaml             |
+| [WhyCodes](https://github.com/whycorporation/whycodes)                                       | `omniroute configure whycodes` | ~/.whycodes/config.toml                 |
+| [Cline](https://docs.cline.bot/)                                                             | `omniroute configure cline`    | ~/.cline/data/globalState.json          |
+| [Continue](https://docs.continue.dev/)                                                       | `omniroute configure continue` | ~/.continue/config.yaml                 |
+| [Kilo Code](https://github.com/Kilo-Org/kilocode)                                            | `omniroute configure kilo`     | ~/.local/share/kilo/auth.json           |
+| [5dive](https://5dive.ai)                                                                    | `omniroute configure 5dive`    | hồ sơ xác thực 5dive                    |
+| [Cursor](https://docs.cursor.com/settings/models)                                            | `omniroute setup-cursor`       | Không có; in các bước cài đặt Cursor    |
+| [Roo Code](https://docs.roocode.com/)                                                        | `omniroute setup-roo`          | JSON nhập của Roo và con trỏ autoImport |
+| [Crush](https://github.com/charmbracelet/crush)                                              | `omniroute setup-crush`        | ~/.config/crush/crush.json              |
+| [Zed](https://zed.dev/docs/ai/llm-providers#openai-api-compatible)                           | `omniroute setup-zed`          | settings.json của Zed                   |
+
+### Nếu công cụ của bạn chỉ nhận URL cơ sở
+
+Các mục trong danh mục này có hướng dẫn riêng cho từng công cụ trên bảng điều khiển. Đặt URL cơ sở tương thích với OpenAI hoặc Anthropic của công cụ thành `http://localhost:20128/v1` và sử dụng khóa API OmniRoute. Ba công cụ trong số đó (Factory Droid, Cursor Agent CLI và Warp AI) chỉ hỗ trợ một phần URL cơ sở tùy chỉnh.
+
+<table>
+  <tr>
+    <td align="center" width="96"><a href="https://github.com/Hmbown/CodeWhale"><img src="./docs/assets/cli-icons/codewhale-tile.svg" width="40" height="40" alt="CodeWhale"/><br/><sub><b>CodeWhale</b></sub></a></td>
+    <td align="center" width="96"><a href="https://github.com/hunterbown/deepseek-tui"><img src="./public/providers/deepseek.svg" width="40" height="40" alt="DeepSeek TUI"/><br/><sub><b>DeepSeek TUI</b></sub></a></td>
+    <td align="center" width="96"><img src="./public/providers/factory.svg" width="40" height="40" alt="Factory Droid"/><br/><sub><b>Factory Droid</b></sub></td>
+    <td align="center" width="96"><a href="https://github.com/antinomyhq/forge"><img src="./docs/assets/cli-icons/forge-tile.svg" width="40" height="40" alt="ForgeCode"/><br/><sub><b>ForgeCode</b></sub></a></td>
+    <td align="center" width="96"><a href="https://x.ai/cli"><img src="./public/providers/grok.svg" width="40" height="40" alt="Grok Build"/><br/><sub><b>Grok Build</b></sub></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="96"><picture><source media="(prefers-color-scheme:dark)" srcset="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-png@1.91.0/dark/nousresearch.png"/><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/nousresearch.svg" width="40" height="40" alt="Hermes Agent"/></picture><br/><sub><b>Hermes Agent</b></sub></td>
+    <td align="center" width="96"><a href="https://github.com/1jehuang/jcode"><img src="./docs/assets/cli-icons/jcode-tile.svg" width="40" height="40" alt="jcode"/><br/><sub><b>jcode</b></sub></a></td>
+    <td align="center" width="96"><a href="https://docs.letta.com"><img src="./docs/assets/cli-icons/letta-tile.svg" width="40" height="40" alt="Letta CLI"/><br/><sub><b>Letta CLI</b></sub></a></td>
+    <td align="center" width="96"><a href="https://github.com/can1357/oh-my-pi"><img src="./docs/assets/cli-icons/omp-tile.svg" width="40" height="40" alt="Oh My Pi"/><br/><sub><b>Oh My Pi</b></sub></a></td>
+    <td align="center" width="96"><img src="./public/providers/openclaw.svg" width="40" height="40" alt="OpenClaw"/><br/><sub><b>OpenClaw</b></sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="96"><a href="https://github.com/badlogic/pi"><img src="./docs/assets/cli-icons/pi-tile.svg" width="40" height="40" alt="Pi"/><br/><sub><b>Pi</b></sub></a></td>
+    <td align="center" width="96"><a href="https://github.com/PrimeIntellect-ai/prime-agent"><img src="./docs/assets/cli-icons/prime-agent-tile.svg" width="40" height="40" alt="Prime Agent"/><br/><sub><b>Prime Agent</b></sub></a></td>
+    <td align="center" width="96"><a href="https://github.com/leonardcser/smelt"><img src="./docs/assets/cli-icons/smelt-tile.svg" width="40" height="40" alt="Smelt"/><br/><sub><b>Smelt</b></sub></a></td>
+    <td align="center" width="96"><a href="https://github.com/asheshgoplani/agent-deck"><img src="./docs/assets/cli-icons/agent-deck-tile.svg" width="40" height="40" alt="Agent Deck"/><br/><sub><b>Agent Deck</b></sub></a></td>
+    <td align="center" width="96"><a href="https://code.visualstudio.com/docs/copilot/overview"><img src="./public/providers/copilot.svg" width="40" height="40" alt="GitHub Copilot"/><br/><sub><b>GitHub Copilot</b></sub></a></td>
+  </tr>
+  <tr>
+    <td align="center" width="96"><a href="https://docs.cursor.com/advanced/api"><img src="./public/providers/cursor.svg" width="40" height="40" alt="Cursor Agent CLI"/><br/><sub><b>Cursor Agent CLI</b></sub></a></td>
+    <td align="center" width="96"><a href="https://docs.openinterpreter.com/"><img src="./docs/assets/cli-icons/interpreter-tile.svg" width="40" height="40" alt="Open Interpreter"/><br/><sub><b>Open Interpreter</b></sub></a></td>
+    <td align="center" width="96"><a href="https://github.com/Gitlawb/openclaude"><img src="./docs/assets/cli-icons/openclaude-tile.svg" width="40" height="40" alt="OpenClaude"/><br/><sub><b>OpenClaude</b></sub></a></td>
+    <td align="center" width="96"><a href="https://docs.warp.dev/"><img src="./docs/assets/cli-icons/warp-tile.svg" width="40" height="40" alt="Warp AI"/><br/><sub><b>Warp AI</b></sub></a></td>
+    <td align="center" width="96"><img src="./public/providers/cli-generic.svg" width="40" height="40" alt="CLI tùy chỉnh"/><br/><sub><b>CLI tùy chỉnh</b></sub></td>
+  </tr>
+</table>
+
+```bash
+export OPENAI_BASE_URL=http://localhost:20128/v1
+export OPENAI_API_KEY=<your OmniRoute API key>
+```
+
+### Nếu công cụ của bạn không có tùy chọn URL cơ sở hoặc chỉ được phát hiện
+
+Các công cụ này không chấp nhận URL cơ sở tùy chỉnh. ZCode kết nối thông qua máy chủ ứng dụng cục bộ của mình, Antigravity và Kiro kết nối thông qua các đích MITM của OmniRoute, còn Hermes có một mục chỉ dành cho hướng dẫn (hãy sử dụng Hermes Agent để thiết lập URL cơ sở). Amp, Devin CLI, Qoder CLI và Windsurf được phát hiện trên máy của bạn nhưng không có trong danh mục.
+
+<table>
+  <tr>
+    <td align="center" width="96"><a href="https://zcode.z.ai"><img src="./public/providers/zhipu.svg" width="40" height="40" alt="ZCode"/><br/><sub><b>ZCode</b></sub></a></td>
+    <td align="center" width="96"><picture><source media="(prefers-color-scheme:dark)" srcset="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-png@1.91.0/dark/nousresearch.png"/><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/nousresearch.svg" width="40" height="40" alt="Hermes"/></picture><br/><sub><b>Hermes</b></sub></td>
+    <td align="center" width="96"><img src="./docs/assets/cli-icons/antigravity-tile.svg" width="40" height="40" alt="Antigravity"/><br/><sub><b>Antigravity</b></sub></td>
+    <td align="center" width="96"><img src="./public/providers/kiro.svg" width="40" height="40" alt="Kiro"/><br/><sub><b>Kiro</b></sub></td>
+    <td align="center" width="96"><img src="./docs/assets/cli-icons/amp-tile.svg" width="40" height="40" alt="Amp"/><br/><sub><b>Amp</b></sub></td>
+    <td align="center" width="96"><img src="./docs/assets/cli-icons/devin-tile.svg" width="40" height="40" alt="Devin CLI"/><br/><sub><b>Devin CLI</b></sub></td>
+    <td align="center" width="96"><picture><source media="(prefers-color-scheme:dark)" srcset="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-png@1.91.0/dark/qoder-color.png"/><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/qoder-color.svg" width="40" height="40" alt="Qoder CLI"/></picture><br/><sub><b>Qoder CLI</b></sub></td>
+    <td align="center" width="96"><img src="./public/providers/windsurf.svg" width="40" height="40" alt="Windsurf"/><br/><sub><b>Windsurf</b></sub></td>
+  </tr>
+</table>
+
+### Cũng được báo cáo là hoạt động
+
+deyin.ai và Zoo Code không có trong danh mục hoặc bản kê khai CLI. Hãy cấu hình chúng dưới dạng các ứng dụng khách tương thích với OpenAI chung.
+
+<table>
+  <tr>
+    <td align="center" width="96"><a href="https://deyin.ai"><img src="./public/deyin.svg" width="40" height="40" alt="deyin.ai"/><br/><sub><b>deyin.ai</b></sub></a></td>
+    <td align="center" width="96"><a href="https://github.com/Zoo-Code-Org/Zoo-Code"><img src="./docs/assets/cli-icons/zoo-code-tile.svg" width="40" height="40" alt="Zoo Code"/><br/><sub><b>Zoo Code</b></sub></a></td>
+  </tr>
+</table>
+
+<sub>Các ô văn bản màu xám đánh dấu những công cụ có biểu tượng không được lưu trữ trong kho lưu trữ này; chúng là các trình giữ chỗ, không phải logo của dự án. Hướng dẫn thiết lập theo từng công cụ → [`docs/reference/CLI-TOOLS.md`](docs/reference/CLI-TOOLS.md) · Các gói OpenCode: [`@omniroute/opencode-plugin`](https://www.npmjs.com/package/@omniroute/opencode-plugin) (OpenCode v1, được cài đặt bằng `omniroute setup opencode`) và [`@omniroute/opencode-plugin-v2`](https://www.npmjs.com/package/@omniroute/opencode-plugin-v2) (OpenCode v2). `@omniroute/opencode-provider` phiên bản cũ đã bị ngừng hỗ trợ.</sub>
+
+<a id="ai-providers"></a>
+
+## 412 Nhà cung cấp AI, 50 nhà cung cấp có quyền truy cập miễn phí
+
+Mỗi con số đếm một khía cạnh khác nhau. Không có con số nào được cộng vào con số khác.
+
+<img src="./docs/diagrams/provider-numbers.svg" width="100%" alt="Mỗi con số đếm gì. 412 nhà cung cấp đã đăng ký. Hơn 130 nhà cung cấp được đánh dấu là có ưu đãi miễn phí. 50 nhà cung cấp có quyền truy cập miễn phí: 47 nhà cung cấp có khóa API, 2 nhà cung cấp không cần khóa, 1 nhà cung cấp thông qua tài khoản công cụ và 0 nhà cung cấp thông qua trò chuyện web. 296 hàng danh mục có quyền truy cập miễn phí, 262 mô hình miễn phí riêng biệt, 40 nhà cung cấp định kỳ hoặc không cần khóa, và 26 nhóm có hạn ngạch được công bố. Khoảng 11,7 tỷ token miễn phí mỗi tháng khi cộng mọi hàng danh mục, bao gồm cả các ưu đãi đã kết thúc; khoảng 111 triệu mỗi tháng nếu tính mỗi hạn ngạch dùng chung một lần."/>
+
+<sub>Danh mục trò chuyện: danh sách mô hình tĩnh từ 255 trong số các nhà cung cấp, 3.335 cặp nhà cung cấp/mô hình, 1.614 ID mô hình thô riêng biệt.</sub>
+
+### Mọi phòng thí nghiệm lớn — thông qua một endpoint
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="center" width="80"><picture><source media="(prefers-color-scheme:dark)" srcset="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-png@1.91.0/dark/openai.png"/><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/openai.svg" width="40" alt="OpenAI"/></picture><br/><sub>OpenAI</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/claude-color.svg" width="40" alt="Anthropic"/><br/><sub>Anthropic</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/gemini-color.svg" width="40" alt="Gemini"/><br/><sub>Gemini</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><picture><source media="(prefers-color-scheme:dark)" srcset="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-png@1.91.0/dark/grok.png"/><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/grok.svg" width="40" alt="xAI Grok"/></picture><br/><sub>xAI Grok</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/deepseek-color.svg" width="40" alt="DeepSeek"/><br/><sub>DeepSeek</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/mistral-color.svg" width="40" alt="Mistral"/><br/><sub>Mistral</sub><br/><sub>                           </sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/qwen-color.svg" width="40" alt="Qwen"/><br/><sub>Qwen</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/meta-color.svg" width="40" alt="Meta Llama"/><br/><sub>Meta Llama</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><picture><source media="(prefers-color-scheme:dark)" srcset="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-png@1.91.0/dark/groq.png"/><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/groq.svg" width="40" alt="Groq"/></picture><br/><sub>Groq</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/nvidia-color.svg" width="40" alt="NVIDIA"/><br/><sub>NVIDIA</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/minimax-color.svg" width="40" alt="MiniMax"/><br/><sub>MiniMax</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/cohere-color.svg" width="40" alt="Cohere"/><br/><sub>Cohere</sub><br/><sub>                           </sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/perplexity-color.svg" width="40" alt="Perplexity"/><br/><sub>Perplexity</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/huggingface-color.svg" width="40" alt="Hugging Face"/><br/><sub>HuggingFace</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/together-color.svg" width="40" alt="Together"/><br/><sub>Together</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/fireworks-color.svg" width="40" alt="Fireworks"/><br/><sub>Fireworks</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/cloudflare-color.svg" width="40" alt="Cloudflare"/><br/><sub>Cloudflare</sub><br/><sub>                           </sub></td>
+    <td align="center" width="80"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/baidu-color.svg" width="40" alt="Baidu"/><br/><sub>Baidu</sub><br/><sub>                           </sub></td>
+  </tr>
+</table>
+
+<sub>Đã hiển thị 18 trong số 412 nhà cung cấp đã đăng ký. Xem tất cả trong [Tài liệu tham khảo về nhà cung cấp](docs/reference/PROVIDER_REFERENCE.md).</sub>
+
+</div>
+
+### Miễn phí mỗi ngày hoặc mỗi tháng
+
+Các nhà cung cấp này cung cấp quyền truy cập miễn phí định kỳ hoặc không cần khóa.
+
+<table>
+  <tr>
+    <td align="center" width="150"><img src="./docs/assets/provider-icons/kilo-gateway-tile.svg" width="42" alt="Kilo Gateway"/><br/><b>Kilo Gateway</b><br/><sub>Định kỳ<br/>Kilo Auto Free, Tencent Hy3<br/>12 mô hình miễn phí, không có giới hạn token được công bố</sub></td>
+    <td align="center" width="150"><img src="./public/providers/requesty.svg" width="42" alt="Requesty"/><br/><b>Requesty</b><br/><sub>Định kỳ<br/>GPT-OSS 120B, Nemotron 3 Nano 30B<br/>Khoảng 200 yêu cầu/ngày</sub></td>
+    <td align="center" width="150"><img src="./public/providers/zhipu.svg" width="42" alt="Z.AI GLM"/><br/><b>Z.AI GLM</b><br/><sub>Định kỳ<br/>GLM-4.7-Flash, GLM-4.5-Flash<br/>Không có giới hạn token được công bố</sub></td>
+    <td align="center" width="150"><img src="./public/providers/baidu.svg" width="42" alt="Baidu ERNIE"/><br/><b>Baidu ERNIE</b><br/><sub>Định kỳ<br/>ERNIE 4.0 8K<br/>Không có giới hạn token được công bố</sub></td>
+    <td align="center" width="150"><img src="./docs/assets/provider-icons/pollinations-themed.svg" width="42" alt="Pollinations"/><br/><b>Pollinations</b><br/><sub>Không cần khóa<br/>24 mô hình, không cần khóa<br/>Quyền truy cập ẩn danh được cung cấp trên cơ sở nỗ lực tốt nhất</sub></td>
+    <td align="center" width="150"><img src="./public/providers/cloudflare.svg" width="42" alt="Cloudflare Workers AI"/><br/><b>Cloudflare Workers AI</b><br/><sub>Hằng ngày<br/>9 mô hình<br/>10K Neurons/ngày</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="150"><img src="./public/providers/nvidia.svg" width="42" alt="NVIDIA NIM"/><br/><b>NVIDIA NIM</b><br/><sub>Định kỳ<br/>Gemma 4 31B, Nemotron 3.5 Super<br/>Khoảng 40 RPM</sub></td>
+    <td align="center" width="150"><img src="./public/providers/openrouter.svg" width="42" alt="OpenRouter"/><br/><b>OpenRouter</b><br/><sub>Hằng ngày<br/>Các mô hình <code>:free</code><br/>Nạp thêm $10 một lần sẽ nâng giới hạn lên 1.000 yêu cầu/ngày</sub></td>
+    <td align="center" width="150"><img src="./public/providers/gemini.svg" width="42" alt="Gemini"/><br/><b>Gemini</b><br/><sub>Định kỳ<br/>Gemini 2.5 Flash, Gemini 3 Flash Preview<br/>Bị giới hạn tốc độ, không có giới hạn token được công bố</sub></td>
+    <td align="center" width="150"><img src="./public/providers/groq.svg" width="42" alt="Groq"/><br/><b>Groq</b><br/><sub>Hằng ngày<br/>GPT-OSS 120B, GPT-OSS 20B<br/>Giới hạn hằng ngày cho mỗi mô hình</sub></td>
+    <td align="center" width="150"><img src="./public/providers/cohere.svg" width="42" alt="Cohere"/><br/><b>Cohere</b><br/><sub>Hằng tháng<br/>Dòng Command A<br/>Khoảng 800K token/tháng</sub></td>
+    <td align="center" width="150"><img src="./public/providers/morph.svg" width="42" alt="Morph"/><br/><b>Morph</b><br/><sub>Hằng tháng<br/>morph-v3-large, morph-v3-fast<br/>200 yêu cầu/tháng</sub></td>
+  </tr>
+</table>
+
+### Tín dụng dùng thử và khi đăng ký
+
+Các gói dùng thử và tín dụng khi đăng ký này là những ưu đãi một lần, sẽ hết hoặc hết hạn.
+
+<table>
+  <tr>
+    <td align="center" width="150"><img src="./public/providers/cerebras.svg" width="42" alt="Cerebras"/><br/><b>Cerebras</b><br/><sub>GLM 4.7, GPT-OSS 120B<br/>Tín dụng $5 dùng một lần, có hiệu lực trong 30 ngày. Yêu cầu thẻ.</sub></td>
+    <td align="center" width="150"><picture><source media="(prefers-color-scheme:dark)" srcset="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-png@1.91.0/dark/qoder-color.png"/><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/qoder-color.svg" width="42" alt="Qoder"/></picture><br/><b>Qoder</b><br/><sub>Qwen3.8-Max-Preview, Kimi-K3<br/>Tín dụng khi đăng ký cho 9 mô hình</sub></td>
+    <td align="center" width="150"><img src="https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@1.91.0/icons/siliconcloud-color.svg" width="42" alt="SiliconFlow"/><br/><b>SiliconFlow</b><br/><sub>Các mô hình $0 do SiliconFlow liệt kê<br/>Tín dụng $1, cùng các mô hình $0 sau khi xác minh danh tính</sub></td>
+    <td align="center" width="150"><img src="./public/providers/deepseek.svg" width="42" alt="DeepSeek"/><br/><b>DeepSeek</b><br/><sub>DeepSeek V4 Pro, V4 Flash<br/>5M token khi đăng ký, không cần thẻ</sub></td>
+    <td align="center" width="150"><img src="./public/providers/fireworks.svg" width="42" alt="Fireworks"/><br/><b>Fireworks</b><br/><sub>DeepSeek V4, GLM 5.1<br/>Tín dụng khởi đầu $1</sub></td>
+    <td align="center" width="150"><img src="./public/providers/hyperbolic.svg" width="42" alt="Hyperbolic"/><br/><b>Hyperbolic</b><br/><sub>QwQ 32B, DeepSeek R1<br/>Tín dụng dùng thử $1–5</sub></td>
+  </tr>
+</table>
+
+Giới hạn và điều kiện đủ điều kiện của nhà cung cấp có thể thay đổi; hãy kiểm tra nhà cung cấp trước khi dựa vào một hạn ngạch. Danh mục đầy đủ → [Tài liệu tham khảo nhà cung cấp](docs/reference/PROVIDER_REFERENCE.md) · Giới hạn, nhóm và phép tính ngân sách → [Các gói miễn phí](docs/reference/FREE_TIERS.md) · Mức sử dụng trực tiếp → <code>/dashboard/free-tiers</code>
+
+## OmniRoute chạy ở đâu
+
+> Một máy chủ, nhiều nơi sử dụng: cài đặt npm toàn cục, container, ứng dụng desktop, thanh menu macOS hoặc điện thoại Android. Sau đó, các client kết nối với máy chủ từ trình duyệt, VS Code hoặc OpenCode.
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/omniroute"><img src="https://img.shields.io/npm/dm/omniroute?logo=npm&label=npm%20downloads&color=e5ac82&labelColor=20211c" alt="lượt tải npm mỗi tháng"/></a>
+  <a href="https://hub.docker.com/r/cheaperinference/omniroute"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fcheaper-inference%2FOmniRoute%2FHEAD%2Fdocs%2Fbadges%2Fdocker-pulls.json&color=e5ac82&labelColor=20211c" alt="lượt tải Docker tổng hợp của diegosouzapw/omniroute và cheaperinference/omniroute"/></a>
+  <a href="https://github.com/cheaper-inference/OmniRoute/releases"><img src="https://img.shields.io/github/downloads/cheaper-inference/OmniRoute/total?logo=github&label=release%20asset%20downloads&color=e5ac82&labelColor=20211c" alt="lượt tải nội dung phát hành GitHub"/></a>
+  <a href="https://open-vsx.org/extension/diegosouzapw/omnicopilot"><img src="https://img.shields.io/open-vsx/v/diegosouzapw/omnicopilot?label=OmniCopilot%20on%20Open%20VSX&color=e5ac82&labelColor=20211c" alt="phiên bản OmniCopilot trên Open VSX"/></a>
+  <a href="https://github.com/zoispag/omniroute-tray/releases"><img src="https://img.shields.io/github/downloads/zoispag/omniroute-tray/total?logo=apple&label=OmniRouteTray%20downloads&color=e5ac82&labelColor=20211c" alt="lượt tải DMG của OmniRouteTray"/></a>
+</p>
+
+### Chạy máy chủ
+
+<table>
+  <tr><th align="left">Nền tảng</th><th align="left">Cài đặt</th><th align="left">Ghi chú</th></tr>
+  <tr><td align="left" nowrap><b>npm (Node.js)</b></td><td align="left" nowrap><code>npm install -g --ignore-scripts --include=optional omniroute</code> → <code>omniroute</code></td><td align="left">Windows, macOS và Linux. Node.js <code>&gt;=22.22.2 &lt;23</code> hoặc <code>&gt;=24 &lt;27</code></td></tr>
+  <tr><td align="left" nowrap><b>Docker</b></td><td align="left"><code>docker run -d -p 20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest</code></td><td align="left"><code>linux/amd64</code> và <code>linux/arm64</code>. Các image trước đó và kênh <code>next</code> vẫn dùng <code>diegosouzapw/omniroute</code></td></tr>
+  <tr><td align="left" nowrap><b>Podman</b></td><td align="left" nowrap><code>podman compose</code> hoặc Quadlet</td><td align="left">Các unit dựng sẵn trong <a href="contrib/podman/README.md"><code>contrib/podman</code></a></td></tr>
+  <tr><td align="left" nowrap><b>Máy chủ không giao diện / VPS</b></td><td align="left" nowrap><code>omniroute serve --headless</code></td><td align="left">Chỉ API, tắt dashboard. Gói Compose được tăng cường bảo mật trong <a href="contrib/vps/README.md"><code>contrib/vps</code></a></td></tr>
+  <tr><td align="left" nowrap><b>Ứng dụng desktop (Electron)</b></td><td align="left" nowrap><a href="https://github.com/cheaper-inference/OmniRoute/releases/latest">Tải xuống từ Releases</a></td><td align="left">Windows <code>.exe</code>, macOS <code>.dmg</code> (Intel và Apple Silicon), Linux <code>.AppImage</code> và <code>.deb</code> (x64 và arm64)</td></tr>
+  <tr><td align="left" nowrap><b>Khay hệ thống từ CLI</b></td><td align="left" nowrap><code>omniroute serve --tray</code></td><td align="left">macOS, Windows và Linux có giao diện đồ họa. Menu khay mở dashboard và nhật ký, bật/tắt tự khởi động, dừng máy chủ</td></tr>
+  <tr><td align="left" nowrap><b>Thanh menu macOS (OmniRouteTray)</b></td><td align="left" nowrap><code>brew install --cask zoispag/tap/omniroute-tray</code></td><td align="left">Ứng dụng do cộng đồng phát triển. Giám sát và tự động cập nhật máy chủ. Apple Silicon, macOS 13+. <a href="#omniroutetray">Chi tiết bên dưới</a></td></tr>
+  <tr><td align="left" nowrap><b>Android (Termux)</b></td><td align="left" nowrap><code>pkg install nodejs python build-essential git</code><br/><code>npx -y omniroute@latest</code></td><td align="left">Không cần root. Cần Node 22.x hoặc 24.x+ và các công cụ build cho module gốc. Tắt tính năng tối ưu hóa pin để ứng dụng tiếp tục chạy</td></tr>
+  <tr><td align="left" nowrap><b>Từ mã nguồn</b></td><td align="left" nowrap><code>npm ci &amp;&amp; npm run setup:dev &amp;&amp; npm run dev</code></td><td align="left">Phát triển và đóng góp cho dự án</td></tr>
+</table>
+
+> [!NOTE]
+> **Node.js là runtime được hỗ trợ.** Một cơ chế tương thích ở mức nỗ lực tốt nhất cho phép `bun install -g omniroute` khởi động trên `bun:sqlite`, nhưng không có cùng mức đảm bảo hỗ trợ.
+
+### Kết nối với máy chủ đang chạy
+
+<table>
+  <tr><th align="left">Client</th><th align="left">Cách thực hiện</th><th align="left">Ghi chú</th></tr>
+  <tr><td align="left" nowrap><b>Trình duyệt / PWA</b></td><td align="left" nowrap>Mở dashboard → "Thêm vào Màn hình chính" / "Cài đặt ứng dụng"</td><td align="left">Android, iOS và Chrome/Edge trên desktop. Chạy toàn màn hình và lưu vào bộ nhớ đệm các nội dung tĩnh; máy chủ phải luôn có thể truy cập để định tuyến</td></tr>
+  <tr><td align="left" nowrap><b>VS Code Copilot Chat</b></td><td align="left" nowrap>Cài đặt extension <b>OmniCopilot</b></td><td align="left">Các model OmniRoute xuất hiện trong bộ chọn Copilot Chat gốc. <a href="#omnicopilot">Chi tiết bên dưới</a></td></tr>
+  <tr><td align="left" nowrap><b>OpenCode</b></td><td align="left" nowrap><code>omniroute config opencode</code> hoặc <code>@omniroute/opencode-provider</code></td><td align="left">Ghi cấu hình provider OpenCode cho gateway của bạn</td></tr>
+</table>
+
+### Tổng quan phân phối
+
+Thu thập vào 2026-12-04.
+
+| Số liệu                                       |   Số lượng | Phạm vi                                                                                                                          |
+| --------------------------------------------- | ---------: | -------------------------------------------------------------------------------------------------------------------------------- |
+| lượt tải npm trong 30 ngày qua                |   312,000+ | `omniroute`, 30 ngày trước ngày thu thập                                                                                         |
+| lượt kéo Docker, cả hai image                 | 2,284,000+ | `diegosouzapw/omniroute` và `cheaperinference/omniroute`, kể từ tháng 2 năm 2026                                                 |
+| Tổng lượt tải các asset phát hành trên GitHub |   668,000+ | Trình cài đặt cùng manifest cập nhật, kho lưu trữ mã nguồn, SBOM và các gói tùy chọn                                             |
+| lượt tải npm kể từ lần phát hành đầu tiên     | 1,450,000+ | `omniroute`, 14 tháng 2 – 15 tháng 11 năm 2026                                                                                   |
+| lượt kéo Docker, image lịch sử                |  2,167,893 | `diegosouzapw/omniroute`, tháng 2 – 29 tháng 11 năm 2026                                                                         |
+| lượt kéo Docker, image của tổ chức            |      7,906 | `cheaperinference/omniroute`, image chính thức, 16 – 29 tháng 11 năm 2026                                                        |
+| lượt tải trình cài đặt cho máy tính để bàn    |   201,000+ | Các asset phát hành kết thúc bằng `.exe`, `.dmg`, `.AppImage` hoặc `.deb`, 283 bản phát hành, tính đến ngày 16 tháng 11 năm 2026 |
+| OmniCopilot, VS Code Marketplace              |    54,400+ | Số liệu `install` trên Marketplace, tính đến ngày 2 tháng 12 năm 2026                                                            |
+| OmniCopilot, Open VSX                         |    23,800+ | `downloadCount` trên Open VSX, tính đến ngày 2 tháng 12 năm 2026                                                                 |
+| lượt tải DMG OmniRouteTray                    |     1,600+ | Tất cả bản phát hành `zoispag/omniroute-tray`, tính đến ngày 16 tháng 11 năm 2026                                                |
+
+<sub>Bộ thu thập cập nhật ba hàng đầu tiên hằng ngày, còn mỗi hàng còn lại là một khảo sát thủ công được ghi ngày trong ô Phạm vi. Lượt tải xuống, lượt cài đặt và lượt kéo không phải là số người dùng duy nhất, đồng thời mỗi hàng có phạm vi riêng, vì vậy không cộng các hàng với nhau. Nguồn: API lượt tải npm, API Docker Hub, API GitHub Releases, API thư viện Visual Studio Marketplace, API Open VSX. Các huy hiệu ở trên được cập nhật trực tiếp.</sub>
+
+<sub>Hướng dẫn: [Docker](docs/guides/DOCKER_GUIDE.md) · [Chế độ không giao diện](docs/guides/HEADLESS.md) · [Máy tính để bàn](docs/guides/ELECTRON_GUIDE.md) · [Termux](docs/guides/TERMUX_GUIDE.md) · [PWA](docs/guides/PWA_GUIDE.md) · [OpenCode](docs/frameworks/OPENCODE.md) · [Khay trên thanh menu](https://github.com/zoispag/omniroute-tray)</sub>
+
+<br/>
+
+<a id="omnicopilot"></a>
+
+### OmniCopilot: OmniRoute bên trong Copilot Chat gốc của VS Code
+
+> Không có thanh bên mới và cũng không có giao diện trò chuyện mới. Mọi mô hình trò chuyện mà OmniRoute cung cấp đều xuất hiện trong **bộ chọn mô hình Copilot Chat bạn vẫn dùng**, đồng thời chế độ tác nhân, gọi công cụ, máy chủ MCP và hướng dẫn tùy chỉnh của Copilot vẫn hoạt động trên mô hình bạn chọn.
+
+Cài đặt **OmniCopilot**, khởi động máy chủ OmniRoute (tiện ích mở rộng mặc định sử dụng `http://localhost:20128`), sau đó mở Copilot Chat → bộ chọn mô hình → **Quản lý mô hình…** → **OmniRoute** và đánh dấu các mô hình bạn muốn. Trong trình chỉnh sửa, bạn cũng có thể mở chế độ xem **Tiện ích mở rộng**, tìm kiếm **"OmniRoute"** và nhấp vào **Cài đặt**.
+
+<table>
+  <tr><th align="left">Kho</th><th align="left">Cài đặt</th><th align="left">Trình chỉnh sửa</th><th align="right">Ảnh chụp, 2 tháng 12 năm 2026</th></tr>
+  <tr><td align="left" nowrap><b>VS Code Marketplace</b></td><td align="left"><a href="https://marketplace.visualstudio.com/items?itemName=diegosouzapw.omnicopilot">diegosouzapw.omnicopilot</a></td><td align="left">VS Code bản ổn định và Insiders</td><td align="right">54,400+ lượt cài đặt</td></tr>
+  <tr><td align="left" nowrap><b>Open VSX Registry</b></td><td align="left"><a href="https://open-vsx.org/extension/diegosouzapw/omnicopilot">diegosouzapw/omnicopilot</a></td><td align="left">Cursor, Windsurf, VSCodium, Theia, code-server, Gitpod, Antigravity, Kiro</td><td align="right">23,800+ lượt tải xuống</td></tr>
+</table>
+
+<sub>Bản phát hành hiện tại trên cả hai kho: <b>1.5.3</b> (phát hành ngày 29 tháng 11 năm 2026). Lượt cài đặt trên Marketplace và lượt tải xuống trên Open VSX là các chỉ số khác nhau và không được cộng lại. Một bản fork phải triển khai API nhà cung cấp trò chuyện của VS Code để các mô hình xuất hiện.</sub>
+
+<table>
+  <tr><th align="left">Khả năng</th><th align="left">Bạn nhận được gì</th></tr>
+  <tr><td align="left" nowrap><b>Chế độ tác nhân và gọi công cụ</b></td><td align="left">Chạy trên API nhà cung cấp mô hình ngôn ngữ gốc của VS Code, nên chế độ tác nhân, công cụ, máy chủ MCP và các chỉ dẫn của Copilot hoạt động không thay đổi. Tên công cụ MCP dài hơn 64 ký tự sẽ được rút ngắn khi truyền và khôi phục lại</td></tr>
+  <tr><td align="left" nowrap><b>Thị giác</b></td><td align="left">Các mô hình được đánh dấu có khả năng xử lý hình ảnh trong danh mục OmniRoute sẽ chấp nhận tệp đính kèm hình ảnh trong cuộc trò chuyện</td></tr>
+  <tr><td align="left" nowrap><b>Suy luận trực tuyến</b></td><td align="left">Các mô hình tư duy hiển thị quá trình suy luận phía trên câu trả lời trong khi nội dung được truyền trực tuyến. Trên VS Code 1.120+, menu <b>Mức độ suy luận</b> sẽ gửi <code>reasoning_effort</code></td></tr>
+  <tr><td align="left" nowrap><b>Giá và tổ hợp trong bộ chọn</b></td><td align="left">Mỗi mô hình hiển thị giá và cửa sổ ngữ cảnh. Các tổ hợp OmniRoute xuất hiện dưới dạng mô hình, cùng với chiến lược và các bước của chúng</td></tr>
+  <tr><td align="left" nowrap><b>Kết nối và mức sử dụng</b></td><td align="left">Chấm trên thanh trạng thái, tỷ lệ phần trăm giới hạn hằng ngày và bảng trong Thanh hoạt động hiển thị chi phí của khóa cùng hạn ngạch của nhà cung cấp (cần máy chủ OmniRoute phiên bản v3.8.50 trở lên)</td></tr>
+  <tr><td align="left" nowrap><b>Bảo mật khóa</b></td><td align="left">Khóa API được lưu trong VS Code SecretStorage (chuỗi khóa của hệ điều hành), gắn với máy chủ mà khóa được lưu cho. Có thể tùy chọn một khóa cho từng workspace</td></tr>
+  <tr><td align="left" nowrap><b>CLI lập trình</b></td><td align="left"><code>OmniRoute: Configure Coding CLI</code> ghi các cấu hình OmniRoute cho Codex CLI, Claude Code, Cline, Continue, Cursor, Aider, OpenCode và nhiều công cụ khác</td></tr>
+  <tr><td align="left" nowrap><b>Bảng điều khiển trong tab</b></td><td align="left">Mở bảng điều khiển OmniRoute trong một tab trình soạn thảo khi máy chủ được xây dựng với <code>DASHBOARD_ALLOW_EMBED=vscode</code>; nếu không, sẽ chuyển sang trình duyệt</td></tr>
+  <tr><td align="left" nowrap><b>42 ngôn ngữ</b></td><td align="left">Giao diện tiện ích mở rộng sử dụng ngôn ngữ hiển thị của VS Code</td></tr>
+</table>
+
+> [!NOTE]
+> **Yêu cầu.** OmniCopilot cần **VS Code 1.104+**. Từ **VS Code 1.122**, các mô hình của nhà cung cấp hoạt động mà không cần đăng nhập GitHub hoặc gói Copilot; các phiên bản cũ hơn cũng cần một gói Copilot đã đăng nhập. Tính năng hoàn thành nội tuyến và các tính năng dựa trên embedding nằm ngoài API nhà cung cấp và vẫn cần GitHub Copilot. Với Copilot Business/Enterprise, quản trị viên có thể vô hiệu hóa các nhà cung cấp mô hình bên thứ ba. Mức sử dụng ở nhà cung cấp nguồn tuân theo giá và hạn ngạch riêng của từng nhà cung cấp.
+
+<sub>Mã nguồn, vấn đề và bản phát hành: [cheaper-inference/OmniCopilot](https://github.com/cheaper-inference/OmniCopilot) (MIT). Hướng dẫn thiết lập, số lượng trong bộ chọn, tab bảng điều khiển và khắc phục sự cố: [Hướng dẫn Copilot Chat của VS Code](docs/guides/VSCODE-COPILOT.md).</sub>
+
+<br/>
+
+<a id="omniroutetray"></a>
+
+### OmniRouteTray: OmniRoute trên thanh menu macOS
+
+> **[OmniRouteTray](https://github.com/zoispag/omniroute-tray)** giữ cho `omniroute serve` chạy từ thanh menu: khởi động máy chủ, duy trì hoạt động qua các lần khởi động lại và cập nhật ngay tại chỗ mà không cần mở terminal. Được xây dựng bằng [Tauri v2](https://v2.tauri.app/), ứng dụng đi kèm runtime Node 24 được ký riêng và bản cài đặt OmniRoute thuộc ứng dụng, đồng thời dùng chung cấu hình và cơ sở dữ liệu hiện có trong `~/.omniroute/` của bạn.
+
+<table>
+  <tr><th align="left">Tính năng</th><th align="left">Tính năng này thực hiện gì</th></tr>
+  <tr><td align="left" nowrap><b>Giám sát máy chủ</b></td><td align="left">Khởi chạy <code>omniroute serve</code> hoặc tiếp nhận một phiên bản đang chạy; khởi động lại bằng một cú nhấp</td></tr>
+  <tr><td align="left" nowrap><b>Tình trạng gateway</b></td><td align="left">Nhà cung cấp đang hoạt động, độ trễ p95, tỷ lệ bộ nhớ đệm lời nhắc và các bộ ngắt mạch đang mở trong một dòng trạng thái</td></tr>
+  <tr><td align="left" nowrap><b>Hạn ngạch</b></td><td align="left">Thanh hạn ngạch của nhà cung cấp và giới hạn phiên/hằng tuần của Claude cùng đồng hồ đếm ngược đến lúc đặt lại, hiển thị dưới dạng % còn lại hoặc % đã dùng; ẩn những tài khoản bạn không cần</td></tr>
+  <tr><td align="left" nowrap><b>Chi phí và xu hướng</b></td><td align="left">Chi phí Hôm nay, Hôm qua, 1D, 7D hoặc 30D, tính bằng đô la hoặc token, cùng biểu đồ đường thu gọn về mức sử dụng trong 30 ngày</td></tr>
+  <tr><td align="left" nowrap><b>Tự động cập nhật</b></td><td align="left">Cài đặt các bản phát hành OmniRoute mới ngay tại chỗ: cài đặt theo giai đoạn, hoán đổi nguyên tử, khôi phục khi thất bại. Đồng thời thông báo khi có bản phát hành tray mới hơn</td></tr>
+  <tr><td align="left" nowrap><b>Chẩn đoán, nhật ký, bảng điều khiển</b></td><td align="left">Chẩn đoán bằng một cú nhấp, nhật ký máy chủ và bảng điều khiển từ liên kết cổng</td></tr>
+  <tr><td align="left" nowrap><b>Chỉ trên tray, khởi động khi đăng nhập</b></td><td align="left">Không có biểu tượng trên dock; hoạt động theo space hiện tại, bao gồm cả các ứng dụng toàn màn hình; tùy chọn khởi chạy khi đăng nhập</td></tr>
+</table>
+
+```sh
+brew install --cask zoispag/tap/omniroute-tray
+```
+
+<sub>Apple Silicon, macOS 13 Ventura trở lên. Bản phát hành mới nhất <b>v0.1.22</b>; <b>hơn 1.600 lượt tải DMG</b> trên tất cả các bản phát hành tính đến ngày 16 tháng 11 năm 2026. Muốn tải xuống? Lấy tệp <code>.dmg</code> từ <a href="https://github.com/zoispag/omniroute-tray/releases">Các bản phát hành</a>; bản dựng được ký ad-hoc, vì vậy hãy chạy <code>xattr -dr com.apple.quarantine /Applications/OmniRouteTray.app</code> một lần (Homebrew thực hiện việc này cho bạn).<br/>Dự án cộng đồng của <a href="https://github.com/zoispag">@zoispag</a> (MIT), không phải bản phát hành chính thức của OmniRoute.</sub>
+
+<br/>
+
+## Riêng tư & Ưu tiên cục bộ
+
+<img src="./docs/diagrams/privacy-local.svg" width="100%" alt="Riêng tư và ưu tiên cục bộ — gateway và control plane của OmniRoute chạy trên máy của bạn. Prompt được gửi đến nhà cung cấp upstream được chọn cho từng yêu cầu; OmniRoute không thêm bước xử lý prompt nào trên máy chủ lưu trữ và telemetry bị tắt theo mặc định. Thông tin xác thực được mã hóa khi lưu trữ bằng AES-256-GCM; các cơ chế kiểm soát bao gồm giới hạn phạm vi API key, lọc IP, giới hạn tốc độ, bảo vệ chống prompt injection, loại bỏ header upstream, che giấu PII khi người dùng chọn, lỗi đã được làm sạch và nhật ký kiểm toán SQLite cục bộ. OmniRoute được cấp phép theo MIT và có thể tự lưu trữ."/>
+
+<sub>📖 [Ủy quyền](docs/architecture/AUTHZ_GUIDE.md) · [Cơ chế bảo vệ](docs/security/GUARDRAILS.md) · [Tuân thủ](docs/security/COMPLIANCE.md)</sub>
+
+<br/>
+
+<a id="-full-cli--a2a--mcp"></a>
+<a id="cli-protocols"></a>
+
+## CLI đầy đủ, MCP và A2A
+
+> OmniRoute cung cấp một ứng dụng dòng lệnh với **91 lệnh và nhóm lệnh cấp cao nhất** (754 lệnh nếu tính cả các lệnh con), một **máy chủ MCP với 110 công cụ và 33 phạm vi**, cùng một **agent A2A với 6 kỹ năng**. Script, terminal và agent AI đều có thể vận hành cùng một gateway.
+
+### CLI thực thụ, không chỉ có `start`
+
+```bash
+omniroute                 # khởi động gateway và dashboard (cổng 20128)
+omniroute setup           # trình hướng dẫn thiết lập lần chạy đầu tiên
+omniroute repl            # trò chuyện tương tác trong terminal (/model /combo /skill /memory)
+omniroute chat "hello"    # prompt một lần; cũng đọc --file hoặc --stdin
+omniroute doctor          # kiểm tra cấu hình, cơ sở dữ liệu, cổng, runtime Node và các phụ thuộc native
+```
+
+Cờ toàn cục `--output table|json|jsonl|csv` giúp sử dụng cùng các lệnh này trong script và CI.
+
+### Chế độ từ xa: CLI trên máy tính xách tay, OmniRoute trên máy chủ
+
+Đăng nhập một lần vào máy chủ từ xa. CLI lưu máy chủ đó dưới dạng một **context**, sau đó các lệnh tiếp theo sẽ chạy trên máy chủ đó cho đến khi bạn chuyển lại.
+
+```bash
+omniroute connect omniroute.example.com          # yêu cầu mật khẩu, lưu token có phạm vi giới hạn dưới dạng context
+omniroute models                                 # chạy trên máy chủ từ xa
+omniroute configure codex                        # chọn model từ xa, ghi một profile Codex cục bộ
+omniroute tokens create --name ci --scope read   # tạo token hẹp hơn cho một máy khác
+omniroute contexts use default                   # chuyển lại máy chủ cục bộ
+```
+
+| Phạm vi token | <img width="2000" height="0" alt=""> Quyền được cấp                  |
+| ------------- | -------------------------------------------------------------------- |
+| `read`        | Liệt kê và kiểm tra: model, trạng thái, nhật ký, mức sử dụng         |
+| `write`       | `read` cùng với cấu hình và áp dụng: thiết lập client, key, cấu hình |
+| `admin`       | `write` cùng với quản lý: token, nhà cung cấp, dịch vụ, chính sách   |
+
+Một host không kèm giao thức sẽ được gắn `http://` và cổng 20128; truyền URL đầy đủ dạng `https://` khi máy chủ nằm sau TLS. Các route có thể tạo tiến trình luôn chỉ hoạt động trên loopback, bất kể token.
+<sub>[Hướng dẫn Chế độ từ xa](docs/guides/REMOTE-MODE.md)</sub>
+
+<div align="left">
+
+<img src="./docs/diagrams/cli-terminal.svg" width="50%" alt="Bản demo terminal động của CLI OmniRoute đang chạy omniroute providers list, omniroute combo list và omniroute health với dữ liệu mẫu, trên nền danh sách luân phiên gồm 91 lệnh và nhóm lệnh cấp cao nhất: providers, oauth, keys, combo, nodes, models, cache, compression, cost, usage, quota, health, resilience, telemetry, logs, audit, mcp, a2a, cloud, memory, skills, eval, doctor, repl, tunnel, backup, sync, webhooks, policy, pricing, translator, simulate và nhiều lệnh khác."/>
+
+</div>
+
+### Kết nối một agent
+
+Một agent hoặc mã nguồn của riêng bạn có thể điều khiển việc định tuyến, nhà cung cấp, combo, bộ nhớ đệm, nén và memory thông qua bất kỳ giao diện nào sau đây. Các đường dẫn HTTP được gateway cung cấp, mặc định tại `http://localhost:20128`.
+
+| Giao diện               | Endpoint hoặc lệnh         | Dùng cho                                                                                   |
+| ----------------------- | -------------------------- | ------------------------------------------------------------------------------------------ |
+| MCP qua stdio           | `omniroute --mcp`          | Claude Desktop, Cursor và các client MCP cục bộ khác                                       |
+| MCP qua Streamable HTTP | `/api/mcp/stream`          | Client MCP từ xa: 110 công cụ, 33 phạm vi, mọi lệnh gọi đều được ghi vào nhật ký kiểm toán |
+| MCP qua SSE             | `/api/mcp/sse`             | Các client vẫn sử dụng giao thức truyền tải SSE                                            |
+| Khám phá A2A            | `/.well-known/agent.json`  | Agent Card: cho các agent khác biết OmniRoute có thể làm gì                                |
+| Thực thi A2A            | `POST /a2a`                | Tác vụ JSON-RPC 2.0, đồng bộ hoặc truyền theo luồng qua SSE, trên 6 kỹ năng                |
+| REST API                | `/v1/*`                    | Chat, Responses, embeddings, hình ảnh, âm thanh và OCR tương thích với OpenAI              |
+| Webhook                 | `/api/webhooks`            | Sự kiện gửi đến Slack, Discord, Telegram hoặc bất kỳ URL nào có ký HMAC                    |
+| CLI từ xa               | `omniroute connect <host>` | Điều khiển một instance từ xa bằng token truy cập có phạm vi                               |
+
+Sáu kỹ năng A2A là `smart-routing`, `quota-management`, `provider-discovery`, `cost-analysis`, `health-report` và `list-capabilities`.
+
+**Trước khi kết nối:**
+
+- **MCP qua HTTP được tắt khi khởi động.** Bật bằng `omniroute mcp enable --transport streamable-http` hoặc từ trang Endpoints của dashboard. Mỗi lần chỉ có một giao thức truyền tải HTTP hoạt động: `streamable-http` cung cấp `/api/mcp/stream`, còn `sse` cung cấp `/api/mcp/sse`.
+- **A2A được tắt khi khởi động.** Bật tính năng này trên trang Endpoints của dashboard. Khi đó, `POST /a2a` tuân theo cùng các quy tắc API key như `/v1`.
+- **MCP từ xa cần key phù hợp.** Theo mặc định, `/api/mcp/*` chỉ phản hồi các yêu cầu từ loopback. Từ một host khác, hãy gửi key có `manage` hoặc `admin` (tất cả công cụ), hoặc có `mcp:connect` cùng các phạm vi của những công cụ bạn cần. Với các key không có `manage`/`admin`, phạm vi công cụ luôn được thực thi.
+
+```bash
+# Cung cấp bộ công cụ OmniRoute cho Claude Code thông qua MCP:
+omniroute mcp enable --transport streamable-http
+claude mcp add --transport http omniroute http://localhost:20128/api/mcp/stream \
+  --header "Authorization: Bearer <api-key-with-manage-scope>"
+```
+
+<sub>[Máy chủ MCP](docs/frameworks/MCP-SERVER.md) · [Máy chủ A2A](docs/frameworks/A2A-SERVER.md) · [Các giao thức tác tử](docs/frameworks/AGENT_PROTOCOLS_GUIDE.md) · [Webhook](docs/frameworks/WEBHOOKS.md) · [Các cấp độ bảo vệ tuyến](docs/security/ROUTE_GUARD_TIERS.md)</sub>
+
+<br/>
+
+## Tiết kiệm 15–95% token — Tự động
+
+### Cách hoạt động — pipeline, kiến trúc & phép tính mức tiết kiệm
+
+<img src="./docs/diagrams/compression-pipeline.svg" width="100%" alt="Pipeline nén OmniRoute: một yêu cầu 10.000 token từ client đi qua 13 engine có thể kết hợp — Session-Dedup, CCR, Lite, RTK, Responses Tool Output, Headroom, Relevance, Caveman, Aggressive, LLMLingua-2, Ultra và OmniGlyph — và có thể đến nhà cung cấp với khoảng 1.080 token trong ví dụ xếp chồng được ghi nhận. Nội dung có cấu trúc được bảo vệ bằng các bộ bảo toàn và cổng độ trung thực theo từng bước; các chế độ mất mát hoặc thử nghiệm được chỉ định rõ có thể biến đổi nội dung đủ điều kiện."/>
+
+Combo xếp chồng mặc định chạy `RTK → Caveman`. Khi cả hai cùng tác động lên payload tool/context, mức tiết kiệm được cộng dồn:
+
+```txt
+combined = 1 − (1 − RTK) × (1 − Caveman_input)
+average  = 1 − (1 − 0.80) × (1 − 0.46) = 89.2%
+range    = 78.4 – 94.6%
+```
+
+Các khối mã, URL, JSON và dữ liệu có cấu trúc **luôn được engine bảo toàn bảo vệ**.
+
+> **Tại sao phải dùng nhiều token khi chỉ vài token là đủ?** Mọi yêu cầu đều đi qua **pipeline nén** của OmniRoute một cách **minh bạch** — không cần thay đổi client. Hiện pipeline này là một **stack gồm 13 engine có thể kết hợp**, chạy theo thứ tự và có thể phối hợp tùy từng combo định tuyến — dựa trên các ý tưởng từ [RTK](https://github.com/rtk-ai/rtk), [Caveman](https://github.com/JuliusBrussee/caveman) (⭐ 90K+), [LLMLingua-2](https://github.com/microsoft/LLMLingua), và [Troglodita](https://github.com/leninejunior/troglodita) (PT-BR).
+
+<a id="engine-stack"></a>
+
+### Stack gồm 13 engine
+
+Các engine chạy theo thứ tự trong pipeline; mỗi engine có thể được bật/tắt và cấu hình độc lập cho từng combo:
+
+<table>
+  <tr><th align="center">#</th><th align="left">Engine</th><th align="left">Chức năng</th></tr>
+  <tr><td align="center" nowrap>1</td><td align="left" nowrap><b>Session-Dedup</b></td><td align="left">Loại bỏ nội dung lặp lại giữa các lượt (dựa trên địa chỉ nội dung, xuyên suốt các lượt)</td></tr>
+  <tr><td align="center" nowrap>2</td><td align="left" nowrap><b>CCR</b></td><td align="left">Lưu trữ các khối lớn phía sau các marker truy xuất, chỉ lấy khi cần</td></tr>
+  <tr><td align="center" nowrap>3</td><td align="left" nowrap><b>Lite</b></td><td align="left">Cắt khoảng trắng + URL hình ảnh (baseline nhẹ về độ trễ)</td></tr>
+  <tr><td align="center" nowrap>4</td><td align="left" nowrap><b>RTK</b></td><td align="left">Lọc, loại trùng lặp và cắt ngắn kết quả tool thông minh (nhận biết command)</td></tr>
+  <tr><td align="center" nowrap>5</td><td align="left" nowrap><b>Responses Tool Output</b></td><td align="left">JSON ưu tiên không mất dữ liệu + nén chẩn đoán có giới hạn cho đầu ra shell/patch/search/build (Responses API)</td></tr>
+  <tr><td align="center" nowrap>6</td><td align="left" nowrap><b>Headroom</b></td><td align="left">Nén dạng bảng không mất dữ liệu cho các mảng JSON (~30%) thông qua codec <b>GCF</b> được vendored</td></tr>
+  <tr><td align="center" nowrap>7</td><td align="left" nowrap><b>Relevance</b></td><td align="left">Chấm điểm câu theo phương pháp trích xuất dựa trên truy vấn cuối cùng của người dùng</td></tr>
+  <tr><td align="center" nowrap>8</td><td align="left" nowrap><b>Caveman</b></td><td align="left">Nén văn bản theo quy tắc (~65–75% trên đầu ra)</td></tr>
+  <tr><td align="center" nowrap>9</td><td align="left" nowrap><b>Aggressive</b></td><td align="left">Tóm tắt + làm cũ dần các lượt trước</td></tr>
+  <tr><td align="center" nowrap>10</td><td align="left" nowrap><b>LLMLingua-2</b></td><td align="left">Loại bỏ ngữ nghĩa bằng ML thông qua MobileBERT ONNX — an toàn với code, bất đồng bộ</td></tr>
+  <tr><td align="center" nowrap>11</td><td align="left" nowrap><b>Ultra</b></td><td align="left">Loại bỏ token theo heuristic với một tầng model nhỏ (SLM) tùy chọn</td></tr>
+  <tr><td align="center" nowrap>12</td><td align="left" nowrap><b>OmniGlyph</b></td><td align="left">Mã hóa context thành hình ảnh mang tính thử nghiệm cho Claude Fable 5 đã được đo lường trên đường truyền Anthropic trực tiếp; các transformer GPT 5.6 vẫn fail-closed trong khi chờ biên nhận từ nhà cung cấp. Bốn profile nén (aggressive mặc định, balanced, coding-safe, passthrough) (mạnh nhất; phải opt-in)</td></tr>
+</table>
+
+Các khối mã, URL và dữ liệu có cấu trúc **luôn được bảo toàn chính xác từng byte**. **Preset một lần nhấp** kết hợp các engine:
+
+<table>
+  <tr><th align="left">Chế độ</th><th align="left">Mức tiết kiệm</th><th align="left"><img width="2000" height="0" alt=""> Phù hợp nhất cho</th></tr>
+  <tr><td align="left" nowrap>🪶 <b>Lite</b></td><td align="left" nowrap>~15%</td><td align="left">Mặc định an toàn, luôn bật</td></tr>
+  <tr><td align="left" nowrap>🪨 <b>Standard (Caveman)</b></td><td align="left" nowrap>~30%</td><td align="left">Lập trình hằng ngày</td></tr>
+  <tr><td align="left" nowrap>⚡ <b>Aggressive</b></td><td align="left" nowrap>~50%</td><td align="left">Các phiên làm việc dài, nhiều tool</td></tr>
+  <tr><td align="left" nowrap>🔥 <b>Ultra</b></td><td align="left" nowrap>~75%</td><td align="left">Mức tiết kiệm tối đa</td></tr>
+  <tr><td align="left" nowrap>🧰 <b>RTK</b></td><td align="left" nowrap>60–90%</td><td align="left">Đầu ra shell/test/build/git</td></tr>
+  <tr><td align="left" nowrap>🔗 <b>Stacked (RTK → Caveman)</b></td><td align="left" nowrap><b>78–95%</b></td><td align="left">Prompt kết hợp + log tool</td></tr>
+</table>
+
+**Ví dụ thực tế — chế độ Standard:**
+
+> **Trước (69 token):** _"Lý do component React của bạn render lại có thể là vì bạn đang tạo một tham chiếu object mới ở mỗi chu kỳ render. Khi truyền một object inline làm prop, phép so sánh nông của React sẽ thấy đó là một object khác mỗi lần, từ đó kích hoạt việc render lại. Tôi khuyến nghị sử dụng useMemo để ghi nhớ object."_
+>
+> **Sau (19 token):** _"Tham chiếu object mới ở mỗi lần render. Prop object inline = tham chiếu mới = render lại. Bọc bằng useMemo."_
+>
+> **Cùng một câu trả lời. Ít hơn 72% token. Không mất độ chính xác.** ✅
+
+**Ví dụ PT-BR — chế độ [Troglodita](https://github.com/leninejunior/troglodita):**
+
+> **Trước (42 token):** _"Vấn đề là component đang re-render vì một tham chiếu object mới được tạo trong mỗi chu kỳ render. Tôi khuyên dùng useMemo."_
+>
+> **Sau (12 token):** _"Re-render: tham chiếu mới mỗi chu kỳ (object inline được tạo lại). Dùng `useMemo`."_
+>
+> **Cùng một câu trả lời. Ít hơn ~70% token. Độ chính xác kỹ thuật vẫn nguyên vẹn.** ✅
+
+<br/>
+
+### Vượt ra ngoài các engine — kiểu đầu ra, bộ điều chỉnh thích ứng và quyền kiểm soát theo từng request
+
+Định hình câu trả lời, nhắm đến context window của model hoặc chọn kế hoạch nén cho từng request.
+
+#### Kiểu đầu ra
+
+| Kiểu                            | <img width="2000" height="0" alt=""> Mô tả                                           |
+| ------------------------------- | ------------------------------------------------------------------------------------ |
+| Văn xuôi súc tích               | Cắt bỏ phần thừa và cách diễn đạt dè dặt nhưng vẫn giữ chi tiết kỹ thuật.            |
+| Ít code hơn                     | Yêu cầu thay đổi nhỏ nhất có thể hoạt động và tái sử dụng code hiện có.              |
+| Ponytail (senior dev lười)      | Kiểm tra những gì có thể tái sử dụng hoặc loại bỏ và yêu cầu sửa nguyên nhân gốc.    |
+| Tôi bị ADHD (ưu tiên hành động) | Bắt đầu bằng hành động, đánh số các bước và kết thúc bằng một bước tiếp theo cụ thể. |
+| CJK súc tích (文言)             | Sử dụng tiếng Trung cổ điển súc tích. Có sẵn cho `zh`.                               |
+
+Mỗi kiểu có các cường độ `lite`, `full` và `ultra`. Thêm một kiểu bằng một mục trong registry kiểu đầu ra.
+
+#### Ngân sách context thích ứng
+
+| Thiết lập | Các tùy chọn                                                                                                                                                                                       |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Policy    | `reserve-output` (mặc định) dành riêng chỗ cho câu trả lời và một khoảng an toàn. `percentage` sử dụng một phần context window. `absolute` đặt một mục tiêu token cố định.                         |
+| Mode      | `floor` có thể nâng kế hoạch đã chọn để phù hợp với context window. `replace-autotrigger` sử dụng ngân sách cho việc tự động nâng cấp. `off` giữ nguyên trình kích hoạt tự động theo ngưỡng token. |
+
+#### Nơi quyết định việc nén
+
+| Thứ tự | <img width="2000" height="0" alt=""> Nguồn                                 |
+| ------ | -------------------------------------------------------------------------- |
+| 1      | Header request `x-omniroute-compression` được nhận diện                    |
+| 2      | Ghi đè routing combo                                                       |
+| 3      | Profile có tên đang hoạt động                                              |
+| 4      | Ngân sách context thích ứng hoặc trình kích hoạt tự động theo ngưỡng token |
+| 5      | Mặc định của bảng điều khiển nén                                           |
+| 6      | Tắt khi không có kế hoạch nào được áp dụng                                 |
+
+Công tắc nén toàn cục được ưu tiên hơn bảng này. Header response `X-OmniRoute-Compression` báo cáo `<mode>; source=<source>`.
+
+[Hướng dẫn nén](docs/compression/COMPRESSION_GUIDE.md) · [Nén RTK](docs/compression/RTK_COMPRESSION.md) · [Các engine nén](docs/compression/COMPRESSION_ENGINES.md)
+
+Bộ kiểm thử eval tùy chọn (`npm run eval:compression`) so sánh độ trung thực của response và mức tiết kiệm token trên một corpus cố định.
+
+<br/>
+
+<a id="quick-start"></a>
+
+# Bắt đầu nhanh
+
+<img src="./docs/diagrams/quick-start-steps.svg" width="100%" alt="Bắt đầu nhanh với OmniRoute trong sáu bước. Kiểm tra bằng node --version để xác nhận Node.js 22.22.2 trở lên trong nhánh 22.x, hoặc 24.x, 25.x hay 26.x. Chạy npm install -g omniroute, sau đó chạy omniroute. Mở bảng điều khiển tại http://localhost:20128, đặt mật khẩu và kết nối một provider. Trong API Keys, tạo một khóa OmniRoute và lưu lại khi được hiển thị. Gửi một POST đến /v1/chat/completions với model auto. GET /v1/models liệt kê những gì khóa của bạn có thể truy cập. Chạy omniroute configure codex hoặc omniroute run claude --model auto để kết nối công cụ lập trình của bạn.">
+
+<sub>Phạm vi Node.js lấy từ <code>engines.node</code> trong <a href="package.json">package.json</a>. Nếu không có mật khẩu bảng điều khiển, bạn không thể thêm provider trong quá trình thiết lập. Thiết lập công cụ thủ công: <a href="docs/guides/CLI-INTEGRATIONS.md">Tích hợp CLI</a>.</sub>
+
+**Request đầu tiên**
+
+```bash
+curl http://localhost:20128/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_OMNIROUTE_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"auto","messages":[{"role":"user","content":"Hello!"}]}'
+```
+
+**Kiểm tra những model mà khóa của bạn có thể truy cập**
+
+```bash
+curl http://localhost:20128/v1/models -H "Authorization: Bearer YOUR_OMNIROUTE_KEY"
+```
+
+**Thiết lập công cụ thủ công**
 
 ```txt
 Base URL: http://localhost:20128/v1
-API Key:  [copy from Endpoint page]
-Model:    if/kimi-k2-thinking (or any provider/model prefix)
+API Key:  [khóa lấy từ Dashboard → API Keys]
+Model:    auto            (định tuyến giữa các kết nối đủ điều kiện — hoặc chọn provider/model)
 ```
 
-Works with Claude Code, Codex CLI, Gemini CLI, Cursor, Cline, OpenClaw, OpenCode, and OpenAI-compatible SDKs.
-
-### 4) Enable and validate protocols (v2.0)
-
-**MCP (for tool-driven operations):**
-
-```bash
-omniroute --mcp
-```
-
-Then connect your MCP client over `stdio` and test tools like:
-
-- `omniroute_get_health`
-- `omniroute_list_combos`
-
-**A2A (for agent-to-agent workflows):**
-
-```bash
-curl http://localhost:20128/.well-known/agent.json
-```
-
-```bash
-curl -X POST http://localhost:20128/a2a \
-  -H 'content-type: application/json' \
-  -d '{"jsonrpc":"2.0","id":"quickstart","method":"message/send","params":{"skill":"quota-management","messages":[{"role":"user","content":"Give me a short quota summary."}]}}'
-```
-
-### 5) Validate everything end-to-end (recommended)
-
-```bash
-npm run test:protocols:e2e
-```
-
-This suite validates real MCP and A2A client flows against a running app.
-
-### Alternative: run from source
-
-```bash
-cp .env.example .env
-npm install
-PORT=20128 DASHBOARD_PORT=20129 NEXT_PUBLIC_BASE_URL=http://localhost:20129 npm run dev
-```
-
-<details>
-<summary><b>Void Linux (`xbps-src` template)</b></summary>
-
-For Void Linux users, you can build a native package using `xbps-src`. Save this block as `srcpkgs/omniroute/template`:
-
-```bash
-# Template file for 'omniroute'
-pkgname=omniroute
-version=3.4.1
-revision=1
-hostmakedepends="nodejs python3 make"
-depends="openssl"
-short_desc="Universal AI gateway with smart routing for multiple LLM providers"
-maintainer="zenobit <zenobit@disroot.org>"
-license="MIT"
-homepage="https://github.com/diegosouzapw/OmniRoute"
-distfiles="https://github.com/diegosouzapw/OmniRoute/archive/refs/tags/v${version}.tar.gz"
-checksum=009400afee90a9f32599d8fe734145cfd84098140b7287990183dde45ae2245b
-system_accounts="_omniroute"
-omniroute_homedir="/var/lib/omniroute"
-export NODE_ENV=production
-export npm_config_engine_strict=false
-export npm_config_loglevel=error
-export npm_config_fund=false
-export npm_config_audit=false
-
-do_build() {
-	# Determine target CPU arch for node-gyp
-	local _gyp_arch
-	case "$XBPS_TARGET_MACHINE" in
-		aarch64*) _gyp_arch=arm64 ;;
-		armv7*|armv6*) _gyp_arch=arm ;;
-		i686*) _gyp_arch=ia32 ;;
-		*) _gyp_arch=x64 ;;
-	esac
-
-	# 1) Install all deps – skip scripts (no network in do_build, native modules
-	#    compiled separately below; better-sqlite3 is serverExternalPackage so
-	#    Next.js does not execute it during next build)
-	NODE_ENV=development npm ci --ignore-scripts
-
-	# 2) Build the Next.js standalone bundle
-	npm run build
-
-	# 3) Copy static assets into standalone
-	cp -r .next/static .next/standalone/.next/static
-	[ -d public ] && cp -r public .next/standalone/public || true
-
-	# 4) Compile better-sqlite3 native binding for the target architecture.
-	#    Use node-gyp directly so CC/CXX from xbps-src cross-toolchain are used
-	#    without npm altering them.
-	local _node_gyp=/usr/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js
-	(cd node_modules/better-sqlite3 && node "$_node_gyp" rebuild --arch="$_gyp_arch")
-
-	# 5) Place the compiled binding into the standalone bundle
-	local _bs3_release=.next/standalone/node_modules/better-sqlite3/build/Release
-	mkdir -p "$_bs3_release"
-	cp node_modules/better-sqlite3/build/Release/better_sqlite3.node "$_bs3_release/"
-
-	# 6) Remove arch-specific sharp bundles – upstream sets images.unoptimized=true
-	#    so sharp is not used at runtime; x64 .so files would break aarch64 strip
-	rm -rf .next/standalone/node_modules/@img
-
-	# 7) Copy pino runtime deps omitted by Next.js static analysis:
-	#    pino-abstract-transport – required by pino's worker thread
-	#    split2 – dep of pino-abstract-transport
-	#    process-warning – dep of pino itself
-	for _mod in pino-abstract-transport split2 process-warning; do
-		cp -r "node_modules/$_mod" .next/standalone/node_modules/
-	done
-}
-
-do_check() {
-	npm run test:unit
-}
-
-do_install() {
-	vmkdir usr/lib/omniroute/.next
-
-	vcopy .next/standalone/. usr/lib/omniroute/.next/standalone
-
-	# Prevent removal of empty Next.js app router dirs by the post-install hook
-	for _d in \
-		.next/standalone/.next/server/app/dashboard \
-		.next/standalone/.next/server/app/dashboard/settings \
-		.next/standalone/.next/server/app/dashboard/providers; do
-		touch "${DESTDIR}/usr/lib/omniroute/${_d}/.keep"
-	done
-
-	cat > "${WRKDIR}/omniroute" <<'EOF'
-#!/bin/sh
-export PORT="${PORT:-20128}"
-export DATA_DIR="${DATA_DIR:-${XDG_DATA_HOME:-${HOME}/.local/share}/omniroute}"
-export LOG_TO_FILE="${LOG_TO_FILE:-false}"
-mkdir -p "${DATA_DIR}"
-exec node /usr/lib/omniroute/.next/standalone/server.js "$@"
-EOF
-	vbin "${WRKDIR}/omniroute"
-}
-
-post_install() {
-	vlicense LICENSE
-}
-```
-
-</details>
-
----
-
-## 🐳 Docker
-
-OmniRoute is available as a public Docker image on [Docker Hub](https://hub.docker.com/r/diegosouzapw/omniroute).
-
-**Quick run:**
-
-```bash
-docker run -d \
-  --name omniroute \
-  --restart unless-stopped \
-  --stop-timeout 40 \
-  -p 20128:20128 \
-  -v omniroute-data:/app/data \
-  diegosouzapw/omniroute:latest
-```
-
-**With environment file:**
-
-```bash
-# Copy and edit .env first
-cp .env.example .env
-
-docker run -d \
-  --name omniroute \
-  --restart unless-stopped \
-  --stop-timeout 40 \
-  --env-file .env \
-  -p 20128:20128 \
-  -v omniroute-data:/app/data \
-  diegosouzapw/omniroute:latest
-```
-
-**Using Docker Compose:**
-
-```bash
-# Base profile (no CLI tools)
-docker compose --profile base up -d
-
-# CLI profile (Claude Code, Codex, OpenClaw built-in)
-docker compose --profile cli up -d
-```
-
-Dashboard support for Docker deployments now includes a one-click **Cloudflare Quick Tunnel** on `Dashboard → Endpoints`. The first enable downloads `cloudflared` only when needed, starts a temporary tunnel to your current `/v1` endpoint, and shows the generated `https://*.trycloudflare.com/v1` URL directly below your normal public URL.
-
-Notes:
-
-- Quick Tunnel URLs are temporary and change after every restart.
-- Quick Tunnels are not auto-restored after an OmniRoute or container restart. Re-enable them from the dashboard when needed.
-- Managed install currently supports Linux, macOS, and Windows on `x64` / `arm64`.
-- Managed Quick Tunnels default to HTTP/2 transport to avoid noisy QUIC UDP buffer warnings in constrained container environments. Set `CLOUDFLARED_PROTOCOL=quic` or `auto` if you want a different transport.
-- Docker images bundle system CA roots and pass them to managed `cloudflared`, which avoids TLS trust failures when the tunnel bootstraps inside the container.
-- SQLite runs in WAL mode. `docker stop` should be allowed to finish so OmniRoute can checkpoint the latest changes back into `storage.sqlite`.
-- The bundled Compose files already set a 40s stop grace period. If you run the image directly, keep `--stop-timeout 40` (or similar) so manual stops do not cut off shutdown cleanup.
-- Set `CLOUDFLARED_BIN=/absolute/path/to/cloudflared` if you want OmniRoute to use an existing binary instead of downloading one.
-
-**Using Docker Compose with Caddy (HTTPS Auto-TLS):**
-
-OmniRoute can be securely exposed using Caddy's automatic SSL provisioning. Ensure your domain's DNS A record points to your server's IP.
-
-```yaml
-services:
-  omniroute:
-    image: diegosouzapw/omniroute:latest
-    container_name: omniroute
-    restart: unless-stopped
-    volumes:
-      - omniroute-data:/app/data
-    environment:
-      - PORT=20128
-      - NEXT_PUBLIC_BASE_URL=https://your-domain.com
-
-  caddy:
-    image: caddy:latest
-    container_name: caddy
-    restart: unless-stopped
-    ports:
-      - "80:80"
-      - "443:443"
-    command: caddy reverse-proxy --from https://your-domain.com --to http://omniroute:20128
-
-volumes:
-  omniroute-data:
-```
-
-| Image                    | Tag      | Size   | Description           |
-| ------------------------ | -------- | ------ | --------------------- |
-| `diegosouzapw/omniroute` | `latest` | ~250MB | Latest stable release |
-| `diegosouzapw/omniroute` | `1.0.3`  | ~250MB | Current version       |
-
----
-
-## 🖥️ Desktop App — Offline & Always-On
-
-> 🆕 **NEW!** OmniRoute is now available as a **native desktop application** for Windows, macOS, and Linux.
-
-Run OmniRoute as a standalone desktop app — no terminal, no browser, no internet required for local models. The Electron-based app includes:
-
-- 🖥️ **Native Window** — Dedicated app window with system tray integration
-- 🔄 **Auto-Start** — Launch OmniRoute on system login
-- 🔔 **Native Notifications** — Get alerts for quota exhaustion or provider issues
-- ⚡ **One-Click Install** — NSIS (Windows), DMG (macOS), AppImage (Linux)
-- 🌐 **Offline Mode** — Works fully offline with bundled server
-
-### Bắt đầu nhanh
-
-```bash
-# Development mode
-npm run electron:dev
-
-# Build for your platform
-npm run electron:build         # Current platform
-npm run electron:build:win     # Windows (.exe)
-npm run electron:build:mac     # macOS (.dmg) — x64 & arm64
-npm run electron:build:linux   # Linux (.AppImage)
-```
-
-### System Tray
-
-When minimized, OmniRoute lives in your system tray with quick actions:
-
-- Open dashboard
-- Change server port
-- Quit application
-
-📖 Full documentation: [`electron/README.md`](electron/README.md)
-
----
-
-## 💰 Pricing at a Glance
-
-| Tier                | Provider                    | Cost                      | Quota Reset      | Best For                          |
-| ------------------- | --------------------------- | ------------------------- | ---------------- | --------------------------------- |
-| **💳 SUBSCRIPTION** | Claude Code (Pro)           | $20/mo                    | 5h + weekly      | Already subscribed                |
-|                     | Codex (Plus/Pro)            | $20-200/mo                | 5h + weekly      | OpenAI users                      |
-|                     | Gemini CLI                  | **FREE**                  | 180K/mo + 1K/day | Everyone!                         |
-|                     | GitHub Copilot              | $10-19/mo                 | Monthly          | GitHub users                      |
-| **🔑 API KEY**      | NVIDIA NIM                  | **FREE** (dev forever)    | ~40 RPM          | 70+ open models                   |
-|                     | Cerebras                    | **FREE** (1M tok/day)     | 60K TPM / 30 RPM | World's fastest                   |
-|                     | Groq                        | **FREE** (30 RPM)         | 14.4K RPD        | Ultra-fast Llama/Gemma            |
-|                     | DeepSeek V3.2               | $0.27/$1.10 per 1M        | None             | Best price/quality reasoning      |
-|                     | xAI Grok-4 Fast             | **$0.20/$0.50 per 1M** 🆕 | None             | Fastest + tool calling, ultralow  |
-|                     | xAI Grok-4 (standard)       | $0.20/$1.50 per 1M 🆕     | None             | Reasoning flagship from xAI       |
-|                     | Mistral                     | Free trial + paid         | Rate limited     | European AI                       |
-|                     | OpenRouter                  | Pay-per-use               | None             | 100+ models aggr.                 |
-| **💰 CHEAP**        | GLM-5 (via Z.AI) 🆕         | $0.5/1M                   | Daily 10AM       | 128K output, newest flagship      |
-|                     | GLM-4.7                     | $0.6/1M                   | Daily 10AM       | Budget backup                     |
-|                     | MiniMax M2.5 🆕             | $0.3/1M input             | 5-hour rolling   | Reasoning + agentic tasks         |
-|                     | MiniMax M2.1                | $0.2/1M                   | 5-hour rolling   | Cheapest option                   |
-|                     | Kimi K2.5 (Moonshot API) 🆕 | Pay-per-use               | None             | Direct Moonshot API access        |
-|                     | Kimi K2                     | $9/mo flat                | 10M tokens/mo    | Predictable cost                  |
-| **🆓 FREE**         | Qoder                       | **$0**                    | Unlimited        | 5 models unlimited                |
-|                     | Qwen                        | **$0**                    | Unlimited        | 4 models unlimited                |
-|                     | Kiro                        | **$0**                    | Unlimited        | Claude Sonnet/Haiku (AWS Builder) |
-|                     | LongCat Flash-Lite 🆕       | **$0** (50M tok/day 🔥)   | 1 RPS            | Largest free quota on Earth       |
-|                     | Pollinations AI 🆕          | **$0** (no key needed)    | 1 req/15s        | GPT-5, Claude, DeepSeek, Llama 4  |
-|                     | Cloudflare Workers AI 🆕    | **$0** (10K Neurons/day)  | ~150 resp/day    | 50+ models, global edge           |
-|                     | Scaleway AI 🆕              | **$0** (1M tokens total)  | Rate limited     | EU/GDPR, Qwen3 235B, Llama 70B    |
-
-> 🆕 **New models added (Mar 2026):** Grok-4 Fast family at $0.20/$0.50/M (benchmarked at 1143ms — 30% faster than Gemini 2.5 Flash), GLM-5 via Z.AI with 128K output, MiniMax M2.5 reasoning, DeepSeek V3.2 updated pricing, Kimi K2.5 via Moonshot direct API.
-
-**💡 $0 Combo Stack — The Complete Free Setup:**
-
-```
-# 🆓 Ultimate Free Stack 2026 — 11 Providers, $0 Forever
-Kiro (kr/)             → Claude Sonnet/Haiku UNLIMITED
-Qoder (if/)            → kimi-k2-thinking, qwen3-coder-plus, deepseek-r1 UNLIMITED
-LongCat Lite (lc/)     → LongCat-Flash-Lite — 50M tokens/day 🔥
-Pollinations (pol/)    → GPT-5, Claude, DeepSeek, Llama 4 — no key needed
-Qwen (qw/)             → qwen3-coder-plus, qwen3-coder-flash, qwen3-coder-next UNLIMITED
-Gemini (gemini/)       → Gemini 2.5 Flash — 1,500 req/day free API key
-Cloudflare AI (cf/)    → Llama 70B, Gemma 3, Mistral — 10K Neurons/day
-Scaleway (scw/)        → Qwen3 235B, Llama 70B — 1M free tokens (EU)
-Groq (groq/)           → Llama/Gemma ultra-fast — 14.4K req/day
-NVIDIA NIM (nvidia/)   → 70+ open models — 40 RPM forever
-Cerebras (cerebras/)   → Llama/Qwen world-fastest — 1M tok/day
-```
-
-**Zero cost. Never stops coding.** Configure this as one OmniRoute combo and all fallbacks happen automatically — no manual switching ever.
-
----
-
----
-
-## 🆓 Free Models — What You Actually Get
-
-> All models below are **100% free with zero credit card required**. OmniRoute auto-routes between them when one quota runs out — combine them all for an unbreakable $0 combo.
-
-### 🔵 CLAUDE MODELS (via Kiro — AWS Builder ID)
-
-| Model               | Prefix | Limit         | Rate Limit            |
-| ------------------- | ------ | ------------- | --------------------- |
-| `claude-sonnet-4.5` | `kr/`  | **Unlimited** | No reported daily cap |
-| `claude-haiku-4.5`  | `kr/`  | **Unlimited** | No reported daily cap |
-| `claude-opus-4.6`   | `kr/`  | **Unlimited** | Latest Opus via Kiro  |
-
-### 🟢 QODER MODELS (Free PAT via qodercli)
-
-| Model              | Prefix | Limit         | Rate Limit      |
-| ------------------ | ------ | ------------- | --------------- |
-| `kimi-k2-thinking` | `if/`  | **Unlimited** | No reported cap |
-| `qwen3-coder-plus` | `if/`  | **Unlimited** | No reported cap |
-| `deepseek-r1`      | `if/`  | **Unlimited** | No reported cap |
-| `minimax-m2.1`     | `if/`  | **Unlimited** | No reported cap |
-| `kimi-k2`          | `if/`  | **Unlimited** | No reported cap |
-
-> Recommended connection method: **Personal Access Token + `qodercli`**. Browser OAuth is
-> experimental and disabled by default unless `QODER_OAUTH_*` environment variables are configured.
-
-### 🟡 QWEN MODELS (Device Code Auth)
-
-| Model               | Prefix | Limit         | Rate Limit          |
-| ------------------- | ------ | ------------- | ------------------- |
-| `qwen3-coder-plus`  | `qw/`  | **Unlimited** | No reported cap     |
-| `qwen3-coder-flash` | `qw/`  | **Unlimited** | No reported cap     |
-| `qwen3-coder-next`  | `qw/`  | **Unlimited** | No reported cap     |
-| `vision-model`      | `qw/`  | **Unlimited** | Multimodal (images) |
-
-### 🟣 GEMINI CLI (Google OAuth)
-
-| Model                    | Prefix | Limit                       | Rate Limit    |
-| ------------------------ | ------ | --------------------------- | ------------- |
-| `gemini-3-flash-preview` | `gc/`  | **180K tok/month** + 1K/day | Monthly reset |
-| `gemini-2.5-pro`         | `gc/`  | 180K/month (shared pool)    | High quality  |
-
-### ⚫ NVIDIA NIM (Free API Key — build.nvidia.com)
-
-| Tier       | Daily Limit  | Rate Limit  | Notes                                                  |
-| ---------- | ------------ | ----------- | ------------------------------------------------------ |
-| Free (Dev) | No token cap | **~40 RPM** | 70+ models; transitioning to pure rate limits mid-2025 |
-
-Popular free models: `moonshotai/kimi-k2.5` (Kimi K2.5), `z-ai/glm4.7` (GLM 4.7), `deepseek-ai/deepseek-v3.2` (DeepSeek V3.2), `nvidia/llama-3.3-70b-instruct`, `deepseek/deepseek-r1`
-
-### ⚪ CEREBRAS (Free API Key — inference.cerebras.ai)
-
-| Tier | Daily Limit       | Rate Limit       | Notes                                       |
-| ---- | ----------------- | ---------------- | ------------------------------------------- |
-| Free | **1M tokens/day** | 60K TPM / 30 RPM | World's fastest LLM inference; resets daily |
-
-Available free: `llama-3.3-70b`, `llama-3.1-8b`, `deepseek-r1-distill-llama-70b`
-
-### 🔴 GROQ (Free API Key — console.groq.com)
-
-| Tier | Daily Limit   | Rate Limit       | Notes                                     |
-| ---- | ------------- | ---------------- | ----------------------------------------- |
-| Free | **14.4K RPD** | 30 RPM per model | No credit card; 429 on limit, not charged |
-
-Available free: `llama-3.3-70b-versatile`, `gemma2-9b-it`, `mixtral-8x7b`, `whisper-large-v3`
-
-### 🔴 LONGCAT AI (Free API Key — longcat.chat) 🆕
-
-| Model                         | Prefix | Daily Free Quota  | Notes                   |
-| ----------------------------- | ------ | ----------------- | ----------------------- |
-| `LongCat-Flash-Lite`          | `lc/`  | **50M tokens** 💥 | Largest free quota ever |
-| `LongCat-Flash-Chat`          | `lc/`  | 500K tokens       | Multi-turn chat         |
-| `LongCat-Flash-Thinking`      | `lc/`  | 500K tokens       | Reasoning / CoT         |
-| `LongCat-Flash-Thinking-2601` | `lc/`  | 500K tokens       | Jan 2026 version        |
-| `LongCat-Flash-Omni-2603`     | `lc/`  | 500K tokens       | Multimodal              |
-
-> 100% free while in public beta. Sign up at [longcat.chat](https://longcat.chat) with email or phone. Resets daily 00:00 UTC.
-
-### 🟢 POLLINATIONS AI (No API Key Required) 🆕
-
-| Model      | Prefix | Rate Limit | Provider Behind    |
-| ---------- | ------ | ---------- | ------------------ |
-| `openai`   | `pol/` | 1 req/15s  | GPT-5              |
-| `claude`   | `pol/` | 1 req/15s  | Anthropic Claude   |
-| `gemini`   | `pol/` | 1 req/15s  | Google Gemini      |
-| `deepseek` | `pol/` | 1 req/15s  | DeepSeek V3        |
-| `llama`    | `pol/` | 1 req/15s  | Meta Llama 4 Scout |
-| `mistral`  | `pol/` | 1 req/15s  | Mistral AI         |
-
-> ✨ **Zero friction:** No signup, no API key. Add the Pollinations provider with an empty key field and it works immediately.
-
-### 🟠 CLOUDFLARE WORKERS AI (Free API Key — cloudflare.com) 🆕
-
-| Tier | Daily Neurons | Equivalent Usage                        | Notes                   |
-| ---- | ------------- | --------------------------------------- | ----------------------- |
-| Free | **10,000**    | ~150 LLM resp / 500s audio / 15K embeds | Global edge, 50+ models |
-
-Popular free models: `@cf/meta/llama-3.3-70b-instruct`, `@cf/google/gemma-3-12b-it`, `@cf/openai/whisper-large-v3-turbo` (free audio!), `@cf/qwen/qwen2.5-coder-15b-instruct`
-
-> Requires API Token + Account ID from [dash.cloudflare.com](https://dash.cloudflare.com). Store Account ID in provider settings.
-
-### 🟣 SCALEWAY AI (1M Free Tokens — scaleway.com) 🆕
-
-| Tier | Free Quota    | Location     | Notes                               |
-| ---- | ------------- | ------------ | ----------------------------------- |
-| Free | **1M tokens** | 🇫🇷 Paris, EU | No credit card needed within limits |
-
-Available free: `qwen3-235b-a22b-instruct-2507` (Qwen3 235B!), `llama-3.1-70b-instruct`, `mistral-small-3.2-24b-instruct-2506`, `deepseek-v3-0324`
-
-> EU/GDPR compliant. Get API key at [console.scaleway.com](https://console.scaleway.com).
-
-> **💡 The Ultimate Free Stack (11 Providers, $0 Forever):**
+> [!IMPORTANT]
+> **Chọn provider.** Chọn provider có điều khoản hiện tại và hạn mức phù hợp với trường hợp sử dụng của bạn. Các gói miễn phí có thể yêu cầu đăng ký, phê duyệt hoặc phương thức thanh toán. Xem [Hướng dẫn về các gói miễn phí](docs/getting-started/FREE-TIERS-GUIDE.md); khả năng sử dụng không cần khóa không được đảm bảo và các provider được đánh dấu `tos: avoid` sẽ bị loại khỏi `auto` theo mặc định.
+
+> [!TIP]
+> **Cảnh báo khi cài đặt.** `npm warn ERESOLVE` và các cảnh báo về dependency ngang hàng [không gây hại](docs/guides/TROUBLESHOOTING.md#npm-install-warnings-eresolve--peer--deprecated).
 >
+> **Cài đặt khi đã chặn các lifecycle hook.**
+>
+> ```bash
+> npm install -g --ignore-scripts --include=optional omniroute
+> omniroute
 > ```
-> Kiro (kr/)             → Claude Sonnet/Haiku UNLIMITED
-> Qoder (if/)            → kimi-k2-thinking, qwen3-coder-plus, deepseek-r1 UNLIMITED
-> LongCat Lite (lc/)     → LongCat-Flash-Lite — 50M tokens/day 🔥
-> Pollinations (pol/)    → GPT-5, Claude, DeepSeek, Llama 4 — no key needed
-> Qwen (qw/)             → qwen3-coder models UNLIMITED
-> Gemini (gemini/)       → Gemini 2.5 Flash — 1,500 req/day free
-> Cloudflare AI (cf/)    → 50+ models — 10K Neurons/day
-> Scaleway (scw/)        → Qwen3 235B, Llama 70B — 1M free tokens (EU)
-> Groq (groq/)           → Llama/Gemma — 14.4K req/day ultra-fast
-> NVIDIA NIM (nvidia/)   → 70+ open models — 40 RPM forever
-> Cerebras (cerebras/)   → Llama/Qwen world-fastest — 1M tok/day
-> ```
+>
+> Cây consumer của npm cung cấp bản dựng sẵn SQLite, liên kết wreq dành riêng cho từng nền tảng
+> và runtime CPU ONNX tùy chọn. Nếu bạn đã lưu thông tin xác thực CLI trong chuỗi khóa
+> hệ thống, hãy chạy `omniroute runtime repair --keytar` để chuẩn bị liên kết đó
+> một cách rõ ràng. Xem [khắc phục sự cố khi cài đặt npm](docs/guides/TROUBLESHOOTING.md#npm-install-scripts-blocked-warning-global-install).
+>
+> **Gemini Web và các nhà cung cấp cookie web khác.** Gói npm bao gồm Playwright nhưng không bao gồm tệp nhị phân Chromium. Xem ghi chú [thiết lập Chromium cho Playwright](docs/guides/TROUBLESHOOTING.md#gemini-web-and-playwright-chromium) trước khi thực hiện yêu cầu đầu tiên tới nhà cung cấp web.
 
-## 🎙️ Free Transcription Combo
+<table>
+  <tr>
+    <td valign="top" width="50%">
+      <b>Các phương thức cài đặt khác</b><br/>
+      Docker, mã nguồn, pnpm, Arch Linux và ứng dụng máy tính.<br/>
+      <sub><a href="docs/guides/SETUP_GUIDE.md#install-methods">Hướng dẫn thiết lập → Phương thức cài đặt</a> · <a href="docs/guides/DOCKER_GUIDE.md">Hướng dẫn Docker</a></sub>
+    </td>
+    <td valign="top" width="50%">
+      <b>Có vấn đề gì không?</b><br/>
+      <code>omniroute doctor</code> kiểm tra cơ sở dữ liệu và endpoint kiểm tra tình trạng máy chủ.<br/>
+      <sub><a href="docs/guides/TROUBLESHOOTING.md">Khắc phục sự cố</a></sub>
+    </td>
+  </tr>
+</table>
 
-> Transcribe any audio/video for **$0** — Deepgram leads with $200 free, AssemblyAI $50 fallback, Groq Whisper as unlimited emergency backup.
+**Các ứng dụng không thể gửi header tùy chỉnh**
 
-| Provider          | Free Credits           | Best Model                                   | Rate Limit                   |
-| ----------------- | ---------------------- | -------------------------------------------- | ---------------------------- |
-| 🟢 **Deepgram**   | **$200 free** (signup) | `nova-3` — best accuracy, 30+ languages      | No RPM limit on free credits |
-| 🔵 **AssemblyAI** | **$50 free** (signup)  | `universal-3-pro` — chapters, sentiment, PII | No RPM limit on free credits |
-| 🔴 **Groq**       | **Free forever**       | `whisper-large-v3` — OpenAI Whisper          | 30 RPM (rate limited)        |
-
-**Suggested combo in `/dashboard/combos`:**
-
-```
-Name: free-transcription
-Strategy: Priority
-Nodes:
-  [1] deepgram/nova-3          → uses $200 free first
-  [2] assemblyai/universal-3-pro → fallback when Deepgram credits run out
-  [3] groq/whisper-large-v3    → free forever, emergency fallback
-```
-
-Then in `/dashboard/media` → **Transcription** tab: upload any audio or video file → select your combo endpoint → get transcription in supported formats.
-
-## 💡 Key Features
-
-OmniRoute v2.0 is built as an operational platform, not just a relay proxy.
-
-### 🆕 New — ClawRouter-Inspired Improvements (Mar 2026)
-
-| Feature                              | What It Does                                                                                |
-| ------------------------------------ | ------------------------------------------------------------------------------------------- |
-| ⚡ **Grok-4 Fast Family**            | xAI models at $0.20/$0.50/M — benchmarked 1143ms (30% faster than Gemini 2.5 Flash)         |
-| 🧠 **GLM-5 via Z.AI**                | 128K output context, $0.5/1M — newest flagship from the GLM family                          |
-| 🔮 **MiniMax M2.5**                  | Reasoning + agentic tasks at $0.30/1M — significant upgrade from M2.1                       |
-| 🎯 **toolCalling Flag per Model**    | Per-model `toolCalling: true/false` in registry — AutoCombo skips non-tool-capable models   |
-| 🌍 **Multilingual Intent Detection** | PT/ZH/ES/AR keywords in AutoCombo scoring — better model selection for non-English content  |
-| 📊 **Benchmark-Driven Fallbacks**    | Real p95 latency from live requests feeds combo scoring — AutoCombo learns from actual data |
-| 🔁 **Request Deduplication**         | Content-hash based dedup window — multi-agent safe, prevents duplicate charges              |
-| 🔌 **Pluggable RouterStrategy**      | Extensible `RouterStrategy` interface — add custom routing logic as plugins                 |
-
-### 🚀 Previous v2.0.9+ — Playground, CLI Fingerprints & ACP
-
-| Feature                                    | What It Does                                                                                                                                                                                                                            |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🎮 **Model Playground**                    | Dashboard page to test any model directly — provider/model/endpoint selectors, Monaco Editor, streaming, abort, timing                                                                                                                  |
-| 🔏 **CLI Fingerprint Matching**            | Per-provider header/body ordering to match native CLI signatures — toggle per provider in Settings > Security. **Your proxy IP is preserved**                                                                                           |
-| 🤝 **ACP Support (Agent Client Protocol)** | CLI agent discovery (Codex, Claude, Goose, Gemini CLI, OpenClaw + 9 more), process spawner, `/api/acp/agents` endpoint                                                                                                                  |
-| 🤖 **ACP Agents Dashboard**                | Debug › Agents page — grid of 14 agents with install status, version, custom agent form for any CLI tool. **OpenCode** users get a "Download opencode.json" button that auto-generates a ready-to-use config with all available models. |
-| 🔧 **Custom Model `apiFormat` Routing**    | Custom models with `apiFormat: "responses"` now correctly route to the Responses API translator                                                                                                                                         |
-| 🏢 **Codex Workspace Isolation**           | Multiple Codex workspaces per email — OAuth correctly separates connections by workspace ID                                                                                                                                             |
-| 🔄 **Electron Auto-Update**                | Desktop app checks for updates + auto-install on restart                                                                                                                                                                                |
-
-### 🤖 Agent & Protocol Operations (v2.0)
-
-| Feature                               | What It Does                                                                                                                           |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| 🔧 **MCP Server (25 tools)**          | IDE/agent tools via 3 transports: stdio, SSE (`/api/mcp/sse`), Streamable HTTP (`/api/mcp/stream`). 18 core + 3 memory + 4 skill tools |
-| 🤝 **A2A Server (JSON-RPC + SSE)**    | Agent-to-agent task execution with sync and streaming flows                                                                            |
-| 🧭 **Consolidated Endpoints Page**    | Tabbed management page with Endpoint Proxy, MCP, A2A, and API Endpoints tabs                                                           |
-| 🎚️ **Service Enable/Disable Toggles** | ON/OFF switches for MCP and A2A with settings persistence (default: OFF)                                                               |
-| 🛰️ **MCP Runtime Heartbeat**          | Real process status (pid, uptime, heartbeat age, transport, scope mode)                                                                |
-| 📋 **MCP Audit Trail**                | Filterable audit logs with success/failure and key attribution                                                                         |
-| 🔐 **MCP Scope Enforcement**          | 10 granular scope permissions for controlled tool access                                                                               |
-| 📡 **A2A Task Lifecycle Management**  | List/filter tasks, inspect events/artifacts, cancel running tasks                                                                      |
-| 📋 **Agent Card Discovery**           | `/.well-known/agent.json` for client auto-discovery                                                                                    |
-| 🧪 **Protocol E2E Test Harness**      | Real MCP SDK + A2A client flows in `test:protocols:e2e`                                                                                |
-| ⚙️ **Operational Controls**           | Switch combo, apply resilience profiles, reset breakers from one control surface                                                       |
-
-### 🧠 Routing & Intelligence
-
-| Feature                            | What It Does                                                             |
-| ---------------------------------- | ------------------------------------------------------------------------ |
-| 🎯 **Smart 4-Tier Fallback**       | Auto-route: Subscription → API Key → Cheap → Free                        |
-| 📊 **Real-Time Quota Tracking**    | Live token count + reset countdown per provider                          |
-| 🔄 **Format Translation**          | OpenAI ↔ Claude ↔ Gemini ↔ Responses with schema-safe conversions        |
-| 👥 **Multi-Account Support**       | Multiple accounts per provider with intelligent selection                |
-| 🔄 **Auto Token Refresh**          | OAuth tokens refresh automatically with retry                            |
-| 🎨 **Custom Combos**               | 9 balancing strategies + fallback chain control                          |
-| 🌐 **Wildcard Router**             | `provider/*` dynamic routing                                             |
-| 🧠 **Thinking Budget Controls**    | Passthrough, auto, custom, and adaptive reasoning limits                 |
-| 🔀 **Model Aliases**               | Built-in + custom model aliasing and migration safety                    |
-| ⚡ **Background Degradation**      | Route low-priority background tasks to cheaper models                    |
-| 🧪 **Task-Aware Smart Routing**    | Auto-select model by content type (coding/vision/analysis/summarization) |
-| 🔄 **A2A Agent Workflows**         | Deterministic FSM orchestrator for stateful multi-step agent executions  |
-| 🔀 **Adaptive Routing**            | Dynamic strategy override based on token volume and prompt complexity    |
-| 🎲 **Provider Diversity**          | Shannon entropy scoring balancing auto-combo traffic distribution        |
-| 💬 **System Prompt Injection**     | Global behavior controls applied consistently                            |
-| 📄 **Responses API Compatibility** | Full `/v1/responses` support for Codex and advanced agentic workflows    |
-
-### 🎵 Multi-Modal APIs
-
-| Feature                    | What It Does                                                                                                                                                               |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 🖼️ **Image Generation**    | `/v1/images/generations` with cloud and local backends                                                                                                                     |
-| 📐 **Embeddings**          | `/v1/embeddings` for search and RAG pipelines                                                                                                                              |
-| 🎤 **Audio Transcription** | `/v1/audio/transcriptions` — 7 providers (Deepgram Nova 3, AssemblyAI, Groq Whisper, HuggingFace, ElevenLabs, OpenAI, Azure), auto-language detection, MP4/MP3/WAV support |
-| 🔊 **Text-to-Speech**      | `/v1/audio/speech` — 10 providers (ElevenLabs, OpenAI, Deepgram, Cartesia, PlayHT, HuggingFace, Nvidia NIM, Inworld, Coqui, Tortoise) with correct error messages          |
-| 🎬 **Video Generation**    | `/v1/videos/generations` (ComfyUI + SD WebUI workflows)                                                                                                                    |
-| 🎵 **Music Generation**    | `/v1/music/generations` (ComfyUI workflows)                                                                                                                                |
-| 🛡️ **Moderations**         | `/v1/moderations` safety checks                                                                                                                                            |
-| 🔀 **Reranking**           | `/v1/rerank` for relevance scoring                                                                                                                                         |
-| 🔍 **Web Search** 🆕       | `/v1/search` — 5 providers (Serper, Brave, Perplexity, Exa, Tavily), 6,500+ free/month, auto-failover, cache                                                               |
-
-### 🛡️ Resilience, Security & Governance
-
-| Feature                             | What It Does                                                                           |
-| ----------------------------------- | -------------------------------------------------------------------------------------- |
-| 🔌 **Circuit Breakers**             | Per-model trip/recover with threshold controls                                         |
-| 🎯 **Endpoint-Aware Models**        | Custom models declare supported endpoints + API format                                 |
-| 🛡️ **Anti-Thundering Herd**         | Mutex + semaphore protections on retry/rate events                                     |
-| 🧠 **Semantic + Signature Cache**   | Cost/latency reduction with two cache layers                                           |
-| ⚡ **Request Idempotency**          | Duplicate protection window                                                            |
-| 🔒 **TLS Fingerprint Spoofing**     | Browser-like TLS fingerprint — **reduces bot detection and account flagging**          |
-| 🔏 **CLI Fingerprint Matching**     | Matches native CLI request signatures — **reduces ban risk while preserving proxy IP** |
-| 🌐 **IP Filtering**                 | Allowlist/blocklist control for exposed deployments                                    |
-| 📊 **Editable Rate Limits**         | Configurable global/provider-level limits with persistence                             |
-| 📉 **Graceful Degradation**         | Multi-layer capability fallbacks protecting core gateway operations                    |
-| 📜 **Config Audit Trail**           | Diff-based change tracking preventing operational drift with simple rollbacks          |
-| ⏳ **Provider Health Sync**         | Proactive token expiration monitoring triggering alerts before authorization failures  |
-| 🚪 **Auto-Disable Banned Accounts** | Operational circuit breaker sealing permanently blocked token accounts automatically   |
-| 🔑 **API Key Management + Scoping** | Secure key issuance/rotation and model/provider controls                               |
-| 👁️ **Scoped API Key Reveal** 🆕     | Opt-in recovery of API keys via `ALLOW_API_KEY_REVEAL`                                 |
-| 🛡️ **Protected `/models`**          | Optional auth gating and provider hiding for model catalog                             |
-
-### 📊 Observability & Analytics
-
-| Feature                          | What It Does                                          |
-| -------------------------------- | ----------------------------------------------------- |
-| 📝 **Request + Proxy Logging**   | Full request/response and proxy logging               |
-| 📉 **Streamed Detailed Logs** 🆕 | Reconstructs SSE payload streams cleanly into the UI  |
-| 📋 **Unified Logs Dashboard**    | Request, proxy, audit, and console views in one page  |
-| 🔍 **Request Telemetry**         | p50/p95/p99 latency and request tracing               |
-| 🏥 **Health Dashboard**          | Uptime, breaker states, lockouts, cache stats         |
-| 💰 **Cost Tracking**             | Budget controls and per-model pricing visibility      |
-| 📈 **Analytics Visualizations**  | Model/provider usage insights and trend views         |
-| 🧪 **Evaluation Framework**      | Golden set testing with configurable match strategies |
-| 📡 **Live Diagnostics** 🆕       | Semantic cache bypass for accurate combo live testing |
-
-### ☁️ Deployment & Platform
-
-| Feature                        | What It Does                                                          |
-| ------------------------------ | --------------------------------------------------------------------- |
-| 🌐 **Deploy Anywhere**         | Localhost, VPS, Docker, Cloud environments                            |
-| 🚇 **Cloudflare Tunnel** 🆕    | One-click Quick Tunnel integration from the dashboard                 |
-| 🔑 **API Key Model Filtering** | Native /v1/models response filtered via assigned Bearer context roles |
-| ⚡ **Smart Cache Bypass**      | Configurable TTL heuristics and forced refetch controls               |
-| 🔄 **Backup/Restore**          | Export/import and disaster recovery flows                             |
-| 🧙 **Onboarding Wizard**       | First-run guided setup                                                |
-| 🔧 **CLI Tools Dashboard**     | One-click setup for popular coding tools                              |
-| 🎮 **Model Playground**        | Test any provider/model/endpoint from the dashboard                   |
-| 🔏 **CLI Fingerprint Toggle**  | Per-provider fingerprint matching in Settings > Security              |
-| 🌐 **i18n (30 languages)**     | Full dashboard + docs language support with RTL coverage              |
-| 🧹 **Clear All Models**        | One-click model list clearing in provider details                     |
-| 👁️ **Sidebar Controls** 🆕     | Hide components and integrations from Appearance Settings             |
-| 📋 **Issue Templates**         | Standardized GitHub templates for bugs and features                   |
-| 📂 **Custom Data Directory**   | `DATA_DIR` override for storage location                              |
-
-### Feature Deep Dive
-
-#### Smart fallback with practical cost control
+OmniRoute cũng cung cấp các bí danh tương thích có gắn mã thông báo:
 
 ```txt
-Combo: "my-coding-stack"
-  1. cc/claude-opus-4-6
-  2. nvidia/llama-3.3-70b
-  3. glm/glm-4.7
-  4. if/kimi-k2-thinking
+OpenAI catalog:   http://localhost:20128/vscode/YOUR_KEY/
+OpenAI models:    http://localhost:20128/vscode/YOUR_KEY/models
+OpenAI chat:      http://localhost:20128/vscode/YOUR_KEY/chat/completions
+OpenAI responses: http://localhost:20128/vscode/YOUR_KEY/responses
+Ollama chat:      http://localhost:20128/vscode/YOUR_KEY/api/chat
+Ollama tags:      http://localhost:20128/vscode/YOUR_KEY/api/tags
 ```
 
-When quota, rate, or health fails, OmniRoute automatically moves to the next candidate without manual switching.
+Chỉ sử dụng các bí danh này cho những ứng dụng không thể đính kèm `Authorization: Bearer ...`. Xác thực bằng header vẫn là phương thức được ưu tiên.
 
-#### Protocol management that is visible and operable
+<br/>
 
-- MCP + A2A are discoverable in UI and docs (not hidden)
-- Protocol status APIs expose live operational data (`/api/mcp/*`, `/api/a2a/*`)
-- Dashboards include actions for day-2 ops (combo toggles, breaker resets, task cancellation)
+<br/>
 
-#### Translator + validation workflow
+## Thêm phương thức cài đặt — Docker, mã nguồn, pnpm, Arch
 
-The Translator area includes:
-
-- **Playground**: request transformation checks
-- **Chat Tester**: full request/response round-trip
-- **Test Bench**: multiple cases in one run
-- **Live Monitor**: real-time traffic view
-
-Plus protocol validation with real clients via `npm run test:protocols:e2e`.
-
-> 📖 **[MCP Server README](open-sse/mcp-server/README.md)** — Tool reference, IDE configs, and client examples
->
-> 📖 **[A2A Server README](src/lib/a2a/README.md)** — Skills, JSON-RPC methods, streaming, and task lifecycle
-
-## 🧪 Evaluations (Evals)
-
-OmniRoute includes a built-in evaluation framework to test LLM response quality against a golden set. Access it via **Analytics → Evals** in the dashboard.
-
-### Built-in Golden Set
-
-The pre-loaded "OmniRoute Golden Set" contains test cases for:
-
-- Greetings, math, geography, code generation
-- JSON format compliance, translation, markdown generation
-- Safety refusal (harmful content), counting, boolean logic
-
-### Evaluation Strategies
-
-| Strategy   | Description                                      | Example                          |
-| ---------- | ------------------------------------------------ | -------------------------------- |
-| `exact`    | Output must match exactly                        | `"4"`                            |
-| `contains` | Output must contain substring (case-insensitive) | `"Paris"`                        |
-| `regex`    | Output must match regex pattern                  | `"1.*2.*3"`                      |
-| `custom`   | Custom JS function returns true/false            | `(output) => output.length > 10` |
-
----
-
-## 📖 Setup Guide
-
-### Protocol Setup (MCP + A2A)
-
-<details>
-<summary><b>🧩 MCP Setup (Model Context Protocol)</b></summary>
-
-Start MCP transport in stdio mode:
+**🐳 Docker**
 
 ```bash
-omniroute --mcp
+docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
+  -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
 ```
 
-Recommended validation flow:
+`:latest` theo dõi SemVer ổn định **đã phát hành** cao nhất. Nó không theo dõi git `main`. Ghim `:X.Y.Z` cho GitOps. Xem [Các kênh phát hành Docker](docs/guides/DOCKER_GUIDE.md#release-channels). Image cố định **`OMNIROUTE_MEMORY_MB=1024`**. Mức này đủ cho dashboard và một phiên trò chuyện nhẹ. Các **tác nhân lập trình** (`POST /v1/responses` từ Claude Code, Codex, Grok, …) cần heap V8 lớn hơn nhiều, nếu không tiến trình sẽ gặp `FATAL ERROR` ở khoảng ~12 GiB khi có hai ngữ cảnh dài chồng lấn. Đặt kích thước container lớn hơn heap (các bộ đệm native nằm ngoài V8):
 
-1. Connect your MCP client over stdio.
-2. Run `omniroute_get_health`.
-3. Run `omniroute_list_combos`.
-4. Open `/dashboard/mcp` to confirm heartbeat, activity, and audit.
-
-Useful APIs for automation:
-
-- `GET /api/mcp/status`
-- `GET /api/mcp/tools`
-- `GET /api/mcp/audit`
-- `GET /api/mcp/audit/stats`
-
-</details>
-
-<details>
-<summary><b>🤝 A2A Setup (Agent2Agent)</b></summary>
-
-Discover the agent:
+| <img width="2000" height="0" alt=""> Khối lượng công việc | Heap (`-e OMNIROUTE_MEMORY_MB`) | Container (`--memory`) |
+| --------------------------------------------------------- | ------------------------------- | ---------------------- |
+| Dashboard / trò chuyện nhẹ                                | `1024` (mặc định của image)     | ≥2 g                   |
+| Một tác nhân lập trình                                    | `8192`                          | ≥10 g                  |
+| Hai `/v1/responses` dài chạy đồng thời                    | `10240`–`12288`                 | ≥12–16 g               |
 
 ```bash
-curl http://localhost:20128/.well-known/agent.json
+docker run -d --name omniroute --restart unless-stopped --stop-timeout 40 \
+  -e OMNIROUTE_MEMORY_MB=8192 --memory=10g \
+  -p 127.0.0.1:20128:20128 -v omniroute-data:/app/data cheaperinference/omniroute:latest
 ```
 
-Send a task:
+Bảng đầy đủ: [Hướng dẫn Docker — RAM thời gian chạy](docs/guides/DOCKER_GUIDE.md#runtime-ram-for-coding-agents).
+
+> **Kênh Docker tiền phát hành:** `diegosouzapw/omniroute:next` và
+> `diegosouzapw/omniroute:next-web` theo dõi nhánh `release/v*`
+> mặc định hiện tại. Các tag có thể thay đổi này chỉ dành cho việc kiểm thử các bản sửa
+> chưa phát hành và **không được hỗ trợ cho môi trường production**. Xem
+> [Các kênh phát hành Docker](docs/guides/DOCKER_GUIDE.md#release-channels).
+
+**🥟 Bun**
+
+Lệnh cài đặt tiêu chuẩn `bun install` và cài đặt toàn cục (`bun install -g omniroute`) được hỗ trợ thông qua việc phát hiện runtime Bun:
+
+- **`bun:sqlite` tích hợp sẵn**: OmniRoute sử dụng driver `bun:sqlite` tích hợp sẵn của Bun khi chạy dưới Bun, và chuyển sang `better-sqlite3` trên Node.js hoặc `sql.js`.
+- **Tự động chọn bundler Webpack trong môi trường dev**: Môi trường phát triển (`bun run dev`) tự động phát hiện Bun và tắt Turbopack để dùng Webpack, nhằm tránh các lỗi không tương thích với binding V8 native. Bản build production (`bun run build`) tuân theo chính xác `OMNIROUTE_USE_TURBOPACK` như trên Node: mặc định dùng Turbopack, dùng `OMNIROUTE_USE_TURBOPACK=0` để build bằng Webpack (`Dockerfile.bun` cung cấp biến này dưới dạng `--build-arg`).
+- **Dockerfile chuyên dụng cho Bun**: `Dockerfile.bun` nhiều giai đoạn dành cho các bản triển khai production native trên Bun (`docker build -f Dockerfile.bun -t omniroute:bun .`).
 
 ```bash
-curl -X POST http://localhost:20128/a2a \
-  -H 'content-type: application/json' \
-  -d '{"jsonrpc":"2.0","id":"setup-a2a","method":"message/send","params":{"skill":"quota-management","messages":[{"role":"user","content":"Summarize quota status."}]}}'
+# Cài đặt và chạy bằng Bun
+bun install
+bun run dev
 ```
 
-Manage lifecycle:
-
-- `GET /api/a2a/status`
-- `GET /api/a2a/tasks`
-- `GET /api/a2a/tasks/:id`
-- `POST /api/a2a/tasks/:id/cancel`
-
-Operational UI:
-
-- `/dashboard/a2a` for task/state/stream observability and smoke actions
-
-</details>
-
-<details>
-<summary><b>🧪 End-to-end protocol validation</b></summary>
-
-Validate both protocols with real clients:
+**🛠️ Từ mã nguồn**
 
 ```bash
-npm run test:protocols:e2e
+cp .env.example .env && npm install
+PORT=20128 npm run dev
 ```
 
-This verifies:
-
-- MCP SDK client connect/list/call
-- A2A discovery/send/stream/get/cancel
-- Cross-check data in MCP audit and A2A task management APIs
-
-</details>
-
-<details>
-<summary><b>💳 Subscription Providers</b></summary>
-
-### Claude Code (Pro/Max)
+**📦 pnpm**
 
 ```bash
-Dashboard → Providers → Connect Claude Code
-→ OAuth login → Auto token refresh
-→ 5-hour + weekly quota tracking
-
-Models:
-  cc/claude-opus-4-6
-  cc/claude-sonnet-4-5-20250929
-  cc/claude-haiku-4-5-20251001
+pnpm add -g omniroute@latest --allow-build=better-sqlite3 --allow-build=@swc/core && omniroute
 ```
 
-**Pro Tip:** Use Opus for complex tasks, Sonnet for speed. OmniRoute tracks quota per model!
-
-### OpenAI Codex (Plus/Pro)
+**🐧 Arch Linux (AUR)**
 
 ```bash
-Dashboard → Providers → Connect Codex
-→ OAuth login (port 1455)
-→ 5-hour + weekly reset
-
-Models:
-  cx/gpt-5.2-codex
-  cx/gpt-5.1-codex-max
+yay -S omniroute-bin && systemctl --user enable --now omniroute.service
 ```
 
-#### Codex Account Limit Management (5h + Weekly)
-
-Each Codex account now has policy toggles in `Dashboard -> Providers`:
-
-- `5h` (ON/OFF): enforce the 5-hour window threshold policy.
-- `Weekly` (ON/OFF): enforce the weekly window threshold policy.
-- Threshold behavior: when an enabled window reaches >=90% usage, that account is skipped.
-- Rotation behavior: OmniRoute routes to the next eligible Codex account automatically.
-- Reset behavior: when the provider `resetAt` time passes, the account becomes eligible again automatically.
-
-Scenarios:
-
-- `5h ON` + `Weekly ON`: account is skipped when either window reaches threshold.
-- `5h OFF` + `Weekly ON`: only weekly usage can block the account.
-- `5h ON` + `Weekly OFF`: only 5-hour usage can block the account.
-- `resetAt` passed: account re-enters rotation automatically (no manual re-enable).
-
-### Gemini CLI (FREE 180K/month!)
+**🔧 Nix (Flake)**
 
 ```bash
-Dashboard → Providers → Connect Gemini CLI
-→ Google OAuth
-→ 180K completions/month + 1K/day
-
-Models:
-  gc/gemini-3-flash-preview
-  gc/gemini-2.5-pro
-```
-
-**Best Value:** Huge free tier! Use this before paid tiers.
-
-### GitHub Copilot
-
-```bash
-Dashboard → Providers → Connect GitHub
-→ OAuth via GitHub
-→ Monthly reset (1st of month)
-
-Models:
-  gh/gpt-5
-  gh/claude-4.5-sonnet
-  gh/gemini-3.1-pro-preview
-```
-
-</details>
-
-<details>
-<summary><b>🔑 API Key Providers</b></summary>
-
-### NVIDIA NIM (FREE developer access — 70+ models)
-
-1. Sign up: [build.nvidia.com](https://build.nvidia.com)
-2. Get free API key (1000 inference credits included)
-3. Dashboard → Add Provider → NVIDIA NIM:
-   - API Key: `nvapi-your-key`
-
-**Models:** `nvidia/llama-3.3-70b-instruct`, `nvidia/mistral-7b-instruct`, and 50+ more
-
-**Pro Tip:** OpenAI-compatible API — works seamlessly with OmniRoute's format translation!
-
-### DeepSeek
-
-1. Sign up: [platform.deepseek.com](https://platform.deepseek.com)
-2. Get API key
-3. Dashboard → Add Provider → DeepSeek
-
-**Models:** `deepseek/deepseek-chat`, `deepseek/deepseek-coder`
-
-### Groq (Free Tier Available!)
-
-1. Sign up: [console.groq.com](https://console.groq.com)
-2. Get API key (free tier included)
-3. Dashboard → Add Provider → Groq
-
-**Models:** `groq/llama-3.3-70b`, `groq/mixtral-8x7b`
-
-**Pro Tip:** Ultra-fast inference — best for real-time coding!
-
-### OpenRouter (100+ Models)
-
-1. Sign up: [openrouter.ai](https://openrouter.ai)
-2. Get API key
-3. Dashboard → Add Provider → OpenRouter
-
-**Models:** Access 100+ models from all major providers through a single API key.
-
-**Dashboard behavior:** OpenRouter models are managed from **Available Models**. Manual add, import, and auto-sync all update the same list.
-
-</details>
-
-<details>
-<summary><b>💰 Cheap Providers (Backup)</b></summary>
-
-### GLM-4.7 (Daily reset, $0.6/1M)
-
-1. Sign up: [Zhipu AI](https://open.bigmodel.cn/)
-2. Get API key from Coding Plan
-3. Dashboard → Add API Key:
-   - Provider: `glm`
-   - API Key: `your-key`
-
-**Use:** `glm/glm-4.7`
-
-**Pro Tip:** Coding Plan offers 3× quota at 1/7 cost! Reset daily 10:00 AM.
-
-### MiniMax M2.1 (5h reset, $0.20/1M)
-
-1. Sign up: [MiniMax](https://www.minimax.io/)
-2. Get API key
-3. Dashboard → Add API Key
-
-**Use:** `minimax/MiniMax-M2.1`
-
-**Pro Tip:** Cheapest option for long context (1M tokens)!
-
-### Kimi K2 ($9/month flat)
-
-1. Subscribe: [Moonshot AI](https://platform.moonshot.ai/)
-2. Get API key
-3. Dashboard → Add API Key
-
-**Use:** `kimi/kimi-latest`
-
-**Pro Tip:** Fixed $9/month for 10M tokens = $0.90/1M effective cost!
-
-</details>
-
-<details>
-<summary><b>🆓 FREE Providers (Emergency Backup)</b></summary>
-
-### Qoder (5 FREE models via OAuth)
-
-```bash
-Dashboard → Connect Qoder
-→ Qoder OAuth login
-→ Unlimited usage
-
-Models:
-  if/kimi-k2-thinking
-  if/qwen3-coder-plus
-  if/glm-4.7
-  if/minimax-m2
-  if/deepseek-r1
-```
-
-### Qwen (4 FREE models via Device Code)
-
-```bash
-Dashboard → Connect Qwen
-→ Device code authorization
-→ Unlimited usage
-
-Models:
-  qw/qwen3-coder-plus
-  qw/qwen3-coder-flash
-```
-
-### Kiro (Claude FREE)
-
-```bash
-Dashboard → Connect Kiro
-→ AWS Builder ID or Google/GitHub
-→ Unlimited usage
-
-Models:
-  kr/claude-sonnet-4.5
-  kr/claude-haiku-4.5
-```
-
-</details>
-
-<details>
-<summary><b>🎨 Create Combos</b></summary>
-
-### Example 1: Maximize Subscription → Cheap Backup
-
-```
-Dashboard → Combos → Create New
-
-Name: premium-coding
-Models:
-  1. cc/claude-opus-4-6 (Subscription primary)
-  2. glm/glm-4.7 (Cheap backup, $0.6/1M)
-  3. minimax/MiniMax-M2.1 (Cheapest fallback, $0.20/1M)
-
-Use in CLI: premium-coding
-```
-
-### Example 2: Free-Only (Zero Cost)
-
-```
-Name: free-combo
-Models:
-  1. gc/gemini-3-flash-preview (180K free/month)
-  2. if/kimi-k2-thinking (unlimited)
-  3. qw/qwen3-coder-plus (unlimited)
-
-Cost: $0 forever!
-```
-
-</details>
-
-<details>
-<summary><b>🔧 CLI Integration</b></summary>
-
-### Cursor IDE
-
-```
-Settings → Models → Advanced:
-  OpenAI API Base URL: http://localhost:20128/v1
-  OpenAI API Key: [from OmniRoute dashboard]
-  Model: cc/claude-opus-4-6
-```
-
-### Claude Code
-
-Use the **CLI Tools** page in the dashboard for one-click configuration, or edit `~/.claude/settings.json` manually.
-
-### Codex CLI
-
-```bash
-export OPENAI_BASE_URL="http://localhost:20128"
-export OPENAI_API_KEY="your-omniroute-api-key"
-
-codex "your prompt"
-```
-
-### OpenClaw
-
-**Option 1 — Dashboard (recommended):**
-
-```
-Dashboard → CLI Tools → OpenClaw → Select Model → Apply
-```
-
-**Option 2 — Manual:** Edit `~/.openclaw/openclaw.json`:
-
-```json
-{
-  "models": {
-    "providers": {
-      "omniroute": {
-        "baseUrl": "http://127.0.0.1:20128/v1",
-        "apiKey": "sk_omniroute",
-        "api": "openai-completions"
-      }
-    }
-  }
-}
-```
-
-> **Note:** OpenClaw only works with local OmniRoute. Use `127.0.0.1` instead of `localhost` to avoid IPv6 resolution issues.
-
-### Cline / Continue / RooCode
-
-```
-Settings → API Configuration:
-  Provider: OpenAI Compatible
-  Base URL: http://localhost:20128/v1
-  API Key: [from OmniRoute dashboard]
-  Model: if/kimi-k2-thinking
-```
-
-### OpenCode
-
-**Step 1:** Add OmniRoute as a custom provider:
-
-```bash
-opencode
-/connect
-# Select "Other" → Enter ID: "omniroute" → Enter your OmniRoute API key
-```
-
-**Step 2:** Create/edit `opencode.json` in your project root:
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "omniroute": {
-      "npm": "@ai-sdk/openai-compatible",
-      "name": "OmniRoute",
-      "options": {
-        "baseURL": "http://localhost:20128/v1"
-      },
-      "models": {
-        "cc/claude-sonnet-4-20250514": { "name": "Claude Sonnet 4" },
-        "gg/gemini-2.5-pro": { "name": "Gemini 2.5 Pro" },
-        "if/kimi-k2-thinking": { "name": "Kimi K2 (Free)" }
-      }
-    }
-  }
-}
-```
-
-**Step 3:** Select the model in OpenCode:
-
-```bash
-/models
-# Select any OmniRoute model from the list
-```
-
-> **Tip:** Add any model available in your OmniRoute `/v1/models` endpoint to the `models` section. Use the format `provider/model-id` from your OmniRoute dashboard.
-
-</details>
-
----
-
-## Xử lý sự cố
-
-<details>
-<summary><b>Click to expand troubleshooting guide</b></summary>
-
-**"Language model did not provide messages"**
-
-- Provider quota exhausted → Check dashboard quota tracker
-- Solution: Use combo fallback or switch to cheaper tier
-
-**Rate limiting**
-
-- Subscription quota out → Fallback to GLM/MiniMax
-- Add combo: `cc/claude-opus-4-6 → glm/glm-4.7 → if/kimi-k2-thinking`
-
-**OAuth token expired**
-
-- Auto-refreshed by OmniRoute
-- If issues persist: Dashboard → Provider → Reconnect
-
-**High costs**
-
-- Check usage stats in Dashboard → Costs
-- Switch primary model to GLM/MiniMax
-- Use free tier (Gemini CLI, Qoder) for non-critical tasks
-
-**Dashboard/API ports are wrong**
-
-- `PORT` is the canonical base port (and API port by default)
-- `API_PORT` overrides only OpenAI-compatible API listener
-- `DASHBOARD_PORT` overrides only dashboard/Next.js listener
-- Set `NEXT_PUBLIC_BASE_URL` to your dashboard/public URL (for OAuth callbacks)
-
-**Cloud sync errors**
-
-- Verify `BASE_URL` points to your running instance
-- Verify `CLOUD_URL` points to your expected cloud endpoint
-- Keep `NEXT_PUBLIC_*` values aligned with server-side values
-
-**First login not working**
-
-- Check `INITIAL_PASSWORD` in `.env`
-- If unset, fallback password is `123456`
-
-**No request logs**
-
-- Request artifacts are written to `DATA_DIR/call_logs/` as one JSON file per request
-- Enable pipeline capture from Dashboard → Logs → Request Logs if you need detailed per-stage payloads
-- Set `APP_LOG_TO_FILE=true` if you also want application console logs in `logs/application/app.log`
-- Adjust `APP_LOG_MAX_FILE_SIZE`, `APP_LOG_RETENTION_DAYS`, `APP_LOG_MAX_FILES`, and `CALL_LOG_MAX_ENTRIES` as needed
-
-**Connection test shows "Invalid" for OpenAI-compatible providers**
-
-- Many providers don't expose a `/models` endpoint
-- OmniRoute v1.0.6+ includes fallback validation via chat completions
-- Ensure base URL includes `/v1` suffix
-
-### 🔐 OAuth on a Remote Server
-
-<a name="oauth-on-a-remote-server"></a>
-<a name="oauth-em-servidor-remoto"></a>
-
-> **⚠️ Important for users running OmniRoute on a VPS, Docker, or any remote server**
-
-#### Why does Antigravity / Gemini CLI OAuth fail on remote servers?
-
-The **Antigravity** and **Gemini CLI** providers use **Google OAuth 2.0**. Google requires the `redirect_uri` in the OAuth flow to exactly match one of the pre-registered URIs in the app's Google Cloud Console.
-
-The OAuth credentials bundled in OmniRoute are registered **for `localhost` only**. When you access OmniRoute on a remote server (e.g. `https://omniroute.myserver.com`), Google rejects the authentication with:
-
-```
-Error 400: redirect_uri_mismatch
-```
-
-#### Solution: Configure your own OAuth credentials
-
-You need to create an **OAuth 2.0 Client ID** in Google Cloud Console with your server's URI.
-
-#### Step-by-step
-
-**1. Open Google Cloud Console**
-
-Go to: [https://console.cloud.google.com/apis/credentials](https://console.cloud.google.com/apis/credentials)
-
-**2. Create a new OAuth 2.0 Client ID**
-
-- Click **"+ Create Credentials"** → **"OAuth client ID"**
-- Application type: **"Web application"**
-- Name: anything you like (e.g. `OmniRoute Remote`)
-
-**3. Add Authorized Redirect URIs**
-
-In the **"Authorized redirect URIs"** field, add:
-
-```
-https://your-server.com/callback
-```
-
-> Replace `your-server.com` with your server's domain or IP (include the port if needed, e.g. `http://45.33.32.156:20128/callback`).
-
-**4. Save and copy the credentials**
-
-After creating, Google will show the **Client ID** and **Client Secret**.
-
-**5. Set environment variables**
-
-In your `.env` (or Docker environment variables):
-
-```bash
-# For Antigravity:
-ANTIGRAVITY_OAUTH_CLIENT_ID=your-client-id.apps.googleusercontent.com
-ANTIGRAVITY_OAUTH_CLIENT_SECRET=GOCSPX-your-secret
-
-# For Gemini CLI:
-GEMINI_OAUTH_CLIENT_ID=your-client-id.apps.googleusercontent.com
-GEMINI_OAUTH_CLIENT_SECRET=GOCSPX-your-secret
-GEMINI_CLI_OAUTH_CLIENT_SECRET=GOCSPX-your-secret
-```
-
-**6. Restart OmniRoute**
-
-```bash
-# npm:
+# Sử dụng Nix flakes
+nix develop
 npm run dev
 
-# Docker:
-docker restart omniroute
+# Hoặc sử dụng devbox
+devbox run npm run dev
 ```
 
-**7. Try connecting again**
+📖 [Hướng dẫn Docker](docs/guides/DOCKER_GUIDE.md) — các profile Compose, HTTPS Caddy, tunnel Cloudflare.
 
-Dashboard → Providers → Antigravity (or Gemini CLI) → OAuth
-
-Google will now redirect correctly to `https://your-server.com/callback`.
-
----
-
-#### Temporary workaround (without custom credentials)
-
-If you don't want to set up your own credentials right now, you can still use the **manual URL flow**:
-
-1. OmniRoute opens the Google authorization URL
-2. After authorizing, Google tries to redirect to `localhost` (which fails on the remote server)
-3. **Copy the full URL** from your browser's address bar (even if the page doesn't load)
-4. Paste that URL into the field shown in the OmniRoute connection modal
-5. Click **"Connect"**
-
-> This works because the authorization code in the URL is valid regardless of whether the redirect page loaded.
-
----
-
-<details>
-<summary><b>🇧🇷 Versão em Português</b></summary>
-
-#### Por que o OAuth do Antigravity / Gemini CLI falha em servidores remotos?
-
-Os provedores **Antigravity** e **Gemini CLI** usam **Google OAuth 2.0** para autenticação. O Google exige que a `redirect_uri` usada no fluxo OAuth seja **exatamente** uma das URIs pré-cadastradas no Google Cloud Console do aplicativo.
-
-As credenciais OAuth embutidas no OmniRoute estão cadastradas **apenas para `localhost`**. Quando você acessa o OmniRoute em um servidor remoto (ex: `https://omniroute.meuservidor.com`), o Google rejeita a autenticação com:
-
-```
-Error 400: redirect_uri_mismatch
-```
-
-#### Solução: Configure suas próprias credenciais OAuth
-
-Você precisa criar um **OAuth 2.0 Client ID** no Google Cloud Console com a URI do seu servidor.
-
-#### Passo a passo
-
-**1. Acesse o Google Cloud Console**
-
-Abra: [https://console.cloud.google.com/apis/credentials](https://console.cloud.google.com/apis/credentials)
-
-**2. Crie um novo OAuth 2.0 Client ID**
-
-- Clique em **"+ Create Credentials"** → **"OAuth client ID"**
-- Tipo de aplicativo: **"Web application"**
-- Nome: escolha qualquer nome (ex: `OmniRoute Remote`)
-
-**3. Adicione as Authorized Redirect URIs**
-
-No campo **"Authorized redirect URIs"**, adicione:
-
-```
-https://seu-servidor.com/callback
-```
-
-> Substitua `seu-servidor.com` pelo domínio ou IP do seu servidor (inclua a porta se necessário, ex: `http://45.33.32.156:20128/callback`).
-
-**4. Salve e copie as credenciais**
-
-Após criar, o Google mostrará o **Client ID** e o **Client Secret**.
-
-**5. Configure as variáveis de ambiente**
-
-No seu `.env` (ou nas variáveis de ambiente do Docker):
+**🦭 Podman**
 
 ```bash
-# Para Antigravity:
-ANTIGRAVITY_OAUTH_CLIENT_ID=seu-client-id.apps.googleusercontent.com
-ANTIGRAVITY_OAUTH_CLIENT_SECRET=GOCSPX-seu-secret
+# 1. Chuẩn bị thư mục dữ liệu được bind-mount
+mkdir -p data
 
-# Para Gemini CLI:
-GEMINI_OAUTH_CLIENT_ID=seu-client-id.apps.googleusercontent.com
-GEMINI_OAUTH_CLIENT_SECRET=GOCSPX-seu-secret
-GEMINI_CLI_OAUTH_CLIENT_SECRET=GOCSPX-seu-secret
+# 2. Chỉ dành cho Podman rootless cục bộ trên Linux (không bao giờ dùng với client Podman Machine từ xa):
+podman unshare chown 1000:1000 ./data
+
+# 3. Đặt gợi ý runtime, build image Compose cục bộ và khởi động
+echo "CONTAINER_HOST=podman" >> .env
+podman compose --profile base up -d --build
 ```
 
-**6. Reinicie o OmniRoute**
+Trên macOS hoặc Windows, Podman sử dụng Podman Machine từ xa: bỏ qua `podman unshare` và
+làm theo [hướng dẫn thư mục dữ liệu theo topology](contrib/podman/README.md#data-directory-permissions-by-topology).
 
-```bash
-# Se usando npm:
-npm run dev
+📖 [Hướng dẫn Podman](contrib/podman/README.md) — build Compose, Podman Machine và
+thiết lập Linux/systemd Quadlet.
 
-# Se usando Docker:
-docker restart omniroute
-```
+**Phát triển cục bộ**
 
-**7. Tente conectar novamente**
+Chạy `npm ci`, sau đó chạy `npm run setup:dev` trong bản checkout mã nguồn. Lệnh thiết lập
+chuẩn bị các công cụ dev đã được rà soát, kiểm tra các dependency native, tạo hoặc cập nhật
+`.env` và cài đặt các hook Husky. Khởi động ứng dụng bằng `npm run dev`.
 
-Dashboard → Providers → Antigravity (ou Gemini CLI) → OAuth
+Để sử dụng runtime headless, không có dashboard, hãy dùng profile Docker `base` (ở trên) hoặc
+[Hướng dẫn Termux](docs/guides/TERMUX_GUIDE.md). CLI và dashboard web được phục vụ bởi
+cùng một tiến trình trên một cổng, vì vậy hiện chưa có package chỉ dành cho CLI riêng biệt.
 
-Agora o Google redirecionará corretamente para `https://seu-servidor.com/callback` e a autenticação funcionará.
+<br/>
+
+# OmniRoute trong thực tế
+
+## Hướng dẫn bằng video
+
+Các nhà sáng tạo trong cộng đồng đã xuất bản hàng nghìn video về OmniRoute. Hãy sử dụng danh sách phù hợp với nhu cầu của bạn.
+
+### Nếu bạn muốn xem cách thiết lập
+
+Các video hướng dẫn gần đây. Mỗi liên kết đã được kiểm tra với endpoint oEmbed của YouTube vào ngày 2026-11-16.
+
+<table>
+  <tr>
+    <td valign="top" width="33%"><a href="https://www.youtube.com/watch?v=1GWGCjrgppI"><img src="https://i.ytimg.com/vi/1GWGCjrgppI/hqdefault.jpg" alt="YouTube — Remigiusz Zalewski" width="100%"/></a><br/><sub>Remigiusz Zalewski · 2026-11-04</sub></td>
+    <td valign="top" width="33%"><a href="https://www.youtube.com/watch?v=Ib-boTvKCIY"><img src="https://i.ytimg.com/vi/Ib-boTvKCIY/hqdefault.jpg" alt="YouTube — Abi" width="100%"/></a><br/><sub>Abi · 2026-10-23</sub></td>
+    <td valign="top" width="33%"><a href="https://www.youtube.com/watch?v=z5VAMUixQBc"><img src="https://i.ytimg.com/vi/z5VAMUixQBc/hqdefault.jpg" alt="YouTube — Mostafa-JoOo" width="100%"/></a><br/><sub>Mostafa-JoOo · 2026-11-05</sub></td>
+  </tr>
+</table>
+
+| Nhà sáng tạo                                                      | Nội dung                                                               | Ngày xuất bản | Lượt xem tại thời điểm chụp |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------- | ------------- | --------------------------: |
+| [Remigiusz Zalewski](https://www.youtube.com/watch?v=1GWGCjrgppI) | Cài đặt và cấu hình OmniRoute với các API LLM miễn phí cho Claude Code | 2026-11-04    |                      55,951 |
+| [Abi](https://www.youtube.com/watch?v=Ib-boTvKCIY)                | Kết nối Claude, GPT và Gemini với OmniRoute                            | 2026-10-23    |                       1,873 |
+| [Mostafa-JoOo](https://www.youtube.com/watch?v=z5VAMUixQBc)       | Chạy Hermes Agent thông qua OmniRoute (bằng tiếng Ả Rập)               | 2026-11-05    |                      12,711 |
+
+### Nếu bạn muốn xem các video có nhiều lượt xem nhất
+
+<table>
+  <tr>
+    <td align="center" width="20%"><a href="https://www.instagram.com/reel/Da8ZthUPK98/"><img src="https://placehold.co/320x180/191a16/f2f0e8?text=Instagram+Reel+%7C+nick_saraev&font=montserrat&bold=true" alt="Instagram — nick_saraev" width="160"/></a><br/><sub>#1 · nick_saraev</sub></td>
+    <td align="center" width="20%"><a href="https://www.instagram.com/reel/Dbp7wv_CIO0/"><img src="https://placehold.co/320x180/191a16/f2f0e8?text=Instagram+Reel+%7C+nnapier7&font=montserrat&bold=true" alt="Instagram — nnapier7" width="160"/></a><br/><sub>#2 · nnapier7</sub></td>
+    <td align="center" width="20%"><a href="https://www.youtube.com/watch?v=NJ0TQ-pyMDY"><img src="https://i.ytimg.com/vi/NJ0TQ-pyMDY/hqdefault.jpg" alt="YouTube — Amidia AI & Tech" width="160"/></a><br/><sub>#3 · Amidia AI & Tech</sub></td>
+    <td align="center" width="20%"><a href="https://www.youtube.com/watch?v=l3WLKr56gQQ"><img src="https://i.ytimg.com/vi/l3WLKr56gQQ/hqdefault.jpg" alt="YouTube — Umair Alam Chaudhry" width="160"/></a><br/><sub>#4 · Umair Alam Chaudhry</sub></td>
+    <td align="center" width="20%"><a href="https://www.instagram.com/reel/DaSs65mMrHk/"><img src="https://placehold.co/320x180/191a16/f2f0e8?text=Instagram+Reel+%7C+theopenstack&font=montserrat&bold=true" alt="Instagram — theopenstack" width="160"/></a><br/><sub>#5 · theopenstack</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="20%"><a href="https://www.tiktok.com/@migue.baena/video/7670919268216622358"><img src="https://placehold.co/320x180/191a16/f2f0e8?text=TikTok+%7C+migue.baena&font=montserrat&bold=true" alt="TikTok — migue.baena" width="160"/></a><br/><sub>#6 · migue.baena</sub></td>
+    <td align="center" width="20%"><a href="https://www.tiktok.com/@milesreevesai/video/7667980059189366019"><img src="https://placehold.co/320x180/191a16/f2f0e8?text=TikTok+%7C+milesreevesai&font=montserrat&bold=true" alt="TikTok — milesreevesai" width="160"/></a><br/><sub>#7 · milesreevesai</sub></td>
+    <td align="center" width="20%"><a href="https://www.tiktok.com/@nikothetech/video/7671890769665477918"><img src="https://placehold.co/320x180/191a16/f2f0e8?text=TikTok+%7C+nikothetech&font=montserrat&bold=true" alt="TikTok — nikothetech" width="160"/></a><br/><sub>#8 · nikothetech</sub></td>
+    <td align="center" width="20%"><a href="https://www.youtube.com/watch?v=QucgvbO5gsM"><img src="https://i.ytimg.com/vi/QucgvbO5gsM/hqdefault.jpg" alt="YouTube — Vaibhav Sisinty" width="160"/></a><br/><sub>#9 · Vaibhav Sisinty</sub></td>
+    <td align="center" width="20%"><a href="https://www.youtube.com/shorts/fZIBK_4fKq8"><img src="https://i.ytimg.com/vi/fZIBK_4fKq8/hqdefault.jpg" alt="YouTube Shorts — Nick Automates" width="160"/></a><br/><sub>#10 · Nick Automates</sub></td>
+  </tr>
+</table>
+
+|   # | <img width="2000" height="0" alt=""> Người sáng tạo                              | Nền tảng       | Ngày đăng  | Lượt xem đã biết |
+| --: | -------------------------------------------------------------------------------- | -------------- | ---------- | ---------------: |
+|   1 | [nick_saraev](https://www.instagram.com/reel/Da8ZthUPK98/)                       | Instagram      | 2026-07-18 |        3,042,474 |
+|   2 | [nnapier7](https://www.instagram.com/reel/Dbp7wv_CIO0/)                          | Instagram      | 2026-08-05 |        1,454,535 |
+|   3 | [Amidia AI & Tech](https://www.youtube.com/watch?v=NJ0TQ-pyMDY)                  | YouTube        | 2026-08-21 |        1,073,166 |
+|   4 | [Umair Alam Chaudhry](https://www.youtube.com/watch?v=l3WLKr56gQQ)               | YouTube        | 2026-07-26 |          785,126 |
+|   5 | [theopenstack](https://www.instagram.com/reel/DaSs65mMrHk/)                      | Instagram      | 2026-07-02 |          692,419 |
+|   6 | [migue.baena](https://www.tiktok.com/@migue.baena/video/7670919268216622358)     | TikTok         | 2026-08-06 |          685,788 |
+|   7 | [milesreevesai](https://www.tiktok.com/@milesreevesai/video/7667980059189366019) | TikTok         | 2026-07-29 |          620,400 |
+|   8 | [nikothetech](https://www.tiktok.com/@nikothetech/video/7671890769665477918)     | TikTok         | 2026-08-09 |          610,803 |
+|   9 | [Vaibhav Sisinty](https://www.youtube.com/watch?v=QucgvbO5gsM)                   | YouTube        | 2026-07-22 |          547,609 |
+|  10 | [Nick Automates](https://www.youtube.com/shorts/fZIBK_4fKq8)                     | YouTube Shorts | 2026-07-18 |          426,596 |
+
+Tiêu đề và chú thích của người sáng tạo là nội dung riêng của họ. Một số nội dung hứa hẹn nhiều hơn những gì OmniRoute đảm bảo; hạn ngạch và điều khoản của nhà cung cấp quyết định những gì bạn thực sự nhận được.
+
+### Nếu bạn muốn xem các con số
+
+| <img width="2000" height="0" alt=""> Nền tảng |     Video | Lượt xem đã biết |
+| --------------------------------------------- | --------: | ---------------: |
+| YouTube                                       |     2,221 |       15,629,909 |
+| Instagram                                     |       613 |       17,481,636 |
+| TikTok                                        |       687 |       11,554,438 |
+| **Tổng**                                      | **3,521** |   **44,665,983** |
+
+Ảnh chụp dữ liệu ngày 2026-12-04: **3,521 video duy nhất** (YouTube 2,221 · TikTok 687 · Instagram 613), **44,665,983 lượt xem đã biết**, **2,129 kênh và hồ sơ**. Các mục trùng lặp được hợp nhất theo URL chuẩn, giữ lại số lượt xem cao nhất; những video chưa có số lượt xem chưa được tính. Thời điểm thu thập dữ liệu khác nhau tùy nền tảng.
+
+### Nếu bạn đã tạo một video
+
+**Bạn đã tạo video về OmniRoute?** Hãy mở một [issue](https://github.com/cheaper-inference/OmniRoute/issues/new) hoặc một [discussion](https://github.com/cheaper-inference/OmniRoute/discussions) kèm liên kết và chúng tôi sẽ thêm video đó vào đây.
+
+<br/>
+
+<br/>
+
+<div align="center">
+
+# Cộng đồng & Trợ giúp
+
+> Mọi thứ ở một nơi — theo dõi người bảo trì, trò chuyện với cộng đồng hoặc mở một issue.
+
+| Kênh                                                  | Ở đâu / bằng cách nào                                                                                                            |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| 💼 **LinkedIn** — theo dõi người bảo trì              | [linkedin.com/in/diegosouzapw](https://www.linkedin.com/in/diegosouzapw/)                                                        |
+| 🐙 **GitHub** — theo dõi để nhận bản phát hành và mẹo | [@diegosouzapw](https://github.com/diegosouzapw)                                                                                 |
+| 💬 **Discord**                                        | [discord.gg/U47eFqAXCn](https://discord.gg/U47eFqAXCn)                                                                           |
+| ✈️ **Telegram**                                       | [t.me/omnirouteOficial](https://t.me/omnirouteOficial)                                                                           |
+| 🟢 **WhatsApp — 🌍 Toàn cầu**                         | [tham gia nhóm](https://chat.whatsapp.com/FvuCbrpZmQ6I85n2vW5QIC?s=cl&p=a&mlu=4)                                                 |
+| 🟢 **WhatsApp — 🇧🇷 Brazil**                           | [tham gia nhóm](https://chat.whatsapp.com/KWgatljAjmbELQory59Oti?s=cl&p=a&mlu=4)                                                 |
+| 🌍 **Trang web**                                      | [omniroute.online](https://omniroute.online)                                                                                     |
+| 🌍 **🌍Cộng đồng StHub OmniRoute (miễn phí)**         | [cổng StHub](https://portal.sthub.com.br/communities/groups/st-hub/channels/Omniroute-World-8kRjmK)                              |
+| 📦 **Mã nguồn**                                       | [github.com/cheaper-inference/OmniRoute](https://github.com/cheaper-inference/OmniRoute)                                         |
+| 🐛 **Báo cáo lỗi**                                    | [mở một issue](https://github.com/cheaper-inference/OmniRoute/issues) — đính kèm đầu ra của `npm run system-info`                |
+| 🤝 **Đóng góp**                                       | [CONTRIBUTING.md](CONTRIBUTING.md) · [Mô hình phân nhánh & phát hành](docs/ops/BRANCHING_MODEL.md) · chọn một `good first issue` |
+| 💚 **Hỗ trợ dự án**                                   | [Các cách hỗ trợ ↑](#-support-omniroute) · [GitHub Sponsors](https://github.com/sponsors/diegosouzapw)                           |
+
+</div>
 
 ---
 
-#### Workaround temporário (sem configurar credenciais próprias)
+<br/>
+<br/>
 
-Se não quiser criar credenciais próprias agora, ainda é possível usar o fluxo **manual de URL**:
+## Ngăn xếp công nghệ
 
-1. O OmniRoute abrirá a URL de autorização do Google
-2. Após você autorizar, o Google tentará redirecionar para `localhost` (que falha no servidor remoto)
-3. **Copie a URL completa** da barra de endereço do seu browser (mesmo que a página não carregue)
-4. Cole essa URL no campo que aparece no modal de conexão do OmniRoute
-5. Clique em **"Connect"**
+OmniRoute được xây dựng bằng những công nghệ sau, như được khai báo trong [`package.json`](package.json) trên `release/v3.8.55`.
 
-> Este workaround funciona porque o código de autorização na URL é válido independente do redirect ter carregado ou não.
+<table>
+  <tr><th align="left">Lớp</th><th align="left">Công nghệ</th></tr>
+  <tr><td nowrap><b>Runtime</b></td><td>Node.js <code>&gt;=22.22.2 &lt;23 || &gt;=24.0.0 &lt;27</code> (22.x từ 22.22.2 và 24.x đến 26.x). Bun 1.4.2 chỉ được ghim để chạy một vài tập lệnh build và một nhánh tương thích ở mức cố gắng tối đa; đây không phải là runtime được hỗ trợ</td></tr>
+  <tr><td nowrap><b>Ngôn ngữ</b></td><td>TypeScript 6 cho ứng dụng và streaming engine (<code>src/</code> và <code>open-sse/</code>); CLI <code>omniroute</code> trong <code>bin/</code> là JavaScript dạng ES module</td></tr>
+  <tr><td nowrap><b>Framework</b></td><td>Next.js 16 + React 19 + Tailwind CSS 4, cùng với Keak CI UI Kit được vendored (<code>packages/ui-kit</code>)</td></tr>
+  <tr><td nowrap><b>Cơ sở dữ liệu</b></td><td>SQLite với cơ chế ghi nhật ký WAL thông qua better-sqlite3, cùng chuỗi dự phòng driver — 178 module trong <code>src/lib/db/</code>, 269 migration</td></tr>
+  <tr><td nowrap><b>Bộ nhớ</b></td><td>Tìm kiếm toàn văn SQLite FTS5 + vector embedding được lượng tử hóa int8 với typed decay; Qdrant tùy chọn</td></tr>
+  <tr><td nowrap><b>Schema</b></td><td>Zod 4 — hợp đồng API và xác thực đầu vào/đầu ra của công cụ MCP</td></tr>
+  <tr><td nowrap><b>Giao thức</b></td><td>MCP (stdio / SSE / Streamable HTTP, 110 công cụ) + A2A v0.3 (JSON-RPC 2.0 + SSE) với khả năng tương thích client A2A v1.0</td></tr>
+  <tr><td nowrap><b>Streaming</b></td><td>Server-Sent Events (SSE) + cầu nối WebSocket (<code>/v1/ws</code>)</td></tr>
+  <tr><td nowrap><b>Nén</b></td><td>15 engine tích hợp sẵn, bao gồm RTK, Caveman, LLMLingua-2 (ONNX, mặc định là TinyBERT), headroom và OmniGlyph</td></tr>
+  <tr><td nowrap><b>Xác thực &amp; bảo mật</b></td><td>OAuth 2.0 (PKCE) + JWT + API key + xác thực theo phạm vi MCP · tùy chọn đăng nhập Entra ID, OIDC và TOTP · AES-256-GCM khi lưu trữ · DOMPurify</td></tr>
+  <tr><td nowrap><b>Ẩn danh</b></td><td>wreq-js — giả lập dấu vân tay TLS JA3 / JA4, proxy 3 cấp</td></tr>
+  <tr><td nowrap><b>Khả năng phục hồi</b></td><td>Circuit breaker cho provider, cooldown kết nối, khóa model, exponential backoff, adaptive admission</td></tr>
+  <tr><td nowrap><b>Ghi nhật ký</b></td><td>pino — nhật ký JSON có cấu trúc với ngữ cảnh request</td></tr>
+  <tr><td nowrap><b>Kiểm thử</b></td><td>Trình chạy kiểm thử Node.js + Vitest + Playwright — hơn 9.500 tệp kiểm thử trong <code>tests/</code> (unit, integration, E2E, bảo mật, hệ sinh thái)</td></tr>
+  <tr><td nowrap><b>Nền tảng</b></td><td>npm (Windows / macOS / Linux) · Docker (linux/amd64, linux/arm64) · Kubernetes (Kustomize + Helm) · Desktop (Electron) · Android (Termux) · PWA</td></tr>
+  <tr><td nowrap><b>CI/CD</b></td><td>GitHub Actions — phát hành npm thông qua Trusted Publishing (OIDC) và image Docker Hub khi phát hành</td></tr>
+  <tr><td nowrap><b>Liên kết</b></td><td><a href="https://omniroute.online">Trang web</a> · <a href="https://www.npmjs.com/package/omniroute">npm</a> · <a href="https://hub.docker.com/r/cheaperinference/omniroute">Docker Hub</a></td></tr>
+</table>
 
-</details>
-
----
-
-</details>
-
-## 🛠️ Tech Stack
-
-<details>
-<summary><b>Click to expand tech stack details</b></summary>
-
-- **Runtime**: Node.js 18–22 LTS (⚠️ Node.js 24+ is **not supported** — `better-sqlite3` native binaries are incompatible)
-- **Language**: TypeScript 5.9 — **100% TypeScript** across `src/` and `open-sse/` (zero `any` in core modules since v2.0)
-- **Framework**: Next.js 16 + React 19 + Tailwind CSS 4
-- **Database**: LowDB (JSON) + SQLite (domain state + proxy logs + MCP audit + routing decisions)
-- **Schemas**: Zod (MCP tool I/O validation, API contracts)
-- **Protocols**: MCP (stdio/HTTP) + A2A v0.3 (JSON-RPC 2.0 + SSE)
-- **Streaming**: Server-Sent Events (SSE)
-- **Auth**: OAuth 2.0 (PKCE) + JWT + API Keys + MCP Scoped Authorization
-- **Testing**: Node.js test runner + Vitest (900+ tests including unit, integration, E2E)
-- **CI/CD**: GitHub Actions (auto npm publish + Docker Hub on release)
-- **Website**: [omniroute.online](https://omniroute.online)
-- **Package**: [npmjs.com/package/omniroute](https://www.npmjs.com/package/omniroute)
-- **Docker**: [hub.docker.com/r/diegosouzapw/omniroute](https://hub.docker.com/r/diegosouzapw/omniroute)
-- **Resilience**: Circuit breaker, exponential backoff, anti-thundering herd, TLS spoofing, auto-combo self-healing
-
-</details>
-
----
+<br/>
 
 ## Tài liệu
 
-| Document                                       | Description                                         |
-| ---------------------------------------------- | --------------------------------------------------- |
-| [User Guide](docs/USER_GUIDE.md)               | Providers, combos, CLI integration, deployment      |
-| [API Reference](docs/API_REFERENCE.md)         | All endpoints with examples                         |
-| [MCP Server](open-sse/mcp-server/README.md)    | 16 MCP tools, IDE configs, Python/TS/Go clients     |
-| [A2A Server](src/lib/a2a/README.md)            | JSON-RPC 2.0 protocol, skills, streaming, task mgmt |
-| [Auto-Combo Engine](docs/auto-combo.md)        | 6-factor scoring, mode packs, self-healing          |
-| [Troubleshooting](docs/TROUBLESHOOTING.md)     | Common problems and solutions                       |
-| [Architecture](docs/ARCHITECTURE.md)           | System architecture and internals                   |
-| [Contributing](CONTRIBUTING.md)                | Development setup and guidelines                    |
-| [OpenAPI Spec](docs/openapi.yaml)              | OpenAPI 3.0 specification                           |
-| [Security Policy](SECURITY.md)                 | Vulnerability reporting and security practices      |
-| [VM Deployment](docs/VM_DEPLOYMENT_GUIDE.md)   | Complete guide: VM + nginx + Cloudflare setup       |
-| [Features Gallery](docs/FEATURES.md)           | Visual dashboard tour with screenshots              |
-| [Release Checklist](docs/RELEASE_CHECKLIST.md) | Pre-release validation steps                        |
+Mọi tệp Markdown trong [`docs/`](docs/) ngoại trừ các bản dịch đều được liên kết bên dưới, cùng với các tài liệu nằm ở nơi khác trong kho lưu trữ (hướng dẫn đóng góp, nhật ký thay đổi, README của các gói và tệp OpenAPI). Chỉ mục có thể tìm kiếm là [`docs/README.md`](docs/README.md). Các bản dịch sang 66 ngôn ngữ nằm trong [`docs/i18n/`](docs/i18n/README.md).
+
+| Nếu bạn…                                              | <img width="2000" height="0" alt=""> Đọc trước                           | Sau đó xem                       |
+| ----------------------------------------------------- | ------------------------------------------------------------------------ | -------------------------------- |
+| mới làm quen với OmniRoute                            | [Chỉ mục tài liệu](docs/README.md)                                       | [13 tài liệu](#docs-start)       |
+| đang triển khai hoặc vận hành máy chủ                 | [Hướng dẫn Docker](docs/guides/DOCKER_GUIDE.md)                          | [24 tài liệu](#docs-deploy)      |
+| muốn kiểm soát cách định tuyến các yêu cầu            | [Động cơ Auto-Combo](docs/routing/AUTO-COMBO.md)                         | [20 tài liệu](#docs-routing)     |
+| muốn theo dõi chi phí và hạn ngạch                    | [Theo dõi chi phí và mức sử dụng](docs/guides/COST_TRACKING.md)          | [10 tài liệu](#docs-usage)       |
+| đang kết nối một nhà cung cấp cụ thể                  | [Tài liệu tham chiếu nhà cung cấp](docs/reference/PROVIDER_REFERENCE.md) | [33 tài liệu](#docs-providers)   |
+| muốn tiết kiệm token hoặc thêm ngữ cảnh               | [Hướng dẫn nén](docs/compression/COMPRESSION_GUIDE.md)                   | [11 tài liệu](#docs-compression) |
+| sử dụng công cụ lập trình hoặc CLI omniroute          | [Tích hợp CLI](docs/guides/CLI-INTEGRATIONS.md)                          | [17 tài liệu](#docs-cli)         |
+| đang xây dựng dựa trên API                            | [Tài liệu tham chiếu API](docs/reference/API_REFERENCE.md)               | [17 tài liệu](#docs-api)         |
+| muốn mở rộng OmniRoute hoặc theo dõi lưu lượng của nó | [Chợ plugin](docs/frameworks/PLUGIN_MARKETPLACE.md)                      | [16 tài liệu](#docs-extend)      |
+| định tuyến lưu lượng hướng lên qua proxy              | [Hướng dẫn proxy](docs/ops/PROXY_GUIDE.md)                               | [6 tài liệu](#docs-network)      |
+| đang xem xét bảo mật                                  | [Chính sách bảo mật](SECURITY.md)                                        | [17 tài liệu](#docs-security)    |
+| muốn hiểu mã nguồn                                    | [Kiến trúc](docs/architecture/ARCHITECTURE.md)                           | [10 tài liệu](#docs-internals)   |
+| muốn đóng góp                                         | [Hướng dẫn đóng góp](CONTRIBUTING.md)                                    | [25 tài liệu](#docs-project)     |
+| đang tìm ghi chú về tài sản                           | [Biểu tượng cờ](docs/assets/flags/README.md)                             | [1 tài liệu](#docs-records)      |
+
+<a id="docs-start"></a>
+
+### Nếu bạn mới làm quen với OmniRoute
+
+Cài đặt, kết nối nhà cung cấp đầu tiên và tìm hiểu bảng điều khiển. Chủ đề: **Bắt đầu**.
+
+| Tài liệu                                                                | <img width="2000" height="0" alt=""> Tài liệu này giải đáp                                                   | Tệp                                        |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------ |
+| [Chỉ mục tài liệu](docs/README.md)                                      | Chỉ mục có thể điều hướng của toàn bộ bộ tài liệu, được nhóm theo mục đích                                   | `docs/README.md`                           |
+| [Hướng dẫn bắt đầu nhanh](docs/getting-started/QUICK-START.md)          | Cài đặt, kết nối một nhà cung cấp đủ điều kiện và trỏ IDE của bạn đến OmniRoute                              | `docs/getting-started/QUICK-START.md`      |
+| [Hướng dẫn nhà cung cấp](docs/getting-started/PROVIDERS-GUIDE.md)       | Nhà cung cấp là gì và cách kết nối các mô hình AI với OmniRoute                                              | `docs/getting-started/PROVIDERS-GUIDE.md`  |
+| [Hướng dẫn các gói miễn phí](docs/getting-started/FREE-TIERS-GUIDE.md)  | Quyền truy cập miễn phí của nhà cung cấp hoạt động như thế nào và cách kết hợp chúng một cách có trách nhiệm | `docs/getting-started/FREE-TIERS-GUIDE.md` |
+| [Hướng dẫn Auto-Combo](docs/getting-started/AUTO-COMBO-GUIDE.md)        | Giới thiệu cho người mới bắt đầu về việc để OmniRoute chọn mô hình cho từng yêu cầu                          | `docs/getting-started/AUTO-COMBO-GUIDE.md` |
+| [Nhà cung cấp qua cookie web](docs/getting-started/WEB-COOKIE-GUIDE.md) | Sử dụng một dịch vụ AI thông qua phiên trình duyệt hiện có thay vì khóa API                                  | `docs/getting-started/WEB-COOKIE-GUIDE.md` |
+| [Hướng dẫn tự lưu trữ](docs/getting-started/SELF_HOST_GUIDE.md)         | Triển khai tự lưu trữ trong năm phút với Docker Compose                                                      | `docs/getting-started/SELF_HOST_GUIDE.md`  |
+| [Hướng dẫn người dùng](docs/guides/USER_GUIDE.md)                       | Nhà cung cấp, combo, tích hợp CLI và triển khai                                                              | `docs/guides/USER_GUIDE.md`                |
+| [Hướng dẫn thiết lập](docs/guides/SETUP_GUIDE.md)                       | Mọi phương thức cài đặt, cấu hình công cụ CLI, thiết lập MCP/A2A và điều chỉnh thời gian chờ                 | `docs/guides/SETUP_GUIDE.md`               |
+| [Thư viện tính năng](docs/guides/FEATURES.md)                           | Tham quan trực quan mọi phần của bảng điều khiển                                                             | `docs/guides/FEATURES.md`                  |
+| [Các gói](docs/guides/TIERS.md)                                         | Cách các nhà cung cấp được nhóm vào ba gói kinh tế để định tuyến                                             | `docs/guides/TIERS.md`                     |
+| [Khắc phục sự cố](docs/guides/TROUBLESHOOTING.md)                       | Các vấn đề thường gặp và cách khắc phục, bao gồm cả cảnh báo cài đặt                                         | `docs/guides/TROUBLESHOOTING.md`           |
+| [Hướng dẫn gỡ cài đặt](docs/guides/UNINSTALL.md)                        | Gỡ bỏ hoàn toàn cho mọi phương thức cài đặt                                                                  | `docs/guides/UNINSTALL.md`                 |
+
+<a id="docs-deploy"></a>
+
+### Nếu bạn đang triển khai hoặc vận hành máy chủ
+
+Chạy OmniRoute trên laptop, VPS, nền tảng container hoặc điện thoại, và cấu hình ứng dụng. Chủ đề: **Cài đặt, triển khai và cấu hình**.
+
+| <img width="2000" height="0" alt=""> Tài liệu                                   | Nội dung được giải đáp                                                 | Tệp                                       |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------- |
+| [Hướng dẫn Docker](docs/guides/DOCKER_GUIDE.md)                                 | Chạy Docker, các profile Compose, HTTPS với Caddy, tunnel và thẻ image | `docs/guides/DOCKER_GUIDE.md`             |
+| [Hướng dẫn Podman](contrib/podman/README.md)                                    | Podman compose và tích hợp Quadlet systemd, các lưu ý về SELinux       | `contrib/podman/README.md`                |
+| [Gói Linux VPS không giao diện](contrib/vps/README.md)                          | Chạy image máy chủ đã phát hành trên Linux VPS mà không cần desktop    | `contrib/vps/README.md`                   |
+| [Các công cụ hỗ trợ Windows](contrib/windows/README.md)                         | Các script nhấp đúp để chạy OmniRoute từ bản checkout mã nguồn Windows | `contrib/windows/README.md`               |
+| [Triển khai VM](docs/ops/VM_DEPLOYMENT_GUIDE.md)                                | Triển khai VM + nginx + Cloudflare từ đầu đến cuối                     | `docs/ops/VM_DEPLOYMENT_GUIDE.md`         |
+| [Triển khai Fly.io](docs/ops/FLY_IO_DEPLOYMENT_GUIDE.md)                        | Triển khai lên Fly.io với bộ nhớ lưu trữ liên tục                      | `docs/ops/FLY_IO_DEPLOYMENT_GUIDE.md`     |
+| [Triển khai Kubernetes](docs/ops/KUBERNETES_DEPLOYMENT_GUIDE.md)                | Các lớp phủ Kustomize cho k3s và k8s, cùng với một biểu đồ Helm        | `docs/ops/KUBERNETES_DEPLOYMENT_GUIDE.md` |
+| [Chế độ không giao diện](docs/guides/HEADLESS.md)                               | Chỉ chạy proxy `/v1/*` mà không có dashboard                           | `docs/guides/HEADLESS.md`                 |
+| [Hướng dẫn Electron Desktop](docs/guides/ELECTRON_GUIDE.md)                     | Ứng dụng desktop cho Windows, macOS và Linux                           | `docs/guides/ELECTRON_GUIDE.md`           |
+| [Mã nguồn ứng dụng Electron](electron/README.md)                                | Cách wrapper desktop được xây dựng và đóng gói                         | `electron/README.md`                      |
+| [Hướng dẫn Termux](docs/guides/TERMUX_GUIDE.md)                                 | Chạy OmniRoute như một máy chủ không giao diện trên Android            | `docs/guides/TERMUX_GUIDE.md`             |
+| [Hướng dẫn PWA](docs/guides/PWA_GUIDE.md)                                       | Cài đặt dashboard dưới dạng Progressive Web App                        | `docs/guides/PWA_GUIDE.md`                |
+| [Ollama cục bộ + Docker](docs/guides/LOCAL_OLLAMA_DOCKER.md)                    | OmniRoute trong Docker với Ollama chạy trên máy chủ                    | `docs/guides/LOCAL_OLLAMA_DOCKER.md`      |
+| [Docker Model Runner](docs/guides/DOCKER_MODEL_RUNNER.md)                       | Sử dụng Docker Model Runner làm nhà cung cấp cục bộ                    | `docs/guides/DOCKER_MODEL_RUNNER.md`      |
+| [Container đăng nhập trình duyệt](docker/vnc-browser/README.md)                 | Trình duyệt biệt lập cho các nhà cung cấp cần đăng nhập web tương tác  | `docker/vnc-browser/README.md`            |
+| [Chế độ từ xa](docs/guides/REMOTE-MODE.md)                                      | Điều khiển OmniRoute từ xa bằng CLI trên laptop với token giới hạn     | `docs/guides/REMOTE-MODE.md`              |
+| [Hướng dẫn tunnel](docs/ops/TUNNELS_GUIDE.md)                                   | Công khai máy chủ cục bộ thông qua tunnel                              | `docs/ops/TUNNELS_GUIDE.md`               |
+| [Cấu hình Redis cho môi trường production](docs/ops/REDIS_PRODUCTION_CONFIG.md) | Redis tùy chọn cho bộ nhớ đệm, affinity và thiết lập nhiều instance    | `docs/ops/REDIS_PRODUCTION_CONFIG.md`     |
+| [Hướng dẫn cơ sở dữ liệu](docs/ops/DATABASE_GUIDE.md)                           | Schema, migration và các thao tác cơ sở dữ liệu                        | `docs/ops/DATABASE_GUIDE.md`              |
+| [SQLite Runtime](docs/ops/SQLITE_RUNTIME.md)                                    | Cách trình điều khiển SQLite được phân giải khi khởi động              | `docs/ops/SQLITE_RUNTIME.md`              |
+| [Biến môi trường](docs/reference/ENVIRONMENT.md)                                | Mọi biến `.env` và giá trị mặc định                                    | `docs/reference/ENVIRONMENT.md`           |
+| [Cờ tính năng](docs/reference/FEATURE_FLAGS.md)                                 | Các tùy chọn chuyển đổi khi chạy và cách thay đổi chúng                | `docs/reference/FEATURE_FLAGS.md`         |
+| [Xác thực quản lý](docs/guides/MANAGEMENT-AUTH.md)                              | Bốn nhóm thông tin xác thực có thể ủy quyền cho các route quản lý      | `docs/guides/MANAGEMENT-AUTH.md`          |
+| [Hướng dẫn i18n](docs/guides/I18N.md)                                           | Hỗ trợ 67 ngôn ngữ, quy trình dịch và RTL                              | `docs/guides/I18N.md`                     |
+
+<a id="docs-routing"></a>
+
+### Nếu bạn muốn kiểm soát cách các request được định tuyến
+
+Các tổ hợp, chiến lược, phương án dự phòng và ba cơ chế khả năng phục hồi. Chủ đề: **Định tuyến, tổ hợp và khả năng phục hồi**.
+
+| <img width="2000" height="0" alt=""> Tài liệu                                      | Nội dung giải đáp                                                                         | Tệp                                             |
+| ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| [Công cụ Auto-Combo](docs/routing/AUTO-COMBO.md)                                   | Các yếu tố chấm điểm, chiến lược, gói chế độ và khả năng tự phục hồi                      | `docs/routing/AUTO-COMBO.md`                    |
+| [Định tuyến ưu tiên gói đăng ký](docs/routing/SUBSCRIPTION_LADDER.md)              | Ưu tiên các kết nối được bao gồm trong gói trước các kết nối trả phí                      | `docs/routing/SUBSCRIPTION_LADDER.md`           |
+| [STRICT_ZERO_COST](docs/routing/STRICT_ZERO_COST.md)                               | Từ chối mọi đích không được xác minh là miễn phí                                          | `docs/routing/STRICT_ZERO_COST.md`              |
+| [Công cụ chia sẻ hạn ngạch](docs/routing/QUOTA_SHARE.md)                           | Phân bổ hạn ngạch theo thời gian của một tài khoản dùng chung cho các khóa                | `docs/routing/QUOTA_SHARE.md`                   |
+| [Tùy chọn kết nối bằng khóa API](docs/routing/API_KEY_CONNECTION_PREFERENCE.md)    | Định tuyến mỗi dự án đến tài khoản chính riêng, kèm tài khoản dự phòng                    | `docs/routing/API_KEY_CONNECTION_PREFERENCE.md` |
+| [Danh sách cho phép/từ chối hiển thị mô hình](docs/routing/MODEL_EXPOSURE_LIST.md) | Chọn lọc các mô hình được `/v1/models` quảng bá                                           | `docs/routing/MODEL_EXPOSURE_LIST.md`           |
+| [Trí tuệ mô hình](docs/routing/MODEL_INTELLIGENCE.md)                              | Tín hiệu chất lượng ELO do cộng đồng đóng góp được sử dụng bởi bộ định tuyến              | `docs/routing/MODEL_INTELLIGENCE.md`            |
+| [Định tuyến suy luận](docs/routing/REASONING_ROUTING.md)                           | Các quy tắc định tuyến theo nhu cầu suy luận                                              | `docs/routing/REASONING_ROUTING.md`             |
+| [Phát lại suy luận](docs/routing/REASONING_REPLAY.md)                              | Phát lại nội dung suy luận cho các nhà cung cấp yêu cầu nội dung này ở các lượt tiếp theo | `docs/routing/REASONING_REPLAY.md`              |
+| [Định tuyến xác định](docs/routing/DETERMINISTIC_ROUTING.md)                       | Các chiến lược xác định cho điểm truy cập tự lưu trữ                                      | `docs/routing/DETERMINISTIC_ROUTING.md`         |
+| [Điểm truy cập OpenAI tự lưu trữ](docs/routing/SELF_HOSTED_OPENAI_ENTRY.md)        | Định tuyến `/v1/chat/completions` đến các máy chủ tương thích với OpenAI của bạn          | `docs/routing/SELF_HOSTED_OPENAI_ENTRY.md`      |
+| [Các lượt trống hợp lệ](docs/routing/EMPTY_TURNS.md)                               | Cách các lượt của trợ lý không có văn bản hiển thị được bảo toàn                          | `docs/routing/EMPTY_TURNS.md`                   |
+| [Chế độ Chaos](docs/guides/CHAOS-MODE.md)                                          | Gửi một tác vụ đến nhiều nhà cung cấp cùng lúc                                            | `docs/guides/CHAOS-MODE.md`                     |
+| [Ngân sách suy nghĩ](docs/guides/THINKING_BUDGET.md)                               | Viết lại các tham số suy nghĩ và suy luận của máy khách trên đường đến các nhà cung cấp   | `docs/guides/THINKING_BUDGET.md`                |
+| [Hướng dẫn khả năng phục hồi](docs/architecture/RESILIENCE_GUIDE.md)               | Bộ ngắt mạch, thời gian hạ nhiệt kết nối và khóa mô hình                                  | `docs/architecture/RESILIENCE_GUIDE.md`         |
+| [Định tuyến thích ứng](docs/architecture/ADAPTIVE_ROUTING.md)                      | Các sự kiện định tuyến, phản hồi chất lượng và khả năng giải thích                        | `docs/architecture/ADAPTIVE_ROUTING.md`         |
+| [Các làn tiếp nhận](docs/architecture/admission-lanes.md)                          | Hai hệ thống làn, điều kiện kiểm soát từng hệ thống và nơi chúng báo cáo                  | `docs/architecture/admission-lanes.md`          |
+| [Chính sách định tuyến](docs/OMNIROUTE_ROUTING_POLICY.md)                          | Thứ tự áp dụng các quy tắc phân bổ, tình trạng, hạn ngạch và độ trễ                       | `docs/OMNIROUTE_ROUTING_POLICY.md`              |
+| [Chuyển đổi dự phòng nhà cung cấp](docs/OMNIROUTE_PROVIDER_FAILOVER.md)            | Cách các lỗi được phân loại trước khi đưa ra quyết định thử lại                           | `docs/OMNIROUTE_PROVIDER_FAILOVER.md`           |
+| [Bàn giao phân bổ](docs/OMNIROUTE_ALLOCATION_HANDOFF.md)                           | Phân bổ so với hạn ngạch của nhà cung cấp                                                 | `docs/OMNIROUTE_ALLOCATION_HANDOFF.md`          |
+
+<a id="docs-usage"></a>
+
+### Nếu bạn muốn theo dõi chi tiêu và hạn ngạch
+
+Ước tính chi phí, theo dõi hạn ngạch, ngân sách nhóm và dữ liệu gói miễn phí. Chủ đề: **Mức sử dụng, hạn ngạch và chi phí**.
+
+| <img width="2000" height="0" alt=""> Tài liệu                                   | Giải đáp vấn đề                                                                       | Tệp                                        |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | ------------------------------------------ |
+| [Theo dõi chi phí & mức chi tiêu](docs/guides/COST_TRACKING.md)                 | Cách ước tính, ghi nhận và báo cáo chi phí yêu cầu                                    | `docs/guides/COST_TRACKING.md`             |
+| [Mức sử dụng, hạn ngạch & mức chi tiêu](docs/guides/USAGE_QUOTA_GUIDE.md)       | Phân tích mức sử dụng, thẻ hạn ngạch và giới hạn theo từng khóa                       | `docs/guides/USAGE_QUOTA_GUIDE.md`         |
+| [Trung tâm chi phí nhóm](docs/guides/TEAM_COST_CENTERS.md)                      | Nhóm các khóa dưới cùng một chủ sở hữu thanh toán với ngân sách dùng chung            | `docs/guides/TEAM_COST_CENTERS.md`         |
+| [Mẫu khóa](docs/guides/KEY-TEMPLATES.md)                                        | Các bản chụp cài đặt khóa API có thể tái sử dụng và không chứa bí mật                 | `docs/guides/KEY-TEMPLATES.md`             |
+| [Báo cáo đầu vào được lưu trong bộ nhớ đệm](docs/ops/CACHED_INPUT_REPORTING.md) | Cách các token đọc từ bộ nhớ đệm được hiển thị trong phần phân tích                   | `docs/ops/CACHED_INPUT_REPORTING.md`       |
+| [Telemetry hạn ngạch](docs/OMNIROUTE_QUOTA_TELEMETRY.md)                        | Telemetry hạn ngạch của nhà cung cấp so với hoạt động ghi nhận                        | `docs/OMNIROUTE_QUOTA_TELEMETRY.md`        |
+| [Các gói miễn phí & ngân sách token miễn phí](docs/reference/FREE_TIERS.md)     | 26 nhóm có hạn ngạch được công bố và 296 hàng danh mục có quyền truy cập miễn phí     | `docs/reference/FREE_TIERS.md`             |
+| [Xếp hạng nhà cung cấp miễn phí](docs/guides/FREE_PROVIDER_RANKINGS.md)         | Xếp hạng Arena ELO và độ tin cậy theo lưu lượng thực tế của các nhà cung cấp miễn phí | `docs/guides/FREE_PROVIDER_RANKINGS.md`    |
+| [Giám sát & khả năng quan sát](docs/ops/MONITORING_GUIDE.md)                    | Các endpoint tình trạng, chỉ số và nhật ký                                            | `docs/ops/MONITORING_GUIDE.md`             |
+| [Điều hướng Giám sát & Chi phí](docs/architecture/MONITORING_SECTIONS.md)       | Cấu trúc của các trang giám sát và chi phí                                            | `docs/architecture/MONITORING_SECTIONS.md` |
+
+<a id="docs-providers"></a>
+
+### Nếu bạn đang kết nối một nhà cung cấp cụ thể
+
+Danh mục nhà cung cấp cùng các hướng dẫn dành cho những nhà cung cấp có thiết lập đặc biệt. Chủ đề: **Nhà cung cấp**.
+
+| <img width="2000" height="0" alt=""> Tài liệu                                   | Nội dung giải đáp                                                               | Tệp                                                |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------- |
+| [Tài liệu tham khảo về nhà cung cấp](docs/reference/PROVIDER_REFERENCE.md)      | Danh mục được tạo tự động của mọi nhà cung cấp đã đăng ký                       | `docs/reference/PROVIDER_REFERENCE.md`             |
+| [Nhà cung cấp đã bị xóa](docs/reference/REMOVED_PROVIDERS.md)                   | Các nhà cung cấp bị xóa theo yêu cầu của đơn vị vận hành                        | `docs/reference/REMOVED_PROVIDERS.md`              |
+| [Tệp kê khai plugin nhà cung cấp](docs/reference/PROVIDER_PLUGIN_MANIFEST.md)   | Tệp kê khai khả năng của nhà cung cấp an toàn với JSON                          | `docs/reference/PROVIDER_PLUGIN_MANIFEST.md`       |
+| [Claude Code (OAuth)](docs/providers/CLAUDE_CODE.md)                            | Cung cấp các model Claude thông qua tài khoản Claude Code                       | `docs/providers/CLAUDE_CODE.md`                    |
+| [Token thiết lập Claude Code](docs/providers/CLAUDE_CODE_SETUP_TOKEN.md)        | Kết nối bằng token `claude setup-token`                                         | `docs/providers/CLAUDE_CODE_SETUP_TOKEN.md`        |
+| [Claude Web](docs/providers/CLAUDE_WEB.md)                                      | Các yêu cầu định dạng OpenAI thông qua phiên claude.ai đã xác thực              | `docs/providers/CLAUDE_WEB.md`                     |
+| [ChatGPT Web (Codex)](docs/providers/CHATGPT_WEB.md)                            | Chuyển tiếp các lượt Responses của Codex thông qua ChatGPT Web                  | `docs/providers/CHATGPT_WEB.md`                    |
+| [Hồ sơ CDP bền vững của ChatGPT Web](docs/guides/CHATGPT-WEB-PERSISTENT-CDP.md) | Tái sử dụng hồ sơ Chrome DevTools bền vững                                      | `docs/guides/CHATGPT-WEB-PERSISTENT-CDP.md`        |
+| [Nhà cung cấp Codex App-Server](docs/guides/CODEX-APP-SERVER-PROVIDER.md)       | Hai cách sử dụng OpenAI Codex thông qua OmniRoute                               | `docs/guides/CODEX-APP-SERVER-PROVIDER.md`         |
+| [GitHub Copilot](docs/providers/GITHUB-COPILOT.md)                              | Nhà cung cấp Copilot thử nghiệm và các lưu ý về chính sách                      | `docs/providers/GITHUB-COPILOT.md`                 |
+| [Microsoft 365 Copilot](docs/providers/COPILOT-M365.md)                         | Các yêu cầu định dạng OpenAI thông qua Microsoft 365 Copilot                    | `docs/providers/COPILOT-M365.md`                   |
+| [API key và CLI của Cursor](docs/providers/CURSOR-API-KEY-AND-CLI.md)           | Đặt Cursor phía sau OmniRoute mà không cần phiên IDE                            | `docs/providers/CURSOR-API-KEY-AND-CLI.md`         |
+| [Cursor trong Docker](docs/providers/CURSOR-DOCKER.md)                          | Thiết lập nhà cung cấp Cursor khi OmniRoute chạy trong container                | `docs/providers/CURSOR-DOCKER.md`                  |
+| [Tạo ảnh bằng Cursor](docs/providers/CURSOR_IMAGE.md)                           | Ảnh từ gói Cursor trên `/v1/images/generations`                                 | `docs/providers/CURSOR_IMAGE.md`                   |
+| [Zed trong Docker](docs/providers/ZED-DOCKER.md)                                | Nhập tài khoản Zed khi OmniRoute chạy trong container                           | `docs/providers/ZED-DOCKER.md`                     |
+| [Hướng dẫn bắt đầu với Antigravity](docs/guides/ANTIGRAVITY-ONBOARDING.md)      | Kết nối các tài khoản Google One AI (Antigravity)                               | `docs/guides/ANTIGRAVITY-ONBOARDING.md`            |
+| [Thiết lập Kiro](docs/guides/KIRO_SETUP.md)                                     | Thêm các tài khoản Kiro (trợ lý lập trình do AWS lưu trữ)                       | `docs/guides/KIRO_SETUP.md`                        |
+| [AgentRouter](docs/providers/AGENTROUTER.md)                                    | Thiết lập relay tương thích với Anthropic của AgentRouter                       | `docs/providers/AGENTROUTER.md`                    |
+| [Các họ Alibaba và Qwen](docs/providers/ALIBABA-QWEN-PROVIDER-FAMILIES.md)      | Cách phân tách các họ nhà cung cấp Alibaba và Qwen                              | `docs/providers/ALIBABA-QWEN-PROVIDER-FAMILIES.md` |
+| [ChatPlayground](docs/providers/CHATPLAYGROUND.md)                              | Định tuyến thông qua các endpoint Azure, LMSYS và Perplexity của ChatPlayground | `docs/providers/CHATPLAYGROUND.md`                 |
+| [Demon Route](docs/providers/DEMON_ROUTE.md)                                    | Gateway tương thích với OpenAI được lưu trữ bên ngoài                           | `docs/providers/DEMON_ROUTE.md`                    |
+| [MiniMax Code](docs/providers/MINIMAX_CODE.md)                                  | Định tuyến cuộc trò chuyện thông qua gateway gói đăng ký MiniMax được quản lý   | `docs/providers/MINIMAX_CODE.md`                   |
+| [Replicate và Cerebrium](docs/providers/REPLICATE-CEREBRIUM.md)                 | Các nhà cung cấp trò chuyện được thêm từ thư mục Free-LLM                       | `docs/providers/REPLICATE-CEREBRIUM.md`            |
+| [Phương tiện Grok Build OAuth](docs/providers/grok-cli-media.md)                | Hình ảnh, video và giọng nói thông qua kết nối Grok Build                       | `docs/providers/grok-cli-media.md`                 |
+| [Tạo ảnh bằng Grok](docs/guides/GROK_IMAGES.md)                                 | Ảnh Grok trên `/v1/images/generations`                                          | `docs/guides/GROK_IMAGES.md`                       |
+| [Đầu vào hình ảnh ZCode](docs/ops/ZCODE_IMAGES.md)                              | Các khối hình ảnh gốc cho trình thực thi ZCode                                  | `docs/ops/ZCODE_IMAGES.md`                         |
+| [Cầu nối Devin Claude](docs/DEVIN_CLAUDE_BRIDGE.md)                             | Chạy runtime Claude Code thực thông qua endpoint Anthropic của OmniRoute        | `docs/DEVIN_CLAUDE_BRIDGE.md`                      |
+| [API fal native](docs/integrations/FAL_NATIVE.md)                               | API mô hình đa phương thức fal tùy chọn                                         | `docs/integrations/FAL_NATIVE.md`                  |
+| [Nút API JSON tùy chỉnh](docs/guides/CUSTOM_JSON_API.md)                        | Kết nối các endpoint JSON không sử dụng định dạng OpenAI                        | `docs/guides/CUSTOM_JSON_API.md`                   |
+| [Nhập provider từ CSV hoặc JSON](docs/providers/CSV-IMPORT.md)                  | Tạo nhiều kết nối khóa API từ một tệp                                           | `docs/providers/CSV-IMPORT.md`                     |
+| [Tiện ích đồng bộ phiên trình duyệt](docs/guides/SESSION-SYNC-EXTENSION.md)     | Giữ các phiên của nhà cung cấp web được đồng bộ                                 | `docs/guides/SESSION-SYNC-EXTENSION.md`            |
+| [Mã nguồn tiện ích đồng bộ phiên](contrib/session-sync/README.md)               | Tiện ích Chrome và cầu nối loopback đồng bộ cookie phiên                        | `contrib/session-sync/README.md`                   |
+| [Xác thực mô hình tùy chỉnh](docs/guides/MODEL-VALIDATION.md)                   | `omniroute models test-add` trước khi thêm mô hình                              | `docs/guides/MODEL-VALIDATION.md`                  |
+
+<a id="docs-compression"></a>
+
+### Nếu bạn muốn tiết kiệm token hoặc thêm ngữ cảnh
+
+Các engine nén prompt, nguồn ngữ cảnh và bộ nhớ liên tục. Chủ đề: **Nén, ngữ cảnh và bộ nhớ**.
+
+| <img width="2000" height="0" alt=""> Tài liệu                           | Nội dung giải đáp                                                          | Tệp                                              |
+| ----------------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------ |
+| [Hướng dẫn nén](docs/compression/COMPRESSION_GUIDE.md)                  | Các chế độ, trigger và pipeline nén chủ động                               | `docs/compression/COMPRESSION_GUIDE.md`          |
+| [Engine nén](docs/compression/COMPRESSION_ENGINES.md)                   | Các hợp đồng engine, pipeline xếp chồng và các giao diện dashboard/API/MCP | `docs/compression/COMPRESSION_ENGINES.md`        |
+| [Nén RTK](docs/compression/RTK_COMPRESSION.md)                          | Nén đầu ra lệnh, bộ lọc và khôi phục đầu ra thô                            | `docs/compression/RTK_COMPRESSION.md`            |
+| [Định dạng quy tắc nén](docs/compression/COMPRESSION_RULES_FORMAT.md)   | Schema gói quy tắc JSON cho Caveman và RTK                                 | `docs/compression/COMPRESSION_RULES_FORMAT.md`   |
+| [Gói ngôn ngữ nén](docs/compression/COMPRESSION_LANGUAGE_PACKS.md)      | Phát hiện ngôn ngữ và biên soạn gói quy tắc Caveman                        | `docs/compression/COMPRESSION_LANGUAGE_PACKS.md` |
+| [Mở rộng tính năng nén](docs/compression/EXTENDING_COMPRESSION.md)      | Thêm engine hoặc bước riêng của bạn vào pipeline                           | `docs/compression/EXTENDING_COMPRESSION.md`      |
+| [Chỉnh sửa ngữ cảnh được ủy quyền](docs/compression/CONTEXT_EDITING.md) | Quản lý ngữ cảnh chỉ dành cho Claude được ủy quyền cho Anthropic           | `docs/compression/CONTEXT_EDITING.md`            |
+| [Bộ nhớ](docs/frameworks/MEMORY.md)                                     | Bộ nhớ hội thoại liên tục với FTS5 và vector                               | `docs/frameworks/MEMORY.md`                      |
+| [Ngữ cảnh kho dữ liệu cục bộ](docs/frameworks/LOCAL_CORPUS_CONTEXT.md)  | Cung cấp một thư mục tệp văn bản được phê duyệt làm ngữ cảnh               | `docs/frameworks/LOCAL_CORPUS_CONTEXT.md`        |
+| [Ngữ cảnh Notion](docs/frameworks/NOTION_CONTEXT.md)                    | Sử dụng workspace Notion làm nguồn ngữ cảnh                                | `docs/frameworks/NOTION_CONTEXT.md`              |
+| [Ngữ cảnh Obsidian](docs/frameworks/OBSIDIAN_CONTEXT.md)                | Sử dụng vault Obsidian làm nguồn ngữ cảnh                                  | `docs/frameworks/OBSIDIAN_CONTEXT.md`            |
+
+<a id="docs-cli"></a>
+
+### Nếu bạn sử dụng công cụ lập trình hoặc CLI omniroute
+
+Cấu hình CLI lập trình và trình soạn thảo, đồng thời sử dụng lệnh `omniroute`. Chủ đề: **Công cụ CLI và agent lập trình**.
+
+| <img width="2000" height="0" alt=""> Tài liệu                           | Nội dung giải đáp                                                | Tệp                                           |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------- |
+| [Tích hợp CLI](docs/guides/CLI-INTEGRATIONS.md)                         | `setup-*`, `configure` và `run` cho từng công cụ được hỗ trợ     | `docs/guides/CLI-INTEGRATIONS.md`             |
+| [Tài liệu tham khảo về công cụ CLI](docs/reference/CLI-TOOLS.md)        | Ghi chú thiết lập cho từng CLI lập trình và trình soạn thảo      | `docs/reference/CLI-TOOLS.md`                 |
+| [Cấu hình Claude Code](docs/guides/CLAUDE-CODE-CONFIGURATION.md)        | Trỏ Claude Code đến một OmniRoute cục bộ hoặc từ xa              | `docs/guides/CLAUDE-CODE-CONFIGURATION.md`    |
+| [Cấu hình Codex CLI](docs/guides/CODEX-CLI-CONFIGURATION.md)            | Sử dụng Codex CLI với OmniRoute làm back-end                     | `docs/guides/CODEX-CLI-CONFIGURATION.md`      |
+| [Tích hợp OpenCode](docs/frameworks/OPENCODE.md)                        | Cách OpenCode đọc danh mục của OmniRoute                         | `docs/frameworks/OPENCODE.md`                 |
+| [Plugin OpenCode v2](docs/guides/OPENCODE-V2-PLUGIN.md)                 | Cài đặt và cấu hình `@omniroute/opencode-plugin-v2`              | `docs/guides/OPENCODE-V2-PLUGIN.md`           |
+| [gói opencode-plugin-v2](@omniroute/opencode-plugin-v2/README.md)       | README của gói dành cho plugin OpenCode v2                       | `@omniroute/opencode-plugin-v2/README.md`     |
+| [gói opencode-plugin](@omniroute/opencode-plugin/README.md)             | README của gói dành cho plugin OpenCode v1                       | `@omniroute/opencode-plugin/README.md`        |
+| [gói opencode-provider](@omniroute/opencode-provider/README.md)         | Trình tạo cấu hình cũ cho OpenCode                               | `@omniroute/opencode-provider/README.md`      |
+| [Định danh phiên OpenCode](docs/reference/OPENCODE-SESSION-IDENTITY.md) | Cách duy trì id cuộc trò chuyện OpenCode qua các lượt            | `docs/reference/OPENCODE-SESSION-IDENTITY.md` |
+| [VS Code Copilot Chat (OmniCopilot)](docs/guides/VSCODE-COPILOT.md)     | Các mô hình OmniRoute trong bộ chọn Copilot Chat gốc của VS Code | `docs/guides/VSCODE-COPILOT.md`               |
+| [CLI Companion](docs/guides/CLI-COMPANION.md)                           | Bảng điều khiển đồng hành chỉ hỗ trợ sao chép cho CLI            | `docs/guides/CLI-COMPANION.md`                |
+| [Danh mục mô hình CLI](docs/guides/CLI-MANUAL-MODELS.md)                | Đọc danh mục và quản lý siêu dữ liệu mô hình thủ công từ CLI     | `docs/guides/CLI-MANUAL-MODELS.md`            |
+| [Các hợp đồng khởi chạy CLI](docs/guides/CLI-LAUNCH-CONTRACTS.md)       | Tệp kê khai dùng chung cho id, khởi chạy và cấu hình CLI         | `docs/guides/CLI-LAUNCH-CONTRACTS.md`         |
+| [Kiểm thử nhanh CLI](docs/guides/CLI-SMOKE-TESTS.md)                    | Bộ công cụ cô lập cho các CLI lập trình đã cài đặt               | `docs/guides/CLI-SMOKE-TESTS.md`              |
+| [Bản xem trước cấu hình CLI](docs/security/CLI-CONFIGURATION.md)        | Cách cấp quyền cho việc xem trước và ghi cấu hình                | `docs/security/CLI-CONFIGURATION.md`          |
+| [Mã thông báo machine-ID của CLI](docs/security/CLI_TOKEN.md)           | Cách các lệnh CLI xác thực với API quản lý cục bộ                | `docs/security/CLI_TOKEN.md`                  |
+
+<a id="docs-api"></a>
+
+### Nếu bạn đang xây dựng dựa trên API
+
+API HTTP, OpenAPI, MCP, A2A, ACP và các tác tử đám mây. Chủ đề: **API và các giao thức tác tử**.
+
+| <img width="2000" height="0" alt=""> Tài liệu                             | Nội dung được giải đáp                                                   | Tệp                                        |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------ |
+| [Tài liệu tham khảo API](docs/reference/API_REFERENCE.md)                 | Giao diện `/v1` công khai và các endpoint quản lý được dùng nhiều nhất   | `docs/reference/API_REFERENCE.md`          |
+| [Đặc tả OpenAPI](docs/openapi.yaml)                                       | Đặc tả OpenAPI 3.1 có thể đọc bằng máy                                   | `docs/openapi.yaml`                        |
+| [Khả năng tương thích với OpenAI](docs/reference/OPENAI_COMPATIBILITY.md) | API client theo cấu trúc OpenAI tại `/v1`                                | `docs/reference/OPENAI_COMPATIBILITY.md`   |
+| [Runbook Embeddings](docs/reference/EMBEDDINGS.md)                        | Ghi chú vận hành cho `POST /v1/embeddings`                               | `docs/reference/EMBEDDINGS.md`             |
+| [Ví dụ mã Quickstart](examples/quickstart/README.md)                      | Các script Python, Node.js, PHP và cURL có thể sao chép và dán           | `examples/quickstart/README.md`            |
+| [Chiến lược backend Relay](docs/reference/RELAY_BACKEND_STRATEGY.md)      | Ba chế độ relay cho `/api/v1/relay/chat/completions`                     | `docs/reference/RELAY_BACKEND_STRATEGY.md` |
+| [Khắc phục sự cố Relay](docs/reference/RELAY_TROUBLESHOOTING.md)          | Các vấn đề relay trên Vercel, Deno và Cloudflare                         | `docs/reference/RELAY_TROUBLESHOOTING.md`  |
+| [Hướng dẫn MCP Server](docs/frameworks/MCP-SERVER.md)                     | Cài đặt, các phương thức truyền tải và tài liệu tham khảo về 110 công cụ | `docs/frameworks/MCP-SERVER.md`            |
+| [README MCP Server](open-sse/mcp-server/README.md)                        | 110 công cụ MCP, cấu hình IDE, client Python/TS/Go                       | `open-sse/mcp-server/README.md`            |
+| [MarkItDown MCP](docs/integrations/MARKITDOWN_MCP.md)                     | Tích hợp máy chủ MCP chuyển tài liệu thành Markdown                      | `docs/integrations/MARKITDOWN_MCP.md`      |
+| [Chỉ mục tích hợp](docs/integrations/README.md)                           | Các dịch vụ và công cụ bên ngoài tích hợp với OmniRoute                  | `docs/integrations/README.md`              |
+| [Hướng dẫn A2A Server](docs/frameworks/A2A-SERVER.md)                     | Thẻ agent, tác vụ, kỹ năng và tính năng streaming                        | `docs/frameworks/A2A-SERVER.md`            |
+| [README A2A Server](src/lib/a2a/README.md)                                | Giao thức JSON-RPC 2.0, kỹ năng và quản lý tác vụ                        | `src/lib/a2a/README.md`                    |
+| [Hướng dẫn giao thức agent](docs/frameworks/AGENT_PROTOCOLS_GUIDE.md)     | Khi nào nên sử dụng A2A, ACP hoặc cloud agent                            | `docs/frameworks/AGENT_PROTOCOLS_GUIDE.md` |
+| [ACP](docs/frameworks/ACP.md)                                             | Registry Agent Client Protocol và các launcher CLI                       | `docs/frameworks/ACP.md`                   |
+| [Cloud Agents](docs/frameworks/CLOUD_AGENT.md)                            | Điều phối Codex Cloud, Cursor, Devin và Jules                            | `docs/frameworks/CLOUD_AGENT.md`           |
+| [AgentBridge](docs/frameworks/AGENTBRIDGE.md)                             | Định tuyến lại lưu lượng HTTPS của IDE agent qua OmniRoute               | `docs/frameworks/AGENTBRIDGE.md`           |
+
+<a id="docs-extend"></a>
+
+### Nếu bạn muốn mở rộng OmniRoute hoặc theo dõi lưu lượng của nó
+
+Plugin, kỹ năng, dịch vụ nhúng, webhook, hoạt động xuất và studio. Chủ đề: **Mở rộng và quan sát**.
+
+| <img width="2000" height="0" alt=""> Tài liệu                 | Nội dung giải đáp                                                      | Tệp                                      |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------- |
+| [Plugin Marketplace](docs/frameworks/PLUGIN_MARKETPLACE.md)   | Các plugin máy chủ độc lập và cách cài đặt chúng                       | `docs/frameworks/PLUGIN_MARKETPLACE.md`  |
+| [CLI Plugin System](docs/frameworks/PLUGINS.md)               | Mở rộng CLI `omniroute` với các plugin `omniroute-cmd-*`               | `docs/frameworks/PLUGINS.md`             |
+| [Plugin SDK](docs/frameworks/PLUGIN_SDK.md)                   | Tài liệu tham khảo API plugin                                          | `docs/frameworks/PLUGIN_SDK.md`          |
+| [Ví dụ plugin Langfuse](examples/plugins/langfuse/README.md)  | Phát các trace Langfuse cho mọi completion được định tuyến             | `examples/plugins/langfuse/README.md`    |
+| [Skills Framework](docs/frameworks/SKILLS.md)                 | Các khả năng có thể tái sử dụng cho model và operator                  | `docs/frameworks/SKILLS.md`              |
+| [Danh mục Agent Skills](docs/frameworks/AGENT-SKILLS.md)      | Các tệp SKILL.md hướng dẫn agent sử dụng OmniRoute                     | `docs/frameworks/AGENT-SKILLS.md`        |
+| [Embedded Services](docs/frameworks/EMBEDDED-SERVICES.md)     | Các công cụ sidecar được OmniRoute cài đặt và giám sát                 | `docs/frameworks/EMBEDDED-SERVICES.md`   |
+| [Router backends](docs/architecture/ROUTER_BACKENDS.md)       | Hợp đồng cho các backend native, Bifrost, CLIProxy và các backend khác | `docs/architecture/ROUTER_BACKENDS.md`   |
+| [Webhooks](docs/frameworks/WEBHOOKS.md)                       | Webhook HTTP trên các sự kiện nền tảng                                 | `docs/frameworks/WEBHOOKS.md`            |
+| [Xuất log](docs/frameworks/LOG-EXPORT.md)                     | Xuất liên tục log cuộc gọi sang các kho phân tích                      | `docs/frameworks/LOG-EXPORT.md`          |
+| [Evals](docs/frameworks/EVALS.md)                             | Đánh giá benchmark việc định tuyến và chất lượng model                 | `docs/frameworks/EVALS.md`               |
+| [Traffic Inspector](docs/frameworks/TRAFFIC_INSPECTOR.md)     | Trình gỡ lỗi lưu lượng HTTPS nhận biết LLM                             | `docs/frameworks/TRAFFIC_INSPECTOR.md`   |
+| [Playground Studio](docs/frameworks/PLAYGROUND_STUDIO.md)     | Playground của dashboard                                               | `docs/frameworks/PLAYGROUND_STUDIO.md`   |
+| [Search Tools Studio](docs/frameworks/SEARCH_TOOLS_STUDIO.md) | Các nhà cung cấp tìm kiếm và truy xuất web trong một studio            | `docs/frameworks/SEARCH_TOOLS_STUDIO.md` |
+| [Radar](docs/frameworks/RADAR.md)                             | Lớp phủ danh mục model miễn phí có chữ ký, chỉ bật khi chọn            | `docs/frameworks/RADAR.md`               |
+| [Gamification](docs/frameworks/GAMIFICATION.md)               | XP, chuỗi hoạt động và bảng xếp hạng cục bộ                            | `docs/frameworks/GAMIFICATION.md`        |
+
+<a id="docs-network"></a>
+
+### Nếu bạn định tuyến lưu lượng upstream qua proxy
+
+Proxy outbound, nhóm proxy và các kiểm soát egress. Chủ đề: **Proxy và mạng**.
+
+| <img width="2000" height="0" alt=""> Tài liệu                     | Nội dung giải đáp                                   | Tệp                                  |
+| ----------------------------------------------------------------- | --------------------------------------------------- | ------------------------------------ |
+| [Hướng dẫn Proxy](docs/ops/PROXY_GUIDE.md)                        | Proxy HTTP, HTTPS và SOCKS5 cho lưu lượng upstream  | `docs/ops/PROXY_GUIDE.md`            |
+| [Nhập hàng loạt proxy có tên](docs/ops/PROXY_BULK_IMPORT.md)      | Dán nhiều proxy có tên cùng lúc                     | `docs/ops/PROXY_BULK_IMPORT.md`      |
+| [Lưu lượng payload qua proxy](docs/ops/PROXY_PAYLOAD_TRAFFIC.md)  | Bộ đếm payload tải lên và tải xuống theo từng proxy | `docs/ops/PROXY_PAYLOAD_TRAFFIC.md`  |
+| [Cấu hình proxy-core cục bộ](docs/routing/PROXY_CORE_CONFIG.md)   | Tạo cấu hình core cục bộ từ một subscription        | `docs/routing/PROXY_CORE_CONFIG.md`  |
+| [API Proxy miễn phí](docs/reference/FREE_PROXIES_API.md)          | Pool proxy miễn phí được tuyển chọn và API của pool | `docs/reference/FREE_PROXIES_API.md` |
+| [Chính sách họ địa chỉ IP egress](docs/security/EGRESS_POLICY.md) | Buộc IPv4 hoặc IPv6 cho từng proxy                  | `docs/security/EGRESS_POLICY.md`     |
+
+<a id="docs-security"></a>
+
+### Nếu bạn đang rà soát bảo mật
+
+Xác thực, các cơ chế bảo vệ, tăng cường bảo mật và chuỗi cung ứng. Chủ đề: **Bảo mật và tuân thủ**.
+
+| <img width="2000" height="0" alt=""> Tài liệu                        | Nội dung giải đáp                                               | Tệp                                       |
+| -------------------------------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------- |
+| [Chính sách bảo mật](SECURITY.md)                                    | Báo cáo lỗ hổng và các phiên bản được hỗ trợ                    | `SECURITY.md`                             |
+| [Guardrails](docs/security/GUARDRAILS.md)                            | Các guardrail về PII, prompt injection và modality              | `docs/security/GUARDRAILS.md`             |
+| [Tư thế xác thực inference](docs/security/INFERENCE_AUTH_POSTURE.md) | Cách `/v1/models` và các endpoint inference được kiểm soát      | `docs/security/INFERENCE_AUTH_POSTURE.md` |
+| [Hướng dẫn phân quyền](docs/architecture/AUTHZ_GUIDE.md)             | Pipeline phân quyền nhận biết route, mặc định từ chối khi lỗi   | `docs/architecture/AUTHZ_GUIDE.md`        |
+| [Các cấp độ bảo vệ route](docs/security/ROUTE_GUARD_TIERS.md)        | Ba cấp độ bảo vệ cho các route quản trị                         | `docs/security/ROUTE_GUARD_TIERS.md`      |
+| [Entra ID SSO](docs/security/ENTRA_SSO.md)                           | Token Microsoft Entra ID cho client API                         | `docs/security/ENTRA_SSO.md`              |
+| [CORS](docs/security/CORS.md)                                        | Những origin trình duyệt nào được phép đọc phản hồi             | `docs/security/CORS.md`                   |
+| [Tuân thủ & kiểm toán](docs/security/COMPLIANCE.md)                  | Bản ghi kiểm toán cho các thao tác quản trị và nhà cung cấp     | `docs/security/COMPLIANCE.md`             |
+| [Hướng dẫn Stealth](docs/security/STEALTH_GUIDE.md)                  | Xử lý dấu vân tay TLS và header                                 | `docs/security/STEALTH_GUIDE.md`          |
+| [Giải mã MITM TPROXY](docs/security/MITM-TPROXY-DECRYPT.md)          | Thu thập minh bạch cho các CLI bỏ qua cài đặt proxy             | `docs/security/MITM-TPROXY-DECRYPT.md`    |
+| [Phát hiện lệnh cấm](docs/security/BAN_DETECTION.md)                 | Phát hiện tài khoản bị cấm từ các lỗi upstream                  | `docs/security/BAN_DETECTION.md`          |
+| [WAF của AgentRouter](docs/security/AGENTROUTER_WAF.md)              | Bộ lọc nội dung dựa trên từ khóa trên upstream agentrouter      | `docs/security/AGENTROUTER_WAF.md`        |
+| [Làm sạch lỗi](docs/security/ERROR_SANITIZATION.md)                  | Ngăn stack trace xuất hiện trong phản hồi                       | `docs/security/ERROR_SANITIZATION.md`     |
+| [Thông tin xác thực công khai](docs/security/PUBLIC_CREDS.md)        | Cách các giá trị OAuth upstream công khai được nhúng            | `docs/security/PUBLIC_CREDS.md`           |
+| [Chuỗi cung ứng](docs/security/SUPPLY_CHAIN.md)                      | Các bước kiểm tra nguồn gốc và tính toàn vẹn cho npm và Docker  | `docs/security/SUPPLY_CHAIN.md`           |
+| [Các phát hiện từ Socket.dev](docs/security/SOCKET_DEV_FINDINGS.md)  | Xác nhận của maintainer đối với các phát hiện về chuỗi cung ứng | `docs/security/SOCKET_DEV_FINDINGS.md`    |
+| [Baseline bảo mật LTS](docs/security/LTS_SECURITY_BASELINE.md)       | Chuẩn bị bảo mật cho dòng LTS v3.9.x                            | `docs/security/LTS_SECURITY_BASELINE.md`  |
+
+<a id="docs-internals"></a>
+
+### Nếu bạn muốn tìm hiểu về mã nguồn
+
+Cách hệ thống được cấu thành và cách thay đổi hệ thống. Chủ đề: **Kiến trúc và nội bộ**.
+
+| <img width="2000" height="0" alt=""> Tài liệu                                      | Nội dung giải đáp                                          | Tệp                                                 |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------------------- |
+| [Kiến trúc](docs/architecture/ARCHITECTURE.md)                                     | Kiến trúc hệ thống, luồng dữ liệu và các thành phần nội bộ | `docs/architecture/ARCHITECTURE.md`                 |
+| [Tài liệu cơ sở mã](docs/architecture/CODEBASE_DOCUMENTATION.md)                   | Hướng dẫn về những gì hiện có trong repository             | `docs/architecture/CODEBASE_DOCUMENTATION.md`       |
+| [Bản đồ repository](docs/architecture/REPOSITORY_MAP.md)                           | Vị trí của từng phần mã nguồn                              | `docs/architecture/REPOSITORY_MAP.md`               |
+| [Kiến trúc open-sse](docs/frameworks/OPEN_SSE_ARCHITECTURE.md)                     | Không gian làm việc của streaming engine                   | `docs/frameworks/OPEN_SSE_ARCHITECTURE.md`          |
+| [Các kịch bản sửa đổi](docs/architecture/MODIFICATION_SCENARIOS.md)                | Công thức từng bước cho các thay đổi phổ biến              | `docs/architecture/MODIFICATION_SCENARIOS.md`       |
+| [Hệ thống thiết kế](docs/architecture/DESIGN_SYSTEM.md)                            | Nhận diện trực quan và bộ UI kit được vendored             | `docs/architecture/DESIGN_SYSTEM.md`                |
+| [ADR về ranh giới persistence](docs/architecture/persistence-backend-boundary.md)  | Persistence có thể cắm phía sau `src/lib/db/`              | `docs/architecture/persistence-backend-boundary.md` |
+| [Các quyết định về cluster](docs/architecture/cluster-decisions.md)                | Đề xuất cho các profile sidecar tùy chọn                   | `docs/architecture/cluster-decisions.md`            |
+| [OmniRoute và các lựa chọn thay thế](docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md) | So sánh tính năng với các router mã nguồn mở khác          | `docs/comparison/OMNIROUTE_VS_ALTERNATIVES.md`      |
+| [Sơ đồ](docs/diagrams/README.md)                                                   | Nguồn Mermaid và các SVG đã xuất                           | `docs/diagrams/README.md`                           |
+
+<a id="docs-project"></a>
+
+### Nếu bạn muốn đóng góp
+
+Cách công việc được đưa vào dự án và cách các bản phát hành được tạo. Chủ đề: **Đóng góp, chất lượng và bản phát hành**.
+
+| <img width="2000" height="0" alt=""> Tài liệu                                    | Giải đáp                                                           | Tệp                                              |
+| -------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------ |
+| [Đóng góp](CONTRIBUTING.md)                                                      | Thiết lập và hướng dẫn phát triển                                  | `CONTRIBUTING.md`                                |
+| [Quy tắc ứng xử](CODE_OF_CONDUCT.md)                                             | Contributor Covenant                                               | `CODE_OF_CONDUCT.md`                             |
+| [Nhật ký thay đổi](CHANGELOG.md)                                                 | Lịch sử phát hành theo từng phiên bản                              | `CHANGELOG.md`                                   |
+| [Lộ trình](ROADMAP.md)                                                           | Các mốc dự kiến đến v3.9.0 LTS và sau đó                           | `ROADMAP.md`                                     |
+| [Môi trường nhà phát triển](docs/DEVELOPER-ENVIRONMENT.md)                       | Hành vi của `.env` cục bộ và các secret trong quá trình phát triển | `docs/DEVELOPER-ENVIRONMENT.md`                  |
+| [Lộ trình đóng góp chuẩn](docs/ops/CONTRIBUTION_GOLDEN_PATH.md)                  | Vòng lặp phát triển đáng tin cậy nhỏ nhất cho một PR               | `docs/ops/CONTRIBUTION_GOLDEN_PATH.md`           |
+| [Mô hình nhánh & phát hành](docs/ops/BRANCHING_MODEL.md)                         | PR nhắm đến đâu và ý nghĩa của `main` cùng các tag                 | `docs/ops/BRANCHING_MODEL.md`                    |
+| [Cô lập worktree](docs/ops/WORKTREE_ISOLATION.md)                                | Một worktree và nhánh cho mỗi tác vụ                               | `docs/ops/WORKTREE_ISOLATION.md`                 |
+| [Quy tắc bắt buộc](docs/ops/HARD_RULES_DETAIL.md)                                | Toàn văn và cơ sở lý luận của các quy tắc bắt buộc của dự án       | `docs/ops/HARD_RULES_DETAIL.md`                  |
+| [Bảo vệ nhánh main](docs/ops/BRANCH_PROTECTION_MAIN.md)                          | Các thiết lập bảo vệ bắt buộc                                      | `docs/ops/BRANCH_PROTECTION_MAIN.md`             |
+| [Omni Queue](docs/ops/OMNI_QUEUE.md)                                             | Hàng đợi merge riêng của dự án                                     | `docs/ops/OMNI_QUEUE.md`                         |
+| [Runbook merge train](docs/ops/MERGE_TRAIN.md)                                   | Quy trình hàng đợi merge và merge train thủ công                   | `docs/ops/MERGE_TRAIN.md`                        |
+| [Hàng đợi tích hợp Relay](docs/ops/RELAY_INTEGRATION_QUEUE.md)                   | Quy tắc hàng đợi tự nguyện cho các tích hợp được soạn sẵn          | `docs/ops/RELAY_INTEGRATION_QUEUE.md`            |
+| [Cổng chất lượng](docs/architecture/QUALITY_GATES.md)                            | Mọi cổng chất lượng của CI                                         | `docs/architecture/QUALITY_GATES.md`             |
+| [Sổ tay cổng chất lượng](docs/ops/QUALITY_GATE_PLAYBOOK.md)                      | Hướng dẫn đánh giá và tái tạo hệ thống cổng                        | `docs/ops/QUALITY_GATE_PLAYBOOK.md`              |
+| [Hợp đồng bằng chứng chất lượng](docs/architecture/QUALITY_EVIDENCE_CONTRACT.md) | Định dạng có phiên bản của báo cáo chấp nhận bản phát hành         | `docs/architecture/QUALITY_EVIDENCE_CONTRACT.md` |
+| [Kế hoạch độ bao phủ](docs/ops/COVERAGE_PLAN.md)                                 | Chiến lược độ bao phủ kiểm thử                                     | `docs/ops/COVERAGE_PLAN.md`                      |
+| [Cảnh báo build](docs/ops/BUILD_WARNINGS.md)                                     | Các cảnh báo build dự kiến và khắc phục sự cố với Bun              | `docs/ops/BUILD_WARNINGS.md`                     |
+| [Danh sách kiểm tra phát hành](docs/ops/RELEASE_CHECKLIST.md)                    | Các bước xác thực trước khi phát hành                              | `docs/ops/RELEASE_CHECKLIST.md`                  |
+| [Release-Green](docs/ops/RELEASE_GREEN.md)                                       | Giữ cho hàng đợi và nhánh phát hành ở trạng thái xanh              | `docs/ops/RELEASE_GREEN.md`                      |
+| [Chiến lược phát hành](docs/ops/RELEASE_STRATEGY.md)                             | Nhánh LTS, các kênh và nhãn                                        | `docs/ops/RELEASE_STRATEGY.md`                   |
+| [3.9.0 LTS ĐI/KHÔNG ĐI](docs/ops/LTS_GO_NO_GO.md)                                | Danh sách kiểm tra quyết định của maintainer vào cuối v3.8.59      | `docs/ops/LTS_GO_NO_GO.md`                       |
+| [Đường cơ sở hiệu năng](docs/ops/PERF_BASELINE.md)                               | Đường cơ sở hiệu năng có thể tái lập cho nhánh LTS                 | `docs/ops/PERF_BASELINE.md`                      |
+| [Bộ kiểm thử tương thích](docs/ops/HOMOLOGATION.md)                              | Xác thực E2E trong môi trường thực                                 | `docs/ops/HOMOLOGATION.md`                       |
+| [Vận hành máy runner](docs/ops/RUNNER_BOX.md)                                    | Vận hành runner CI tự lưu trữ                                      | `docs/ops/RUNNER_BOX.md`                         |
+
+<a id="docs-records"></a>
+
+### Nếu bạn đang tìm ghi chú về tài sản
+
+Ghi chú về các tài sản hình ảnh được lưu trong `docs/`. Chủ đề: **Bản ghi làm việc**.
+
+| Tài liệu                                     | <img width="2000" height="0" alt=""> Giải đáp | Tệp                           |
+| -------------------------------------------- | --------------------------------------------- | ----------------------------- |
+| [Biểu tượng cờ](docs/assets/flags/README.md) | Quốc kỳ được sử dụng bởi bộ chọn ngôn ngữ     | `docs/assets/flags/README.md` |
+
+<br/>
+
+<br/>
+
+<div align="center">
+
+# Những người đóng góp hàng đầu
+
+> OmniRoute được định hình bởi một cộng đồng nguồn mở đầy nhiệt huyết. Những cá nhân này đã có những đóng góp xuất sắc, tác động trực tiếp đến chất lượng, tính ổn định và phạm vi tiếp cận của dự án. **Xin cảm ơn.**
+
+### Cộng tác viên bên ngoài theo số lượng pull request đã hợp nhất
+
+<table>
+  <tr><th align="center">Hạng</th><th align="left">Cộng tác viên</th><th align="center">PR đã hợp nhất</th><th align="right">~Dòng đã thay đổi</th></tr>
+  <tr><td align="center">1</td><td align="left"><a href="https://github.com/maxmad64bis"><b>maxmad64bis</b></a></td><td align="center">429</td><td align="right">25,379,104</td></tr>
+  <tr><td align="center">2</td><td align="left"><a href="https://github.com/HouMinXi"><b>HouMinXi</b></a></td><td align="center">345</td><td align="right">13,590,900</td></tr>
+  <tr><td align="center">3</td><td align="left"><a href="https://github.com/pacocartones"><b>pacocartones</b></a></td><td align="center">222</td><td align="right">81,551</td></tr>
+  <tr><td align="center">4</td><td align="left"><a href="https://github.com/backryun"><b>backryun</b></a></td><td align="center">210</td><td align="right">270,562</td></tr>
+  <tr><td align="center">5</td><td align="left"><a href="https://github.com/JxnLexn"><b>JxnLexn</b></a></td><td align="center">201</td><td align="right">3,583,349</td></tr>
+  <tr><td align="center">6</td><td align="left"><a href="https://github.com/oyi77"><b>oyi77</b></a></td><td align="center">191</td><td align="right">412,053</td></tr>
+  <tr><td align="center">7</td><td align="left"><a href="https://github.com/KooshaPari"><b>KooshaPari</b></a></td><td align="center">151</td><td align="right">5,972,314</td></tr>
+  <tr><td align="center">8</td><td align="left"><a href="https://github.com/rdself"><b>rdself</b></a></td><td align="center">145</td><td align="right">80,663</td></tr>
+  <tr><td align="center">9</td><td align="left"><a href="https://github.com/RaviTharuma"><b>RaviTharuma</b></a></td><td align="center">125</td><td align="right">500,381</td></tr>
+  <tr><td align="center">10</td><td align="left"><a href="https://github.com/herjarsa"><b>herjarsa</b></a></td><td align="center">89</td><td align="right">231,099</td></tr>
+  <tr><td align="center">11</td><td align="left"><a href="https://github.com/hartmark"><b>hartmark</b></a></td><td align="center">87</td><td align="right">2,850,688</td></tr>
+  <tr><td align="center">12</td><td align="left"><a href="https://github.com/xiaoyaner0201"><b>xiaoyaner0201</b></a></td><td align="center">75</td><td align="right">153,717</td></tr>
+  <tr><td align="center">13</td><td align="left"><a href="https://github.com/serenity-X"><b>serenity-X</b></a></td><td align="center">69</td><td align="right">27,510</td></tr>
+  <tr><td align="center">14</td><td align="left"><a href="https://github.com/jonlwheat2-gif"><b>jonlwheat2-gif</b></a></td><td align="center">68</td><td align="right">69,097</td></tr>
+  <tr><td align="center">15</td><td align="left"><a href="https://github.com/artickc"><b>artickc</b></a></td><td align="center">62</td><td align="right">43,502</td></tr>
+  <tr><td align="center">16</td><td align="left"><a href="https://github.com/chirag127"><b>chirag127</b></a></td><td align="center">52</td><td align="right">6,661</td></tr>
+  <tr><td align="center">17</td><td align="left"><a href="https://github.com/xz-dev"><b>xz-dev</b></a></td><td align="center">50</td><td align="right">245,976</td></tr>
+  <tr><td align="center">18</td><td align="left"><a href="https://github.com/Bl0ck154"><b>Bl0ck154</b></a></td><td align="center">49</td><td align="right">11,872</td></tr>
+  <tr><td align="center">18</td><td align="left"><a href="https://github.com/woodsonl"><b>woodsonl</b></a></td><td align="center">49</td><td align="right">812,132</td></tr>
+  <tr><td align="center">20</td><td align="left"><a href="https://github.com/rqzbeh"><b>rqzbeh</b></a></td><td align="center">47</td><td align="right">152,462</td></tr>
+</table>
+
+<sub>Điều tra dân số được thực hiện vào lúc 15:55:12 UTC ngày 2026-11-16 trên <code>release/v3.8.54</code> và kiểm tra lại các lần hợp nhất sau đó vào lúc 00:12 UTC ngày 2026-11-17. Điều tra dân số GitHub được phân trang chứa 10,685 PR đã hợp nhất: 4,399 do chủ sở hữu kho lưu trữ thực hiện, 249 do Dependabot thực hiện, 6 do các bot/ứng dụng khác thực hiện và <b>6,031 PR bên ngoài từ 922 cộng tác viên riêng biệt</b>. “Dòng đã thay đổi” là tổng số dòng được thêm + xóa trên GitHub, được đọc vào ngày 2026-11-17 cho mọi PR được tính trong bảng này, và bao gồm các tệp được tạo tự động, tệp khóa, danh mục, bản dịch và tài liệu; đây là mức độ biến động, không phải LOC do tác giả viết. 46 trong số 2,716 PR trong bảng này báo cáo diff GitHub trên 500,000 dòng (ví dụ #13399, một lần bổ sung provider đơn lẻ, liệt kê 2,347 tệp đã thay đổi), làm tăng đáng kể một số tổng số ở trên. Các trường hợp bằng nhau được xếp cùng hạng.</sub>
+
+### Các commit do GitHub ghi nhận
+
+<table>
+  <tr>
+    <td align="center" width="160">
+      <a href="https://github.com/maxmad64bis">
+        <img src="https://github.com/maxmad64bis.png" width="40" style="border-radius:50%" alt="Dizzle"/><br/>
+        <b>Dizzle</b>
+      </a><br/>
+      <sub>🥇 429 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/HouMinXi">
+        <img src="https://github.com/HouMinXi.png" width="40" style="border-radius:50%" alt="Minxi Hou"/><br/>
+        <b>Minxi Hou</b>
+      </a><br/>
+      <sub>🥈 345 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/oyi77">
+        <img src="https://github.com/oyi77.png" width="40" style="border-radius:50%" alt="Paijo"/><br/>
+        <b>Paijo</b>
+      </a><br/>
+      <sub>🥉 230 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/pacocartones">
+        <img src="https://github.com/pacocartones.png" width="40" style="border-radius:50%" alt="Paco Cartones"/><br/>
+        <b>Paco Cartones</b>
+      </a><br/>
+      <sub>🏅 222 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/backryun">
+        <img src="https://github.com/backryun.png" width="40" style="border-radius:50%" alt="backryun"/><br/>
+        <b>backryun</b>
+      </a><br/>
+      <sub>🏅 202 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/JxnLexn">
+        <img src="https://github.com/JxnLexn.png" width="40" style="border-radius:50%" alt="Jan Leon"/><br/>
+        <b>Jan Leon</b>
+      </a><br/>
+      <sub>🏅 137 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="160">
+      <a href="https://github.com/RaviTharuma">
+        <img src="https://github.com/RaviTharuma.png" width="40" style="border-radius:50%" alt="Ravi Tharuma"/><br/>
+        <b>Ravi Tharuma</b>
+      </a><br/>
+      <sub>🏅 128 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/hartmark">
+        <img src="https://github.com/hartmark.png" width="40" style="border-radius:50%" alt="Markus Hartung"/><br/>
+        <b>Markus Hartung</b>
+      </a><br/>
+      <sub>🏅 117 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/rdself">
+        <img src="https://github.com/rdself.png" width="40" style="border-radius:50%" alt="Randi"/><br/>
+        <b>Randi</b>
+      </a><br/>
+      <sub>🏅 108 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/xiaoyaner0201">
+        <img src="https://github.com/xiaoyaner0201.png" width="40" style="border-radius:50%" alt="小妍儿"/><br/>
+        <b>小妍儿</b>
+      </a><br/>
+      <sub>🏅 75 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/christopher-s">
+        <img src="https://github.com/christopher-s.png" width="40" style="border-radius:50%" alt="Chris"/><br/>
+        <b>Chris</b>
+      </a><br/>
+      <sub>🏅 70 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/serenity-X">
+        <img src="https://github.com/serenity-X.png" width="40" style="border-radius:50%" alt="serenity"/><br/>
+        <b>serenity</b>
+      </a><br/>
+      <sub>🏅 69 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="160">
+      <a href="https://github.com/jonlwheat2-gif">
+        <img src="https://github.com/jonlwheat2-gif.png" width="40" style="border-radius:50%" alt="WebPerson"/><br/>
+        <b>WebPerson</b>
+      </a><br/>
+      <sub>🏅 68 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/KooshaPari">
+        <img src="https://github.com/KooshaPari.png" width="40" style="border-radius:50%" alt="Koosha Paridehpour"/><br/>
+        <b>Koosha Paridehpour</b>
+      </a><br/>
+      <sub>🏅 68 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/zen0bit">
+        <img src="https://github.com/zen0bit.png" width="40" style="border-radius:50%" alt="zenobit"/><br/>
+        <b>zenobit</b>
+      </a><br/>
+      <sub>🏅 62 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/xz-dev">
+        <img src="https://github.com/xz-dev.png" width="40" style="border-radius:50%" alt="Xiangzhe"/><br/>
+        <b>Xiangzhe</b>
+      </a><br/>
+      <sub>🏅 51 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/woodsonl">
+        <img src="https://github.com/woodsonl.png" width="40" style="border-radius:50%" alt="Lance Woodson"/><br/>
+        <b>Lance Woodson</b>
+      </a><br/>
+      <sub>🏅 49 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/Bl0ck154">
+        <img src="https://github.com/Bl0ck154.png" width="40" style="border-radius:50%" alt="Bl0ck"/><br/>
+        <b>Bl0ck</b>
+      </a><br/>
+      <sub>🏅 49 lượt commit được GitHub quy cho tác giả</sub>
+    </td>
+  </tr>
+</table>
+
+<sub>Được kiểm tra lại vào 2026-11-17 00:12:50 UTC: các lượt commit được GitHub quy cho tác giả do API Contributors của repository báo cáo cho nhánh mặc định <code>release/v3.8.54</code>. API đã trả về 944 danh tính (430 người dùng, 2 bot, 512 ẩn danh); bảng này loại trừ maintainer, bot và các danh tính ẩn danh, đồng thời giữ lại các trường hợp đồng hạng. Bảng này khác với cả bảng xếp hạng PR đã hợp nhất ở trên và cuộc thống kê siêu dữ liệu Git bên dưới.</sub>
+
+> 🙏 Các tính năng, bản sửa lỗi và cải tiến cơ sở hạ tầng của những người đóng góp này là **một phần cốt lõi** tạo nên độ tin cậy và sự phong phú về tính năng của OmniRoute. Mỗi pull request, mỗi trường hợp kiểm thử và mỗi tệp bản dịch i18n đều quan trọng. Mã nguồn mở được xây dựng bởi những người như họ.
+
+</div>
 
 ---
 
-## 🗺️ Roadmap
+<br/>
 
-OmniRoute has **210+ features planned** across multiple development phases. Here are the key areas:
+## Nhà tài trợ
 
-| Category                      | Planned Features | Highlights                                                                             |
-| ----------------------------- | ---------------- | -------------------------------------------------------------------------------------- |
-| 🧠 **Routing & Intelligence** | 25+              | Lowest-latency routing, tag-based routing, quota preflight, P2C account selection      |
-| 🔒 **Security & Compliance**  | 20+              | SSRF hardening, credential cloaking, rate-limit per endpoint, management key scoping   |
-| 📊 **Observability**          | 15+              | OpenTelemetry integration, real-time quota monitoring, cost tracking per model         |
-| 🔄 **Provider Integrations**  | 20+              | Dynamic model registry, provider cooldowns, multi-account Codex, Copilot quota parsing |
-| ⚡ **Performance**            | 15+              | Dual cache layer, prompt cache, response cache, streaming keepalive, batch API         |
-| 🌐 **Ecosystem**              | 10+              | WebSocket API, config hot-reload, distributed config store, commercial mode            |
+<div align="center">
 
-### 🔜 Coming Soon
+Xin chân thành cảm ơn những người đã tự bỏ tiền túi để tài trợ cho OmniRoute — mọi đóng góp đều giúp dự án luôn miễn phí, độc lập và không ngừng phát triển.
 
-- 🔗 **OpenCode Integration** — Native provider support for the OpenCode AI coding IDE
-- 🔗 **TRAE Integration** — Full support for the TRAE AI development framework
-- 📦 **Batch API** — Asynchronous batch processing for bulk requests
-- 🎯 **Tag-Based Routing** — Route requests based on custom tags and metadata
-- 💰 **Lowest-Cost Strategy** — Automatically select the cheapest available provider
+<table>
+  <tr>
+    <td align="center" width="160">
+      <a href="https://github.com/psylligent">
+        <img src="https://github.com/psylligent.png?size=140" width="72" style="border-radius:50%" alt="Vlad I"/><br/>
+        <b>Vlad I</b>
+      </a><br/>
+      <sub>💛 Nhà tài trợ hàng tháng đang hoạt động</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/xiaoyaner0201">
+        <img src="https://github.com/xiaoyaner0201.png?size=140" width="72" style="border-radius:50%" alt="小妍儿"/><br/>
+        <b>小妍儿</b>
+      </a><br/>
+      <sub>💛 Nhà tài trợ hàng tháng đang hoạt động</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/lak-is-law">
+        <img src="https://github.com/lak-is-law.png?size=140" width="72" style="border-radius:50%" alt="Lakshya Agarwal"/><br/>
+        <b>Lakshya Agarwal</b>
+      </a><br/>
+      <sub>💛 Nhà tài trợ một lần đang hoạt động</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/rafacpti23">
+        <img src="https://github.com/rafacpti23.png?size=140" width="72" style="border-radius:50%" alt="Rafa Martins"/><br/>
+        <b>Rafa Martins</b>
+      </a><br/>
+      <sub>💛 Nhà tài trợ một lần đang hoạt động</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/drewbitt">
+        <img src="https://github.com/drewbitt.png?size=140" width="72" style="border-radius:50%" alt="Andrew"/><br/>
+        <b>Andrew</b>
+      </a><br/>
+      <sub>💛 Người ủng hộ hàng tháng trước đây</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="160">
+      <a href="https://github.com/Guilsc">
+        <img src="https://github.com/Guilsc.png?size=140" width="72" style="border-radius:50%" alt="Guilherme Costa"/><br/>
+        <b>Guilherme Costa</b>
+      </a><br/>
+      <sub>💛 Người ủng hộ một lần trước đây</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/TheVingance">
+        <img src="https://github.com/TheVingance.png?size=140" width="72" style="border-radius:50%" alt="Henrique Triches Iurkiv"/><br/>
+        <b>Henrique Iurkiv</b>
+      </a><br/>
+      <sub>💛 Người ủng hộ một lần trước đây</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/somesh-ghaturle">
+        <img src="https://github.com/somesh-ghaturle.png?size=140" width="72" style="border-radius:50%" alt="Somesh Ghaturle"/><br/>
+        <b>Somesh Ghaturle</b>
+      </a><br/>
+      <sub>💛 Người ủng hộ một lần trước đây</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/Kolonie-AI">
+        <img src="https://github.com/Kolonie-AI.png?size=140" width="72" style="border-radius:50%" alt="Kolonie AI"/><br/>
+        <b>Kolonie AI</b>
+      </a><br/>
+      <sub>💛 Người ủng hộ một lần trước đây</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/igormorais123">
+        <img src="https://github.com/igormorais123.png?size=140" width="72" style="border-radius:50%" alt="Professor Igor Morais Vasconcelos"/><br/>
+        <b>Prof. Igor Morais</b>
+      </a><br/>
+      <sub>💛 Người ủng hộ một lần trước đây</sub>
+    </td>
+  </tr>
+</table>
 
-> 📝 Full feature specifications available in [`docs/new-features/`](docs/new-features/) (217 detailed specs)
+<table>
+  <tr>
+    <td align="center" width="160">
+      <a href="https://github.com/PixmaNts">
+        <img src="https://github.com/PixmaNts.png?size=140" width="72" style="border-radius:50%" alt="Pixma"/><br/>
+        <b>Pixma</b>
+      </a><br/>
+      <sub>💛 Người ủng hộ một lần trước đây</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/pacocartones">
+        <img src="https://github.com/pacocartones.png?size=140" width="72" style="border-radius:50%" alt="Paco Cartones"/><br/>
+        <b>Paco Cartones</b>
+      </a><br/>
+      <sub>💛 Người ủng hộ một lần trước đây</sub>
+    </td>
+    <td align="center" width="160">
+      <a href="https://github.com/longtao77">
+        <img src="https://github.com/longtao77.png?size=140" width="72" style="border-radius:50%" alt="longtao"/><br/>
+        <b>longtao</b>
+      </a><br/>
+      <sub>💛 Người ủng hộ một lần trước đây</sub>
+    </td>
+  </tr>
+</table>
 
----
+<sub>… và những người khác muốn giữ kín danh tính 💛</sub>
 
-## 👥 Contributors
+<sub>Thông tin các nhà tài trợ công khai trên GitHub được xác thực lại vào 2026-11-17 thông qua GitHub Sponsors GraphQL API: có 13 lượt tài trợ công khai (4 đang hoạt động, 9 trước đây) trong tổng số 17 lượt. Trạng thái <code>isActive</code> của GitHub quyết định các nhãn đang hoạt động ở trên; những người ủng hộ công khai một lần trước đây vẫn được cảm ơn, còn các nhà tài trợ riêng tư vẫn được ẩn danh. Các khoản quyên góp qua Ko-fi, Buy Me a Coffee, Liberapay, PIX và tiền mã hóa không được liệt kê vì không có hồ sơ nhà tài trợ công khai.</sub>
 
-[![Contributors](https://contrib.rocks/image?repo=diegosouzapw/OmniRoute&max=100&columns=20&anon=1)](https://github.com/diegosouzapw/OmniRoute/graphs/contributors)
+<b><a href="https://github.com/sponsors/diegosouzapw">💖 Trở thành nhà tài trợ →</a></b> — mỗi đô la đều giúp OmniRoute duy trì miễn phí và độc lập.
 
-### How to Contribute
+</div>
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+<br/>
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
+<div align="center">
 
-### Releasing a New Version
+## Hơn 1.200 người đóng góp
+
+</div>
+
+[![Người đóng góp](https://contrib.rocks/image?repo=cheaper-inference/OmniRoute&max=1317&columns=20&anon=1)](https://github.com/cheaper-inference/OmniRoute/graphs/contributors)
+
+<sub>Được kiểm tra vào ngày 2026-11-17 tại commit <code>release/v3.8.54</code> <code>a9539085bd</code> (13.520 commit, toàn bộ lịch sử): <b>1.317 danh tính Git của con người đã được chuẩn hóa</b> — 943 xuất hiện với vai trò tác giả commit (bao gồm cả người duy trì) và 374 chỉ xuất hiện trong các trailer <code>Co-authored-by</code> rõ ràng. Việc thống kê áp dụng <code>.mailmap</code>, so sánh địa chỉ email không phân biệt chữ hoa chữ thường, chỉ liên kết các địa chỉ GitHub noreply dạng số và dạng thuần túy khi chúng mã hóa cùng một tên tài khoản, loại trừ 138 danh tính bot/agent/dịch vụ/placeholder và các giá trị trailer không phải địa chỉ email, đồng thời không gộp các địa chỉ email thông thường chỉ vì tên hiển thị của chúng trùng nhau. Con số trước đó (1.074 tại <code>1c7135e0fb</code>) được đo trên một lịch sử chỉ chứa 7.972 trong số 12.041 commit của commit đó; khi chạy lại phương pháp này trên toàn bộ lịch sử của <code>1c7135e0fb</code>, kết quả là 1.235, vì vậy mức tăng kể từ đó đến từ những người đóng góp mới, không phải do phương pháp lỏng lẻo hơn. Hình ảnh trên được tạo từ GitHub Contributors API (944 danh tính) và hiển thị ít khuôn mặt hơn so với thống kê Git.</sub>
+
+### Cách đóng góp
+
+1. Tạo fork cho repository
+2. Tạo branch từ tip `release/vX.Y.Z` **đang hoạt động** (không phải `main`) — xem [Mô hình Branch và Phát hành](docs/ops/BRANCHING_MODEL.md)
+3. Tạo branch tính năng của bạn (`git checkout -b feat/amazing-feature`)
+4. Commit các thay đổi của bạn (`git commit -m 'feat: add amazing feature'`)
+5. Push lên branch (`git push origin feat/amazing-feature`)
+6. Mở Pull Request với **base = branch `release/vX.Y.Z` đó**
+
+Xem [CONTRIBUTING.md](CONTRIBUTING.md) để biết hướng dẫn chi tiết.
+
+### Phát hành phiên bản mới
 
 ```bash
-# Create a release — npm publish happens automatically
-gh release create v2.0.0 --title "v2.0.0" --generate-notes
+# Tạo một bản phát hành — npm publish sẽ tự động được thực hiện
+VERSION=x.y.z
+gh release create "v${VERSION}" --title "v${VERSION}" --generate-notes
 ```
 
----
+<br/>
 
-## 📊 Star History
+<div align="center">
 
-## Stargazers over time
+## Lượt đánh dấu sao
 
-## [![Stargazers over time](https://starchart.cc/diegosouzapw/OmniRoute.svg?variant=adaptive)](https://starchart.cc/diegosouzapw/OmniRoute)
+<a href="https://www.star-history.com/?repos=cheaper-inference%2FOmniRoute&type=date&legend=top-left">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=cheaper-inference/OmniRoute&type=date&theme=dark&legend=top-left" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=cheaper-inference/OmniRoute&type=date&legend=top-left" />
+   <img alt="Biểu đồ lịch sử lượt đánh dấu sao" src="https://api.star-history.com/chart?repos=cheaper-inference/OmniRoute&type=date&legend=top-left" />
+ </picture>
+</a>
 
-## 🙏 Acknowledgments
+</div>
 
-Special thanks to **[9router](https://github.com/decolua/9router)** by **[decolua](https://github.com/decolua)** — the original project that inspired this fork. OmniRoute builds upon that incredible foundation with additional features, multi-modal APIs, and a full TypeScript rewrite.
+<br/>
 
-Special thanks to **[CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)** — the original Go implementation that inspired this JavaScript port.
+<div align="center">
 
----
+## StarMapper
+
+<a href="https://starmapper.bruniaux.com/diegosouzapw/omniroute">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://starmapper.bruniaux.com/api/map-image/diegosouzapw/omniroute?theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://starmapper.bruniaux.com/api/map-image/diegosouzapw/omniroute?theme=light" />
+    <img alt="StarMapper" src="https://starmapper.bruniaux.com/api/map-image/diegosouzapw/omniroute" />
+  </picture>
+</a>
+</div>
+
+<br/>
+
+## Lời cảm ơn
+
+OmniRoute được xây dựng dựa trên thành quả của những người đi trước. Dự án bắt đầu là một fork của **[9router](https://github.com/decolua/9router)** và một bản chuyển đổi TypeScript của dự án Go **[CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI)** — từ đó, mỗi hệ thống con dưới đây đều được lấy cảm hứng từ một dự án mã nguồn mở đã đi trước. Mỗi dự án đều góp phần định hình một thành phần cụ thể của OmniRoute. Đây là lời cảm ơn của chúng tôi dành cho tất cả các dự án đó. 🙏
+
+> ⭐ số lượt star được xác minh từ GitHub's REST API vào ngày 16 tháng 11 năm 2026 — hãy trao cho các dự án này một star. Các con số là ảnh chụp chính xác tại ngày đó và đương nhiên sẽ thay đổi theo thời gian. GrokBridge trả về HTTP 404 vào ngày đó; thông tin ghi nhận tác giả vẫn được giữ lại.
+
+### Nguồn gốc & gateway
+
+<table>
+  <tr><th align="left">Dự án</th><th align="center">⭐</th><th align="left">Cảm hứng dành cho OmniRoute</th></tr>
+  <tr><td nowrap><b><a href="https://github.com/decolua/9router">9router</a></b></td><td align="center">32,509</td><td>Dự án gốc mà fork này được xây dựng dựa trên — được mở rộng tại đây với các API đa phương thức và một bản viết lại hoàn chỉnh bằng TypeScript.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/router-for-me/CLIProxyAPI">CLIProxyAPI</a></b></td><td align="center">58,717</td><td>Bản triển khai bằng Go đã truyền cảm hứng cho bản chuyển đổi JavaScript / TypeScript này.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/BerriAI/litellm">LiteLLM</a></b></td><td align="center">63,346</td><td>AI gateway có bộ dữ liệu giá công khai cung cấp dữ liệu cho quá trình đồng bộ theo dõi chi phí của chúng tôi, đồng thời mô hình chuẩn hóa nhà cung cấp của dự án đã định hướng cho cơ chế định tuyến.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/miuuyy/codex-chatgpt-web">codex-chatgpt-web</a></b></td><td align="center">15,747</td><td>Mã nguồn MIT được điều chỉnh thành cầu nối ChatGPT Web → Codex Responses được vendored, bao gồm các adapter cho phiên trình duyệt, đóng khung phản hồi, mức sử dụng và tìm kiếm web.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/Alishahryar1/free-claude-code">free-claude-code</a></b></td><td align="center">70,769</td><td>Các mẫu thiết kế được chuyển vào cơ chế khôi phục luồng, bí danh no-thinking, tìm kiếm web dự phòng, giới hạn cửa sổ trượt, che giấu dữ liệu trong log và các luồng khởi chạy được tăng cường bảo mật.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/standardagents/composer-api">composer-api</a></b></td><td align="center">350</td><td>Các mẫu lựa chọn công cụ Cursor Composer, ràng buộc đầu ra và commit công cụ được điều chỉnh vào executor Cursor gốc.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/ndycode/codex-multi-auth">codex-multi-auth</a></b></td><td align="center">565</td><td>Các mẫu đăng nhập mới và xoay vòng refresh-token được chuyển vào quá trình xác thực lại OAuth của Codex.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/ex-machina-co/opencode-anthropic-auth">opencode-anthropic-auth</a></b></td><td align="center">563</td><td>Các mặc định chuyển đổi tương thích với Claude Code và hành vi billing-header được khái quát hóa thành bridge dựa trên cấu hình của OmniRoute.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/520mmxx/grok2api-merged">grok2api-merged</a></b></td><td align="center">2</td><td>Các ánh xạ model Grok, trình tạo Statsig fake-TypeError, các mặc định request và device, cùng bộ xử lý phản hồi NDJSON của dự án đã được điều chỉnh đáng kể vào executor Grok Web của OmniRoute.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/TQZHR/grok2api">TQZHR/grok2api</a></b></td><td align="center">703</td><td>Nguồn mã chuyển tiếp chính đứng sau grok2api-merged; các phần triển khai model, header, payload, Statsig và processor của dự án được giữ lại trong dòng kế thừa Grok Web.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/chenyme/grok2api">chenyme/grok2api</a></b></td><td align="center">7,902</td><td>Nguồn MIT nền tảng cho các mặc định payload và device của Grok, trình tạo Statsig và processor <code>result.response</code> được truyền qua TQZHR và grok2api-merged.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/miuzhaii/grok2api-pro">grok2api-pro</a></b></td><td align="center">27</td><td>Nguồn chuyển tiếp được grok2api-merged ghi nhận cho lớp proxy-pool; OmniRoute giữ lại thông báo về dòng kế thừa đó nhưng không tuyên bố đã chuyển cổng proxy-pool vào executor Grok Web có phạm vi giới hạn của mình.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/CNFlyCat/GrokProxy">GrokProxy</a></b></td><td align="center">53</td><td>Proxy Grok xác thực bằng cookie và mẫu streaming <code>result.response.token</code> của dự án đã định hướng cho transport Grok Web của OmniRoute.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/lianying1716/GrokBridge">GrokBridge</a></b></td><td align="center">—</td><td>Bản triển khai Grok Web gốc được tham khảo về thiết kế upstream HTTP/trình duyệt; đường dẫn HTTP trực tiếp của dự án bắt nguồn từ GrokProxy, vì vậy không tuyên bố có bản chuyển cổng mã độc lập.</td></tr>
+</table>
+
+### Ngữ cảnh & nén token — các engine
+
+<table>
+  <tr><th align="left">Dự án</th><th align="center">⭐</th><th align="left">Cách dự án truyền cảm hứng cho OmniRoute</th></tr>
+  <tr><td nowrap><b><a href="https://github.com/JuliusBrussee/caveman">Caveman</a></b></td><td align="center">120,680</td><td>Dự án lan truyền với triết lý "why use many token when few token do trick" — triết lý nói năng kiểu người tiền sử của dự án này vận hành chế độ nén tiêu chuẩn cùng hơn 30 quy tắc loại bỏ/ cô đọng phần dư thừa của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/rtk-ai/rtk">RTK – Rust Token Killer</a></b></td><td align="center">86,744</td><td>Nén đầu ra lệnh hiệu năng cao — truyền cảm hứng cho engine RTK, DSL bộ lọc JSON, cơ chế khôi phục đầu ra thô và pipeline RTK → Caveman xếp chồng của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/headroomlabs-ai/headroom">headroom</a></b></td><td align="center">79,813</td><td>Nén ngữ cảnh có thể đảo ngược (SmartCrusher) — truyền cảm hứng cho engine <code>headroom</code> và mẫu đánh dấu truy xuất <code>ccr</code> của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/microsoft/LLMLingua">LLMLingua</a></b></td><td align="center">6,823</td><td>Nghiên cứu nén prompt (LLMLingua / LLMLingua-2) — truyền cảm hứng cho engine <code>llmlingua</code> bất đồng bộ, an toàn với mã và tự động mở khi thất bại của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/atjsh/llmlingua-2-js">llmlingua-2-js</a></b></td><td align="center">33</td><td>Bản chuyển cổng JS/ONNX (MobileBERT / XLM-RoBERTa), được dùng làm backend luồng worker cho engine LLMLingua của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/leninejunior/troglodita">Troglodita</a></b></td><td align="center">51</td><td>Nén token PT-BR — vận hành gói ngôn ngữ pt-BR của chúng tôi: giảm lối diễn đạt thừa và loại bỏ từ đệm, được tinh chỉnh cho ngữ pháp tiếng Bồ Đào Nha Brazil.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/DietrichGebert/ponytail">ponytail</a></b></td><td align="center">191,931</td><td>Kỹ năng viết mã YAGNI của "lập trình viên cấp cao lười biếng" lan truyền trên mạng — truyền cảm hứng cho Kiểu đầu ra <b>less-code</b> của chúng tôi: định hướng thay đổi nhỏ nhất nhưng vẫn hoạt động, giúp cắt giảm mã _được tạo_ (biến thể theo trục đầu ra tương ứng với văn phong súc tích của Caveman).</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/ayghri/i-have-adhd">i-have-adhd</a></b></td><td align="center">61,370</td><td>Phong cách phản hồi ưu tiên hành động, thân thiện với người ADHD của dự án này đã được điều chỉnh thành phong cách đầu ra súc tích của OmniRoute trên năm ngôn ngữ.</td></tr>
+</table>
+
+### Định dạng cô đọng, nghiên cứu token & công cụ nhận biết mã
+
+<table>
+  <tr><th align="left">Dự án</th><th align="center">⭐</th><th align="left">Cách dự án truyền cảm hứng cho OmniRoute</th></tr>
+  <tr><td nowrap><b><a href="https://github.com/toon-format/toon">TOON</a></b></td><td align="center">25,634</td><td>Token-Oriented Object Notation — mô hình dạng cột gồm phần tiêu đề và các hàng của dự án đã định hình giai đoạn cô đọng dạng bảng của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/blackwell-systems/gcf">GCF – Graph Compact Format</a></b></td><td align="center">62</td><td>Định dạng đồ thị cô đọng và thiết kế hồ sơ tổng quát của dự án đã cung cấp thông tin cho quá trình cô đọng dạng bảng và định dạng codec Headroom của OmniRoute.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/blackwell-systems/gcf-typescript">gcf-typescript</a></b></td><td align="center">5</td><td>Bản triển khai TypeScript theo giấy phép MIT được tích hợp trực tiếp và mở rộng thành codec hồ sơ tổng quát Headroom.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/ooples/token-optimizer-mcp">token-optimizer-mcp</a></b></td><td align="center">585</td><td>Bộ nhớ đệm Brotli/SQLite + delta ngữ cảnh theo từng phiên — truyền cảm hứng cho engine <code>session-dedup</code> của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/Mibayy/token-savior">token-savior</a></b></td><td align="center">1,222</td><td>Cô đọng đầu ra Bash + các hồ sơ MCP — truyền cảm hứng cho nguyên tắc thoát sớm khi nén không hiệu quả và việc giảm manifest công cụ MCP của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/ppgranger/token-saver">token-saver</a></b></td><td align="center">166</td><td>Nén đầu ra nhận biết nội dung theo từng loại tệp, có thoát sớm khi thất bại — xác thực cơ chế phân phối theo loại và bỏ qua khi mức lợi ích tối thiểu không đạt của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/alexgreensh/token-optimizer">token-optimizer</a></b></td><td align="center">2,998</td><td>"Find the ghost tokens" — mẫu chuyển tải + handle có thể khôi phục của dự án đã cung cấp thông tin cho tư duy chuyển tải CCR của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/Shweta-Mishra-ai/tokenmizer">TokenMizer</a></b></td><td align="center">35</td><td>Bản thiết kế đồ thị phiên + loại bỏ trùng dòng xuyên lượt, cung cấp thông tin cho thiết kế session-dedup của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/jessefreitas/OmniCompress">OmniCompress</a></b></td><td align="center">3</td><td>JSON dạng cột trong Rust + truy xuất dựa trên địa chỉ nội dung + loại bỏ trùng lặp xuyên thông điệp — xác thực thiết kế engine <code>headroom</code>/<code>ccr</code>/<code>session-dedup</code> của chúng tôi và bất biến "dạng nén không phụ thuộc vị trí" ổn định với bộ nhớ đệm.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/atlassian-labs/mcp-compressor">mcp-compressor</a></b></td><td align="center">143</td><td>Nén schema/mô tả công cụ MCP — cung cấp thông tin cho việc giảm số lượng manifest công cụ MCP của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/pdavis68/RepoMapper">RepoMapper</a></b></td><td align="center">219</td><td>Xếp hạng sơ đồ repo theo phong cách Aider — cung cấp thông tin cho quá trình khám phá sơ đồ repo / xếp hạng truy xuất của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/mrsimpson/quiet-shell-mcp">quiet-shell-mcp</a></b></td><td align="center">4</td><td>Giảm đầu ra shell khai báo thông qua MCP — xác thực cơ chế cô đọng đầu ra bash khai báo của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/dsherret/ts-morph">ts-morph</a></b></td><td align="center">6,229</td><td>Bộ công cụ API trình biên dịch TypeScript — truyền cảm hứng cho việc loại bỏ chú thích dựa trên trình phân tích cú pháp, đồng thời bảo toàn các literal chuỗi, template và regex.</td></tr>
+</table>
+
+### Bộ nhớ & RAG
+
+<table>
+  <tr><th align="left">Dự án</th><th align="center">⭐</th><th align="left">Cách dự án truyền cảm hứng cho OmniRoute</th></tr>
+  <tr><td nowrap><b><a href="https://github.com/mem0ai/mem0">Mem0</a></b></td><td align="center">69,065</td><td>Lớp bộ nhớ phổ quát — mô hình proxy làm ranh giới ghi/đọc của dự án đã định hình kiến trúc bộ nhớ của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/letta-ai/letta">Letta (MemGPT)</a></b></td><td align="center">25,463</td><td>Các tác nhân có trạng thái với bộ nhớ phân tầng — truyền cảm hứng cho mô hình phân tầng Context Control & Recovery (CCR) của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/onestardao/WFGY">WFGY</a></b></td><td align="center">1,805</td><td>Phân loại ProblemMap gồm 16 chế độ lỗi RAG/LLM thường lặp lại — cung cấp từ vựng chung trong hướng dẫn khắc phục sự cố của chúng tôi.</td></tr>
+</table>
+
+### Kiểm tra lưu lượng, MITM và proxy trong suốt
+
+<table>
+  <tr><th align="left">Dự án</th><th align="center">⭐</th><th align="left">Cách dự án truyền cảm hứng cho OmniRoute</th></tr>
+  <tr><td nowrap><b><a href="https://github.com/chouzz/llm-interceptor">llm-interceptor</a></b></td><td align="center">83</td><td>Việc chặn/phân tích MITM lưu lượng giữa trợ lý lập trình và LLM đã cung cấp thông tin cho các yêu cầu ban đầu của Traffic Inspector. Bốn mô-đun trước đây được xây dựng dựa trên đó — hợp nhất SSE, chuẩn hóa hội thoại, che giấu bí mật và làm sạch header — đã được thay thế bằng các triển khai độc lập, được xây dựng trong môi trường clean-room dựa trên các tiêu chuẩn giao thức công khai. Hai bề mặt chuyển tiếp máy chủ (<code>passthrough.ts</code> và <code>_internal/bypass.cjs</code>) vẫn là các triển khai nội bộ của OmniRoute, được phân loại độc lập; chúng không được viết lại trong khuôn khổ thay thế đó.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/InterceptSuite/ProxyBridge">ProxyBridge</a></b></td><td align="center">7,138</td><td>Định tuyến proxy trong suốt theo từng tiến trình — truyền cảm hứng cho việc tháo dỡ MITM an toàn khi gặp sự cố, thời gian chờ socket không hoạt động, nhận diện tiến trình qua <code>/proc</code> và thu thập TPROXY.</td></tr>
+</table>
+
+### Dữ liệu mô hình, khả năng quan sát và giao diện người dùng
+
+<table>
+  <tr><th align="left">Dự án</th><th align="center">⭐</th><th align="left">Cách dự án truyền cảm hứng cho OmniRoute</th></tr>
+  <tr><td nowrap><b><a href="https://github.com/anomalyco/models.dev">models.dev</a></b></td><td align="center">7,657</td><td>Cơ sở dữ liệu mở về thông số kỹ thuật, giá và khả năng của các mô hình AI — được đồng bộ nguyên bản vào danh mục mô hình của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/xyflow/xyflow">React Flow / xyflow</a></b></td><td align="center">39,037</td><td>Thư viện đồ thị dựa trên nút cung cấp nền tảng cho Compression Studio và Combo/Routing Studio theo thời gian thực của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/langchain-ai/langgraph">LangGraph</a></b></td><td align="center">45,027</td><td>Phần trực quan hóa đồ thị quy trình làm việc trực tiếp của LangGraph Studio đã truyền cảm hứng cho chế độ xem xếp tầng theo thời gian thực trong các Studio của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/langfuse/langfuse">Langfuse</a></b></td><td align="center">37,494</td><td>Mô hình khả năng quan sát trace → span → generation của dự án đã định hình thác nước của Compression Studio.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/kiali/kiali">Kiali</a></b></td><td align="center">3,649</td><td>Khả năng quan sát service mesh Istio — truyền cảm hứng cho các huy hiệu bộ ngắt mạch và hình ảnh cạnh lỗi trong Routing/Combo Studio.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/lobehub/lobe-icons">lobe-icons</a></b></td><td align="center">2,705</td><td>Các logo thương hiệu AI/LLM dùng để hiển thị biểu tượng nhà cung cấp trên toàn bộ bảng điều khiển của chúng tôi.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/lipis/flag-icons">flag-icons</a></b></td><td align="center">12,532</td><td>Cung cấp các cờ SVG được cấp phép MIT, được trình chọn ngôn ngữ của README sử dụng.</td></tr>
+</table>
+
+### Bảo mật
+
+<table>
+  <tr><th align="left">Dự án</th><th align="center">⭐</th><th align="left">Cách dự án truyền cảm hứng cho OmniRoute</th></tr>
+  <tr><td nowrap><b><a href="https://github.com/tldrsec/awesome-secure-defaults">awesome-secure-defaults</a></b></td><td align="center">724</td><td>Danh sách được tuyển chọn các thư viện có cấu hình mặc định an toàn, định hướng cho các lựa chọn bảo mật của chúng tôi (Helmet.js, DOMPurify, ssrf-req-filter, safe-regex, Google Tink).</td></tr>
+</table>
+
+### Công cụ bổ trợ
+
+<table>
+  <tr><th align="left">Dự án</th><th align="center">⭐</th><th align="left">Cách dự án truyền cảm hứng cho OmniRoute</th></tr>
+  <tr><td nowrap><b><a href="https://github.com/BlockRunAI/ClawRouter">ClawRouter</a></b></td><td align="center">6,666</td><td>Truyền cảm hứng cho việc loại bỏ trùng lặp yêu cầu, cơ chế dự phòng khẩn cấp không tốn chi phí, các chiến lược Auto-Combo có thể cắm thêm và phân loại ý định đa ngôn ngữ.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/lbjlaq/Antigravity-Manager">Antigravity-Manager</a></b></td><td align="center">33,173</td><td>Việc ánh xạ lại mô hình theo tài khoản, xác thực đường dẫn tệp thực thi và hành vi nhãn gói của dự án đã cung cấp thông tin cho runtime Antigravity của OmniRoute.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/jlcodes99/vscode-antigravity-cockpit">vscode-antigravity-cockpit</a></b></td><td align="center">4,852</td><td>Định dạng đếm ngược ngắn gọn đến thời điểm đặt lại hạn ngạch của dự án đã truyền cảm hứng cho phần hiển thị giới hạn nhà cung cấp tương ứng trong OmniRoute.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/iOfficeAI/AionUi">AionUi</a></b></td><td align="center">34,320</td><td>Các tích hợp ACP của dự án đã truyền cảm hứng cho khả năng tự động phát hiện các tác nhân CLI đã cài đặt của OmniRoute.</td></tr>
+  <tr><td nowrap><b><a href="https://github.com/steipete/CodexBar">CodexBar</a></b></td><td align="center">23,182</td><td>Đã xác định bề mặt hạn ngạch Grok Build; sau đó OmniRoute độc lập xác minh và hiệu chỉnh định dạng wire trực tiếp.</td></tr>
+</table>
 
 ## Giấy phép
 
-MIT License - see [LICENSE](LICENSE) for details.
+Giấy phép MIT - xem [LICENSE](LICENSE) để biết chi tiết.
 
 ---
 
 <div align="center">
-  <sub>Built with ❤️ for developers who code 24/7</sub>
-  <br/>
-  <sub><a href="https://omniroute.online">omniroute.online</a></sub>
+
+**[⬆ Quay lại đầu trang](#omniroute--the-free-ai-gateway)** · Được xây dựng ❤️ dành cho cộng đồng AI mã nguồn mở.
+
+<sub>Được tạo bởi <a href="https://github.com/diegosouzapw">Diego Souza</a> · OmniRoute v3.8.55 · Node ≥22.22.2 · Giấy phép MIT · <a href="https://omniroute.online">omniroute.online</a></sub>
+
 </div>
-<!-- GitHub Discussions enabled for community Q&A -->
+<!-- GitHub Discussions đã được bật để cộng đồng hỏi đáp -->
