@@ -433,10 +433,13 @@ services:
   # (compose pull + up -d) são permitidas. exec, build, commit e swarm
   # ficam bloqueados.
   socket-proxy:
-    image: ghcr.io/tecnativa/docker-socket-proxy:edge
+    image: ghcr.io/tecnativa/docker-socket-proxy:3.4@sha256:0467aabfeed03217eda01a041ac7b207d764370658c6f3e1d48a08cbe2d8204d
     container_name: omniroute-socket-proxy
     restart: unless-stopped
-    privileged: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/run, /tmp]
     environment:
       EVENTS: 1
       PING: 1
@@ -465,7 +468,7 @@ services:
       SYSTEM: 0
       TASKS: 0
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /var/run/docker.sock:/var/run/docker.sock:ro
     networks:
       - socket-proxy-net
     profiles:
