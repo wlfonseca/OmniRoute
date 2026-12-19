@@ -26,7 +26,9 @@ import { normalizeProviderSpecificData } from "@/lib/providers/requestDefaults";
 // GET /api/providers - List all connections
 export async function GET() {
   try {
+    console.log('[DEBUG] Before getProviderConnections');
     const connections = await getProviderConnections();
+    console.log('[DEBUG] After getProviderConnections, count:', connections?.length);
 
     // Hide sensitive fields
     const safeConnections = connections.map((c) => ({
